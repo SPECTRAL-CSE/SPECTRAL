@@ -7,6 +7,11 @@ import { Badge } from "@/components/ui/badge";
 import { NEWS_CATEGORY_LABELS } from "@/types";
 import { formatDate } from "@/lib/utils/cn";
 
+export async function generateStaticParams() {
+  const items = await getDataProvider().news.getAll();
+  return items.map((item) => ({ slug: item.slug }));
+}
+
 export async function generateMetadata({
   params,
 }: {

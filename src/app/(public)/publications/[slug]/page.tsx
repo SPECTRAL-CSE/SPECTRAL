@@ -7,6 +7,11 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PUBLICATION_TYPE_LABELS } from "@/types";
 
+export async function generateStaticParams() {
+  const items = await getDataProvider().publications.getAll();
+  return items.map((item) => ({ slug: item.slug }));
+}
+
 export async function generateMetadata({
   params,
 }: {

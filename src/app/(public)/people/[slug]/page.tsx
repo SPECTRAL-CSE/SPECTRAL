@@ -8,6 +8,11 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PERSON_CATEGORY_LABELS } from "@/types";
 
+export async function generateStaticParams() {
+  const items = await getDataProvider().people.getAll();
+  return items.map((item) => ({ slug: item.slug }));
+}
+
 export async function generateMetadata({
   params,
 }: {

@@ -8,6 +8,11 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PROJECT_STATUS_LABELS } from "@/types";
 import { formatDate } from "@/lib/utils/cn";
 
+export async function generateStaticParams() {
+  const items = await getDataProvider().projects.getAll();
+  return items.map((item) => ({ slug: item.slug }));
+}
+
 export async function generateMetadata({
   params,
 }: {

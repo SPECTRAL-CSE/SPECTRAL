@@ -5,6 +5,11 @@ import { ArrowLeft } from "lucide-react";
 import { getDataProvider } from "@/lib/data";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
+export async function generateStaticParams() {
+  const items = await getDataProvider().research.getAll();
+  return items.map((item) => ({ slug: item.slug }));
+}
+
 export async function generateMetadata({
   params,
 }: {
