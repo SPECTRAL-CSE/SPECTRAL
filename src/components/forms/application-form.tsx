@@ -33,43 +33,15 @@ export function ApplicationForm({
   const onSubmit = async (data: FormValues) => {
     setStatus("idle");
     setErrorMsg("");
-    try {
-      const endpoint =
-        process.env.NEXT_PUBLIC_FORMSPREE_JOIN_ENDPOINT ||
-        "https://formsubmit.co/ajax/spectral.cse@gmail.com";
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 10000);
-      const res = await fetch(endpoint, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        signal: controller.signal,
-        body: JSON.stringify({
-          ...data,
-          _subject: `[SPECTRAL Join Us] Application from ${data.fullName}`,
-          _captcha: "false",
-        }),
-      });
-      clearTimeout(timer);
-      if (!res.ok) {
-        const body = await res.json().catch(() => ({}));
-        throw new Error(body.error || "Failed to submit application");
-      }
-      setStatus("success");
-      reset();
-    } catch {
-      const subject = encodeURIComponent(
-        `[SPECTRAL Join Us] Application from ${data.fullName}`
-      );
-      const body = encodeURIComponent(
-        `Name: ${data.fullName}\nEmail: ${data.email}\nInstitution: ${data.institution}\nDegree/Program: ${data.degreeProgram}\nResearch Interests: ${data.researchInterests}\n\nStatement:\n${data.message}`
-      );
-      window.location.href = `mailto:spectral.cse@gmail.com?subject=${subject}&body=${body}`;
-      setStatus("success");
-      reset();
-    }
+    const subject = encodeURIComponent(
+      `[SPECTRAL Join Us] Application from ${data.fullName}`
+    );
+    const body = encodeURIComponent(
+      `Name: ${data.fullName}\nEmail: ${data.email}\nInstitution: ${data.institution}\nDegree/Program: ${data.degreeProgram}\nResearch Interests: ${data.researchInterests}\n\nStatement:\n${data.message}`
+    );
+    window.location.href = `mailto:spectral.cse@gmail.com?subject=${subject}&body=${body}`;
+    setStatus("success");
+    reset();
   };
 
   return (

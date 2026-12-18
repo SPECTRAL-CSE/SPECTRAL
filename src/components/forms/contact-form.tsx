@@ -27,41 +27,13 @@ export function ContactForm() {
   const onSubmit = async (data: FormValues) => {
     setStatus("idle");
     setErrorMsg("");
-    try {
-      const endpoint =
-        process.env.NEXT_PUBLIC_FORMSPREE_CONTACT_ENDPOINT ||
-        "https://formsubmit.co/ajax/spectral.cse@gmail.com";
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 10000);
-      const res = await fetch(endpoint, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        signal: controller.signal,
-        body: JSON.stringify({
-          ...data,
-          _subject: `[SPECTRAL Contact] ${data.subject}`,
-          _captcha: "false",
-        }),
-      });
-      clearTimeout(timer);
-      if (!res.ok) {
-        const body = await res.json().catch(() => ({}));
-        throw new Error(body.error || "Failed to send message");
-      }
-      setStatus("success");
-      reset();
-    } catch {
-      const subject = encodeURIComponent(`[SPECTRAL Contact] ${data.subject}`);
-      const body = encodeURIComponent(
-        `Name: ${data.name}\nEmail: ${data.email}\n\n${data.message}`
-      );
-      window.location.href = `mailto:spectral.cse@gmail.com?subject=${subject}&body=${body}`;
-      setStatus("success");
-      reset();
-    }
+    const subject = encodeURIComponent(`[SPECTRAL Contact] ${data.subject}`);
+    const body = encodeURIComponent(
+      `Name: ${data.name}\nEmail: ${data.email}\n\n${data.message}`
+    );
+    window.location.href = `mailto:spectral.cse@gmail.com?subject=${subject}&body=${body}`;
+    setStatus("success");
+    reset();
   };
 
   return (
