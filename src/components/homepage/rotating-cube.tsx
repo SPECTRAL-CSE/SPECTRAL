@@ -604,49 +604,43 @@ export function RotatingCube() {
             strokeWidth="10"
             strokeLinecap="round"
           />
-          {/* SPECIM IQ Protruding Concentric Optical Lens */}
-          <circle
-            cx={lensCenter.x}
-            cy={lensCenter.y}
-            r={r2(9.5 + shutterPulse * 2)}
-            fill="#020617"
-            stroke="#334155"
-            strokeWidth="2"
-          />
-          <circle
-            cx={lensCenter.x}
-            cy={lensCenter.y}
-            r={r2(7 + shutterPulse * 2)}
-            fill="#0ea5e9"
-            fillOpacity={r2(0.32 + shutterPulse * 0.45)}
-            stroke="#38bdf8"
-            strokeWidth="1.4"
-            filter="url(#neon-glow)"
-          />
-          {/* Blue/Green/Reddish optical glass reflections */}
-          <circle
-            cx={r2(lensCenter.x - 1.5)}
-            cy={r2(lensCenter.y - 1.5)}
-            r="2.2"
-            fill="#22d3ee"
-            fillOpacity="0.75"
-          />
-          <circle
-            cx={r2(lensCenter.x + 2)}
-            cy={r2(lensCenter.y + 1.5)}
-            r="1.4"
-            fill="#f43f5e"
-            fillOpacity="0.55"
-          />
-          {/* Small secondary optical sensor above main lens */}
-          <circle
-            cx={lensCenter.x}
-            cy={r2(lensCenter.y - 13)}
-            r="2.2"
-            fill="#0f172a"
-            stroke="#64748b"
-            strokeWidth="1"
-          />
+          {/* SPECIM IQ Protruding Concentric Optical Lens (rotates in 3D with camera) */}
+          <g
+            transform={`translate(${r2(lensCenter.x)}, ${r2(lensCenter.y)}) scale(${r2(
+              Math.max(0.25, Math.abs(Math.cos(ay)))
+            )}, 1)`}
+          >
+            <circle
+              cx={0}
+              cy={0}
+              r={r2(9.5 + shutterPulse * 2)}
+              fill="#020617"
+              stroke="#334155"
+              strokeWidth="2"
+            />
+            <circle
+              cx={0}
+              cy={0}
+              r={r2(7 + shutterPulse * 2)}
+              fill="#0ea5e9"
+              fillOpacity={r2(0.32 + shutterPulse * 0.45)}
+              stroke="#38bdf8"
+              strokeWidth="1.4"
+              filter="url(#neon-glow)"
+            />
+            {/* Blue/Green/Reddish optical glass reflections */}
+            <circle cx={-1.5} cy={-1.5} r="2.2" fill="#22d3ee" fillOpacity="0.75" />
+            <circle cx={2} cy={1.5} r="1.4" fill="#f43f5e" fillOpacity="0.55" />
+            {/* Small secondary optical sensor above main lens */}
+            <circle
+              cx={0}
+              cy={-13}
+              r="2.2"
+              fill="#0f172a"
+              stroke="#64748b"
+              strokeWidth="1"
+            />
+          </g>
           {/* Signature SPECIM IQ orange control button */}
           <circle
             cx={statusLed.x}
