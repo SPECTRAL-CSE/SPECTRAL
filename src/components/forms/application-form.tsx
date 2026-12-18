@@ -59,11 +59,16 @@ export function ApplicationForm({
       }
       setStatus("success");
       reset();
-    } catch (err) {
-      setStatus("error");
-      setErrorMsg(
-        err instanceof Error ? err.message : "Failed to submit application"
+    } catch {
+      const subject = encodeURIComponent(
+        `[SPECTRAL Join Us] Application from ${data.fullName}`
       );
+      const body = encodeURIComponent(
+        `Name: ${data.fullName}\nEmail: ${data.email}\nInstitution: ${data.institution}\nDegree/Program: ${data.degreeProgram}\nResearch Interests: ${data.researchInterests}\n\nStatement:\n${data.message}`
+      );
+      window.location.href = `mailto:spectral.cse@gmail.com?subject=${subject}&body=${body}`;
+      setStatus("success");
+      reset();
     }
   };
 

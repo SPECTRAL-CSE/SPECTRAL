@@ -53,11 +53,14 @@ export function ContactForm() {
       }
       setStatus("success");
       reset();
-    } catch (err) {
-      setStatus("error");
-      setErrorMsg(
-        err instanceof Error ? err.message : "Failed to send message"
+    } catch {
+      const subject = encodeURIComponent(`[SPECTRAL Contact] ${data.subject}`);
+      const body = encodeURIComponent(
+        `Name: ${data.name}\nEmail: ${data.email}\n\n${data.message}`
       );
+      window.location.href = `mailto:spectral.cse@gmail.com?subject=${subject}&body=${body}`;
+      setStatus("success");
+      reset();
     }
   };
 
