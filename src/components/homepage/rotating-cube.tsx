@@ -583,34 +583,46 @@ export function RotatingCube() {
           </g>
         )}
 
-        {/* SPECIM IQ Handheld Camera (matching HyperspectralCubeDomainVisual) */}
-        <g
-          transform={`translate(${r2(lensBase.x)}, ${r2(lensBase.y - 28)}) scale(${
-            Math.cos(ay) >= 0 ? 1.95 : -1.95
-          }, 1.95)`}
-        >
-          <rect
-            x="-23"
-            y="0"
-            width="46"
-            height="20"
-            rx="3"
-            fill="#0f172a"
-            stroke="#38bdf8"
-            strokeWidth="1.2"
+        {/* 3D SPECIM IQ Handheld Hyperspectral Camera */}
+        <g>
+          {bodyFaces.map((f, i) => (
+            <polygon
+              key={`cam-${i}`}
+              points={f.pts}
+              fill={f.shade}
+              stroke="#38bdf8"
+              strokeOpacity="0.65"
+              strokeWidth="1.2"
+            />
+          ))}
+          {/* Downward optical lens barrel & blue optical glow */}
+          <line
+            x1={lensBase.x}
+            y1={lensBase.y}
+            x2={lensCenter.x}
+            y2={lensCenter.y}
+            stroke="#0f172a"
+            strokeWidth="11"
+            strokeLinecap="round"
           />
-          <rect
-            x="-6"
-            y="20"
-            width="12"
-            height="8"
-            rx="1.5"
-            fill="#1e293b"
+          <circle
+            cx={lensCenter.x}
+            cy={lensCenter.y}
+            r={r2(8 + shutterPulse * 2.5)}
+            fill="#0ea5e9"
+            fillOpacity={r2(0.35 + shutterPulse * 0.45)}
             stroke="#38bdf8"
-            strokeWidth="1"
+            strokeWidth="1.5"
+            filter="url(#neon-glow)"
           />
-          <circle cx="0" cy="29" r="3.5" fill="#0ea5e9" fillOpacity="0.65" />
-          <circle cx="15" cy="6" r="2" fill="#22d3ee" />
+          <circle cx={lensCenter.x} cy={lensCenter.y} r="3.2" fill="#e0f2fe" />
+          {/* Camera status LED */}
+          <circle
+            cx={statusLed.x}
+            cy={statusLed.y}
+            r="2.6"
+            fill={cycle < 0.42 ? "#22d3ee" : "#34d399"}
+          />
         </g>
 
         {/* Front glass faces */}
