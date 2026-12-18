@@ -45,7 +45,7 @@ export function ApplicationForm({
         },
         body: JSON.stringify({
           ...data,
-          _subject: `[SPECTRAL Join Us] Application from ${data.name}`,
+          _subject: `[SPECTRAL Join Us] Application from ${data.fullName}`,
         }),
       });
       if (!res.ok) {
