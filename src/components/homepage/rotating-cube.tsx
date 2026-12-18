@@ -587,7 +587,11 @@ export function RotatingCube() {
         <g
           transform={`translate(${r2(lensBase.x)}, ${r2(lensBase.y - 28)}) skewY(${r2(
             Math.sin(ay) * 6
-          )}) scale(${r2(Math.cos(ay) * 1.85)}, 1.85)`}
+          )}) scale(${r2(
+            (Math.cos(ay) >= 0 ? 1 : -1) *
+              (0.55 + 0.45 * Math.abs(Math.cos(ay))) *
+              1.85
+          )}, 1.85)`}
         >
           {/* 3D Back/Side Extrusion */}
           <rect
