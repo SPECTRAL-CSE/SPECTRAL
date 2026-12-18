@@ -31,17 +31,22 @@ export function ContactForm() {
       const endpoint =
         process.env.NEXT_PUBLIC_FORMSPREE_CONTACT_ENDPOINT ||
         "https://formsubmit.co/ajax/spectral.cse@gmail.com";
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 10000);
       const res = await fetch(endpoint, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
+        signal: controller.signal,
         body: JSON.stringify({
           ...data,
           _subject: `[SPECTRAL Contact] ${data.subject}`,
+          _captcha: "false",
         }),
       });
+      clearTimeout(timer);
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
         throw new Error(body.error || "Failed to send message");
