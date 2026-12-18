@@ -50,14 +50,14 @@ export default function AdminLoginPage() {
       <div className="mb-6 flex items-center gap-3">
         <Image
           src="/logo/spectra-logo.png"
-          alt="SPECTRAL Lab Logo"
+          alt="SPECTRAL Logo"
           width={44}
           height={44}
           className="h-10 w-auto object-contain"
         />
         <div>
           <p className="text-base font-bold text-slate-900 dark:text-slate-100">
-            SPECTRAL Lab
+            SPECTRAL
           </p>
           <p className="text-xs text-slate-500 dark:text-slate-400">
             Admin Portal

@@ -28,9 +28,15 @@ export function ContactForm() {
     setStatus("idle");
     setErrorMsg("");
     try {
-      const res = await fetch("/api/submissions/contact", {
+      const endpoint =
+        process.env.NEXT_PUBLIC_FORMSPREE_CONTACT_ENDPOINT ||
+        "/api/submissions/contact";
+      const res = await fetch(endpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
         body: JSON.stringify(data),
       });
       if (!res.ok) {

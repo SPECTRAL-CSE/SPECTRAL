@@ -25,13 +25,14 @@ import {
   HyperspectralCubeDomainVisual,
   SpectroscopyPrismVisual,
 } from "@/components/homepage/domain-visuals";
+import { AboutHeroVisual } from "@/components/about/about-hero-visual";
 import { XaiLeafVisual } from "@/components/homepage/xai-leaf-visual";
 import { UavAgriVisual } from "@/components/homepage/uav-agri-visual";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Overview, vision, mission, research philosophy, and institutional affiliation of SPECTRAL Lab at PUST.",
+    "Overview, vision, mission, research philosophy, and institutional affiliation of SPECTRAL at PUST.",
 };
 
 export default async function AboutPage() {
@@ -49,7 +50,7 @@ export default async function AboutPage() {
     },
     {
       title: "Physical Interpretability",
-      desc: "Connecting machine learning predictions with meaningful SPECTRAL Lab and physical properties.",
+      desc: "Connecting machine learning predictions with meaningful SPECTRAL and physical properties.",
       Icon: Microscope,
     },
     {
@@ -62,7 +63,7 @@ export default async function AboutPage() {
   const showcaseItems = [
     {
       title: "Hyperspectral Imaging (HSI)",
-      caption: "3D hyperspectral data cube acquisition with visible SPECTRAL Lab bands.",
+      caption: "3D hyperspectral data cube acquisition with visible SPECTRAL bands.",
       Visual: HyperspectralCubeDomainVisual,
     },
     {
@@ -81,8 +82,8 @@ export default async function AboutPage() {
       Visual: ComputerVisionLeafVisual,
     },
     {
-      title: "SPECTRAL Lab Feature Selection",
-      caption: "Deep neural architectures learning compact SPECTRAL Lab representations.",
+      title: "SPECTRAL Feature Selection",
+      caption: "Deep neural architectures learning compact SPECTRAL representations.",
       Visual: AiMlNetworkVisual,
     },
     {
@@ -95,11 +96,11 @@ export default async function AboutPage() {
   const infrastructurePanels = [
     {
       title: "High-Performance Computing & AI",
-      desc: "GPU-accelerated training environments for deep SPECTRAL Lab models.",
+      desc: "GPU-accelerated training environments for deep SPECTRAL models.",
       Icon: Cpu,
     },
     {
-      title: "SPECTRAL Lab Imaging & Sensing",
+      title: "SPECTRAL Imaging & Sensing",
       desc: "Calibrated optical sensing and hyperspectral acquisition workflows.",
       Icon: Microscope,
     },
@@ -110,7 +111,7 @@ export default async function AboutPage() {
     },
     {
       title: "Data Visualization & Analytics",
-      desc: "Interactive SPECTRAL Lab signature inspection and XAI attribution tools.",
+      desc: "Interactive SPECTRAL signature inspection and XAI attribution tools.",
       Icon: BarChart3,
     },
   ];
@@ -118,28 +119,26 @@ export default async function AboutPage() {
   return (
     <div>
       {/* 1. Hero Section */}
-      <section className="border-b border-slate-200 bg-white py-8 dark:border-slate-800 dark:bg-slate-950">
+      <section className="border-b border-slate-200 bg-gradient-to-b from-slate-50/80 to-white py-12 dark:border-slate-800 dark:from-slate-900/40 dark:to-slate-950 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-10 rounded-xl border border-slate-800 bg-[#060d1a] px-6 py-12 text-white sm:px-10 lg:grid-cols-12 lg:py-16">
+          <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <p className="font-mono text-xs font-semibold uppercase tracking-widest text-sky-400">
+              <p className="font-mono text-xs font-semibold uppercase tracking-widest text-sky-700 dark:text-sky-400">
                 {settings.department} · {settings.university}
               </p>
-              <h1 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-                About {settings.labShortName.replace(/SPECTRAL Lab/gi, "SPECTRAL Lab")}
+              <h1 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl dark:text-slate-100">
+                About SPECTRAL
               </h1>
-              <p className="mt-4 text-lg font-medium leading-snug text-sky-200 sm:text-xl">
+              <p className="mt-4 text-lg font-medium leading-snug text-sky-800 sm:text-xl dark:text-sky-300">
                 Advancing Scientific Discovery through Spectroscopy, Explainable AI, and Intelligent Computer Vision.
               </p>
-              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
+              <p className="mt-4 max-w-2xl text-justify text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
                 {settings.labFullName} — an academic research laboratory within the {settings.department}, {settings.university}, Pabna, Bangladesh.
               </p>
             </div>
             <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-lg border border-slate-800 bg-[#040914] shadow-lg">
-                <div className="aspect-[16/10] w-full">
-                  <HyperspectralCubeDomainVisual />
-                </div>
+              <div className="rounded-xl border border-slate-200/80 bg-[#060d1a] p-2 shadow-sm dark:border-slate-800">
+                <AboutHeroVisual />
               </div>
             </div>
           </div>
@@ -156,8 +155,8 @@ export default async function AboutPage() {
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-100">
               Laboratory Overview
             </h2>
-            <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
-              {about.overview}
+            <p className="mt-4 whitespace-pre-line text-justify text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
+              {about.overview.replace(/^\[PLACEHOLDER\]\s*/i, "")}
             </p>
           </FadeIn>
           <FadeIn delay={0.08} className="lg:col-span-5">
@@ -182,8 +181,8 @@ export default async function AboutPage() {
                 <h2 className="mt-4 text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
                   Vision
                 </h2>
-                <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                  {about.vision}
+                <p className="mt-3 whitespace-pre-line text-justify text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  {about.vision.replace(/^\[PLACEHOLDER\]\s*/i, "")}
                 </p>
               </div>
 
@@ -194,8 +193,8 @@ export default async function AboutPage() {
                 <h2 className="mt-4 text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
                   Mission
                 </h2>
-                <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                  {about.mission}
+                <p className="mt-3 whitespace-pre-line text-justify text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  {about.mission.replace(/^\[PLACEHOLDER\]\s*/i, "")}
                 </p>
               </div>
             </div>
@@ -207,15 +206,15 @@ export default async function AboutPage() {
       <section className="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
           <FadeIn>
-            <div className="max-w-3xl">
+            <div>
               <p className="font-mono text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400">
                 Core Principles
               </p>
               <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-100">
                 Our Research Philosophy
               </h2>
-              <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                {about.researchPhilosophy}
+              <p className="mt-3 whitespace-pre-line text-justify text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                {about.researchPhilosophy.replace(/^\[PLACEHOLDER\]\s*/i, "")}
               </p>
             </div>
 
@@ -243,15 +242,15 @@ export default async function AboutPage() {
       <section className="border-b border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-900/30">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
           <FadeIn>
-            <div className="max-w-3xl">
+            <div>
               <p className="font-mono text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400">
                 Scientific Pipeline
               </p>
               <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-100">
                 Research Methodology
               </h2>
-              <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                {about.researchMethodology}
+              <p className="mt-3 whitespace-pre-line text-justify text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                {about.researchMethodology.replace(/^\[PLACEHOLDER\]\s*/i, "")}
               </p>
             </div>
             <MethodologyWorkflow />
@@ -269,8 +268,8 @@ export default async function AboutPage() {
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-100">
               Interdisciplinary Research Approach
             </h2>
-            <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-              {about.interdisciplinaryApproach}
+            <p className="mt-4 whitespace-pre-line text-justify text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              {about.interdisciplinaryApproach.replace(/^\[PLACEHOLDER\]\s*/i, "")}
             </p>
           </FadeIn>
           <FadeIn delay={0.08} className="lg:col-span-7">
@@ -361,8 +360,11 @@ export default async function AboutPage() {
                 Our Journey
               </h2>
               <div className="mt-6 border-l-2 border-sky-600/40 pl-5">
-                <p className="whitespace-pre-line text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                  {about.labHistory || "Laboratory history and founding milestones will be updated soon."}
+                <p className="font-mono text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400">
+                  September 20, 2025
+                </p>
+                <p className="mt-1.5 whitespace-pre-line text-justify text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  SPECTRAL started its journey on September 20, 2025, within the Department of Computer Science and Engineering at Pabna University of Science and Technology (PUST).
                 </p>
               </div>
             </FadeIn>
@@ -375,10 +377,6 @@ export default async function AboutPage() {
               <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
                 Research Infrastructure & Facilities
               </h2>
-              <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                {about.infrastructure ||
-                  "Details of computing resources, SPECTRAL Lab imaging equipment, and laboratory facilities will be updated as the laboratory infrastructure develops."}
-              </p>
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
                 {infrastructurePanels.map(({ title, desc, Icon }) => (
                   <div
@@ -397,31 +395,6 @@ export default async function AboutPage() {
               </div>
             </FadeIn>
           </div>
-        </div>
-      </section>
-
-      {/* 11. Closing Section */}
-      <section className="bg-[#060d1a] text-white">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-16 sm:px-6 lg:flex-row lg:items-center lg:px-8">
-          <div className="max-w-2xl">
-            <p className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-sky-400">
-              <Sparkles className="h-3.5 w-3.5" />
-              SPECTRAL Lab · PUST
-            </p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
-              Exploring SPECTRAL Lab Intelligence. Advancing Scientific Discovery.
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-slate-300">
-              At SPECTRAL Lab, we bring together artificial intelligence, spectroscopy, and scientific insight to develop interpretable and impactful research solutions.
-            </p>
-          </div>
-          <Link
-            href="/contact"
-            className="group inline-flex h-11 shrink-0 items-center gap-2 rounded-md bg-sky-600 px-6 text-sm font-medium text-white transition-colors duration-200 hover:bg-sky-500"
-          >
-            Contact the Lab
-            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-          </Link>
         </div>
       </section>
     </div>

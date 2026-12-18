@@ -17,7 +17,7 @@ export async function generateMetadata({
   if (!pub) return { title: "Publication Not Found" };
   return {
     title: pub.title,
-    description: pub.abstract.slice(0, 160),
+    description: pub.abstract?.slice(0, 160) ?? pub.venue,
   };
 }
 

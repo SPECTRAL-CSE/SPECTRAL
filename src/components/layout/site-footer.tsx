@@ -7,24 +7,21 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
 
   return (
     <footer className="border-t border-slate-800 bg-[#071426] text-slate-300">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-4">
-          <div className="md:col-span-2">
+      <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
+        <div className="grid gap-6 md:grid-cols-12">
+          <div className="md:col-span-5">
             <div className="flex items-center gap-3">
-              <div className="rounded-lg bg-white/95 p-1.5">
+              <div className="rounded-md bg-white/95 px-2 py-0.5">
                 <Image
                   src="/logo/spectra-logo.png"
-                  alt="SPECTRAL Lab Logo"
+                  alt="SPECTRAL Logo"
                   width={120}
                   height={44}
                   unoptimized
-                  className="h-9 w-auto object-contain"
+                  className="h-8 w-auto object-contain"
                 />
               </div>
               <div>
-                <p className="text-sm font-semibold text-white">
-                  {settings.labShortName}
-                </p>
                 <p className="text-xs text-slate-400">
                   {settings.department}
                 </p>
@@ -38,11 +35,11 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
             </p>
           </div>
 
-          <div>
+          <div className="md:col-span-4">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-white">
               Navigation
             </h3>
-            <ul className="mt-3 space-y-2 text-sm text-slate-300">
+            <ul className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs text-slate-300 sm:grid-cols-3">
               <li>
                 <Link href="/about" className="hover:text-sky-700 dark:hover:text-sky-400">
                   About
@@ -81,11 +78,11 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
             </ul>
           </div>
 
-          <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-slate-100">
+          <div className="md:col-span-3">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-white">
               Connect
             </h3>
-            <ul className="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-400">
+            <ul className="mt-2 space-y-1 text-xs text-slate-600 dark:text-slate-400">
               <li>
                 <Link href="/join-us" className="hover:text-sky-700 dark:hover:text-sky-400">
                   Join the Lab
@@ -150,12 +147,6 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
           <p>
             © {year} {settings.labShortName}, {settings.department}, {settings.university}.
           </p>
-          <Link
-            href="/admin"
-            className="hover:text-sky-700 dark:hover:text-sky-400"
-          >
-            Admin Portal
-          </Link>
         </div>
       </div>
     </footer>

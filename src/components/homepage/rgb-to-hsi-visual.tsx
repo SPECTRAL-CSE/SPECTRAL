@@ -20,7 +20,7 @@ const NN_LAYERS = [
   { x: 158, label: "RGB Input", nodes: [92, 118, 144] },
   { x: 196, label: "Feature Extraction", nodes: [78, 102, 126, 150] },
   { x: 234, label: "Deep Feature Learning", nodes: [78, 102, 126, 150] },
-  { x: 272, label: "SPECTRAL Lab Reconstruction", nodes: [84, 108, 132, 156] },
+  { x: 272, label: "SPECTRAL Reconstruction", nodes: [84, 108, 132, 156] },
 ];
 
 function clamp01(v: number): number {
@@ -114,7 +114,7 @@ export function RgbToHsiVisual() {
         {/* Converged realistic plant RGB image */}
         <g opacity={Math.round(rgbConverge * 100) / 100} clipPath="url(#leaf-patch-clip)">
           <image
-            href="/images/leaf.png"
+            href="/images/apple.jpg"
             x="0"
             y="0"
             width="72"

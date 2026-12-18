@@ -36,7 +36,7 @@ export default async function ResearchAreaDetailPage({
   ]);
 
   const relatedProjects = projects.filter(
-    (p) => area.relatedProjectIds.includes(p.id) || p.researchAreaId === area.id
+    (p) => area.relatedProjectIds?.includes(p.id) || p.researchAreaId === area.id
   );
   const relatedPublications = publications.filter(
     (p) =>

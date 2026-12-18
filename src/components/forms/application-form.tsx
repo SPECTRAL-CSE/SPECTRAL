@@ -34,9 +34,15 @@ export function ApplicationForm({
     setStatus("idle");
     setErrorMsg("");
     try {
-      const res = await fetch("/api/submissions/applications", {
+      const endpoint =
+        process.env.NEXT_PUBLIC_FORMSPREE_JOIN_ENDPOINT ||
+        "/api/submissions/applications";
+      const res = await fetch(endpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
         body: JSON.stringify(data),
       });
       if (!res.ok) {
@@ -57,7 +63,7 @@ export function ApplicationForm({
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
       {status === "success" && (
         <div className="rounded-md border border-sky-200 bg-sky-50 p-3 text-sm text-sky-800 dark:border-sky-800 dark:bg-sky-950/60 dark:text-sky-200">
-          Your application has been submitted. Thank you for your interest in SPECTRAL Lab.
+          Your application has been submitted. Thank you for your interest in SPECTRAL.
         </div>
       )}
       {status === "error" && (

@@ -138,11 +138,11 @@ export default async function ProjectDetailPage({
             {[
               {
                 title: "Hyperspectral Imaging",
-                desc: "Spatial-SPECTRAL Lab data acquisition across visible and near-infrared bands.",
+                desc: "Spatial-SPECTRAL data acquisition across visible and near-infrared bands.",
               },
               {
                 title: "Deep Learning Reconstruction",
-                desc: "Reconstructing high-dimensional SPECTRAL Lab cubes from low-cost RGB cameras.",
+                desc: "Reconstructing high-dimensional SPECTRAL cubes from low-cost RGB cameras.",
               },
               {
                 title: "Explainable AI (XAI)",

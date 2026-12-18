@@ -64,7 +64,7 @@ export function AdminShell({
           <Link href="/admin/dashboard" className="flex items-center gap-2.5">
             <Image
               src="/logo/spectra-logo.png"
-              alt="SPECTRAL Lab"
+              alt="SPECTRAL"
               width={32}
               height={32}
               className="h-8 w-auto object-contain"

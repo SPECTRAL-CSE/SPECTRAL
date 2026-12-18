@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 export const metadata: Metadata = {
   title: "Research Areas",
   description:
-    "Explore the interdisciplinary research areas of SPECTRAL Lab in spectroscopy, hyperspectral imaging, computer vision, and explainable AI.",
+    "Explore the interdisciplinary research areas of SPECTRAL in spectroscopy, hyperspectral imaging, computer vision, and explainable AI.",
 };
 
 export default async function ResearchPage() {
@@ -21,7 +21,7 @@ export default async function ResearchPage() {
           Research Areas
         </h1>
         <p className="mt-2 max-w-3xl text-sm text-slate-600 dark:text-slate-400">
-          SPECTRAL Lab conducts foundational and applied research across spectroscopic perception, computer vision, explainable artificial intelligence, and scientific computing.
+          SPECTRAL conducts foundational and applied research across spectroscopic perception, computer vision, explainable artificial intelligence, and scientific computing.
         </p>
       </div>
 

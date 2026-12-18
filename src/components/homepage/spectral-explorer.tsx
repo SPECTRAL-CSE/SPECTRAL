@@ -69,13 +69,13 @@ export function SpectralExplorer() {
 
   return (
     <div className="grid gap-8 lg:grid-cols-12">
-      {/* Left: Interactive SPECTRAL Lab Signature Graph */}
+      {/* Left: Interactive SPECTRAL Signature Graph */}
       <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-7 dark:border-slate-800 dark:bg-slate-900/70">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <Badge variant="sky">Illustrative Simulation</Badge>
             <h3 className="mt-2 text-lg font-semibold text-slate-900 dark:text-slate-100">
-              Interactive SPECTRAL Lab Signature
+              Interactive SPECTRAL Signature
             </h3>
           </div>
           <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
@@ -92,13 +92,13 @@ export function SpectralExplorer() {
           items={BANDS.map((b) => ({ value: b.id, label: b.name }))}
         />
 
-        {/* SVG SPECTRAL Lab Curve */}
+        {/* SVG SPECTRAL Curve */}
         <div className="mt-5 overflow-hidden rounded-lg border border-slate-100 bg-slate-50/60 p-3 dark:border-slate-800 dark:bg-slate-950/60">
           <svg
             viewBox="0 0 600 220"
             className="h-52 w-full"
             role="img"
-            aria-label="Simulated vegetation SPECTRAL Lab reflectance curve"
+            aria-label="Simulated vegetation SPECTRAL reflectance curve"
           >
             {/* Grid lines */}
             {[40, 85, 130, 175].map((y) => (
@@ -204,7 +204,7 @@ export function SpectralExplorer() {
           <SlidersHorizontal className="h-4 w-4 text-sky-600" />
         </div>
         <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-          Drag the slider to compare standard RGB imaging against simulated SPECTRAL Lab false-color analysis.
+          Drag the slider to compare standard RGB imaging against simulated SPECTRAL false-color analysis.
         </p>
 
         <div className="relative mt-5 h-60 w-full overflow-hidden rounded-lg border border-slate-200 bg-slate-900 dark:border-slate-700">

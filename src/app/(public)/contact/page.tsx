@@ -7,7 +7,7 @@ import { ContactForm } from "@/components/forms/contact-form";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Contact SPECTRAL Lab at the Department of Computer Science and Engineering, Pabna University of Science and Technology.",
+    "Contact SPECTRAL at the Department of Computer Science and Engineering, Pabna University of Science and Technology.",
 };
 
 export default async function ContactPage() {
@@ -16,19 +16,17 @@ export default async function ContactPage() {
   return (
     <div>
       {/* 1. Hero Section */}
-      <section className="border-b border-slate-200 bg-white py-8 dark:border-slate-800 dark:bg-slate-950">
+      <section className="border-b border-slate-200 bg-gradient-to-b from-slate-50/80 to-white py-12 dark:border-slate-800 dark:from-slate-900/40 dark:to-slate-950 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-xl border border-slate-800 bg-[#0B1220] px-6 py-12 text-white sm:px-10 lg:py-16">
-            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-sky-400">
-              SPECTRAL Lab · {settings.department}
-            </p>
-            <h1 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-              Get in Touch
-            </h1>
-            <p className="mt-4 max-w-2xl text-base font-medium leading-relaxed text-sky-100/90 sm:text-lg">
-              Connect with SPECTRAL Lab for Research Collaboration, Academic Inquiries, and Scientific Engagement.
-            </p>
-          </div>
+          <p className="font-mono text-xs font-semibold uppercase tracking-widest text-sky-700 dark:text-sky-400">
+            SPECTRAL · {settings.department}
+          </p>
+          <h1 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl dark:text-slate-100">
+            Get in Touch
+          </h1>
+          <p className="mt-4 max-w-2xl text-base font-medium leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
+            Connect with SPECTRAL for Research Collaboration, Academic Inquiries, and Scientific Engagement.
+          </p>
         </div>
       </section>
 
@@ -123,26 +121,6 @@ export default async function ContactPage() {
         </div>
       </section>
 
-      {/* 3. Research Collaboration Closing Section */}
-      <section className="bg-[#0B1220] py-14 text-white">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 sm:px-6 lg:flex-row lg:items-center lg:px-8">
-          <div>
-            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
-              Let&apos;s Collaborate on Scientific Discovery.
-            </h2>
-            <p className="mt-2 max-w-2xl text-sm text-slate-300">
-              We welcome meaningful academic discussions, interdisciplinary research initiatives, and scientific collaborations.
-            </p>
-          </div>
-          <a
-            href="#contact-form"
-            className="group inline-flex h-11 shrink-0 items-center gap-2 rounded-md bg-sky-600 px-6 text-sm font-medium text-white transition-colors duration-200 hover:bg-sky-500"
-          >
-            Send an Inquiry
-            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-          </a>
-        </div>
-      </section>
     </div>
   );
 }

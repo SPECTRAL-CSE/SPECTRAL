@@ -8,7 +8,7 @@ import { Card } from "@/components/ui/card";
 export const metadata: Metadata = {
   title: "Founder",
   description:
-    "Founder & Principal Investigator of SPECTRAL Lab — Dr. Md. Toukir Ahmed.",
+    "Founder & Principal Investigator of SPECTRAL — Dr. Md. Toukir Ahmed.",
 };
 
 export default async function FounderPage() {
@@ -23,7 +23,7 @@ export default async function FounderPage() {
           Founder & Principal Investigator
         </h1>
         <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-          Leadership of SPECTRAL Lab, Department of CSE, Pabna University of Science and Technology.
+          Leadership of SPECTRAL, Department of CSE, Pabna University of Science and Technology.
         </p>
       </div>
 

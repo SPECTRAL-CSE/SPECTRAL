@@ -22,7 +22,7 @@ const NAV_ITEMS = [
   { href: "/contact", label: "Contact" },
 ];
 
-export function SiteHeader({ shortName = "SPECTRAL Lab" }: { shortName?: string }) {
+export function SiteHeader({ shortName = "SPECTRAL" }: { shortName?: string }) {
   const pathname = usePathname();
   const { theme, setTheme } = useTheme();
   const [mobileOpen, setMobileOpen] = React.useState(false);
@@ -42,7 +42,7 @@ export function SiteHeader({ shortName = "SPECTRAL Lab" }: { shortName?: string 
         >
           <Image
             src="/logo/spectra-logo.png"
-            alt="SPECTRAL Lab Logo"
+            alt="SPECTRAL Logo"
             width={160}
             height={56}
             unoptimized

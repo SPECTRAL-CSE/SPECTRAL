@@ -6,10 +6,12 @@ import { Badge } from "@/components/ui/badge";
 import { formatDate } from "@/lib/utils/cn";
 import { PROJECT_STATUS_LABELS } from "@/types";
 import { HeroLogo } from "@/components/homepage/hero-logo";
+import { NewsTicker } from "@/components/homepage/news-ticker";
 import { RotatingCube } from "@/components/homepage/rotating-cube";
 import { ResearchAreasGrid } from "@/components/homepage/research-areas-grid";
 import { SpectralWaveDivider } from "@/components/homepage/spectral-wave-divider";
 import { VisualResearchCards } from "@/components/homepage/visual-research-cards";
+import { ProjectImageSlider } from "@/components/homepage/project-image-slider";
 import { AnimatedCounter, FadeIn } from "@/components/ui/motion";
 
 export default async function HomePage() {
@@ -32,7 +34,9 @@ export default async function HomePage() {
     .sort((a, b) => b.year - a.year)
     .slice(0, 4);
   const visiblePeople = people.filter((p) => p.visible);
-  const latestNews = news.filter((n) => n.published).slice(0, 3);
+  const latestNews = news
+    .filter((n) => n.published && !n.isPlaceholder)
+    .slice(0, 3);
 
   const currentResearchersCount = visiblePeople.filter(
     (p) => !["previous_ra", "alumni"].includes(p.category)
@@ -47,7 +51,7 @@ export default async function HomePage() {
             <HeroLogo />
 
             <p className="mt-5 text-xs font-semibold uppercase tracking-widest text-sky-700 dark:text-sky-400">
-              Seeing Beyond the Visible.
+              BEYOND THE VISIBLE.
             </p>
 
             <h1 className="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl dark:text-slate-50">
@@ -59,7 +63,7 @@ export default async function HomePage() {
             </p>
 
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
-              {settings.heroHeadline}
+              Advancing Scientific Discovery through Spectroscopy, Computer Vision, Explainable AI, Foundation Models, and Agentic AI.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
@@ -91,7 +95,7 @@ export default async function HomePage() {
           <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-slate-200 sm:grid-cols-4 dark:divide-slate-800">
             <div className="px-6 py-6 text-center">
               <p className="text-3xl font-bold text-slate-900 dark:text-slate-100">
-                <AnimatedCounter value={sortedAreas.length} />
+                <AnimatedCounter value={6} />
               </p>
               <p className="mt-1 text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Research Domains
@@ -99,7 +103,7 @@ export default async function HomePage() {
             </div>
             <div className="px-6 py-6 text-center">
               <p className="text-3xl font-bold text-slate-900 dark:text-slate-100">
-                <AnimatedCounter value={projects.length} />
+                <AnimatedCounter value={1} />
               </p>
               <p className="mt-1 text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Research Projects
@@ -107,7 +111,7 @@ export default async function HomePage() {
             </div>
             <div className="px-6 py-6 text-center">
               <p className="text-3xl font-bold text-slate-900 dark:text-slate-100">
-                <AnimatedCounter value={publications.length} />
+                <AnimatedCounter value={4} />
               </p>
               <p className="mt-1 text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Publications
@@ -115,7 +119,7 @@ export default async function HomePage() {
             </div>
             <div className="px-6 py-6 text-center">
               <p className="text-3xl font-bold text-slate-900 dark:text-slate-100">
-                <AnimatedCounter value={currentResearchersCount} />
+                <AnimatedCounter value={4} />
               </p>
               <p className="mt-1 text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Team Members
@@ -125,6 +129,33 @@ export default async function HomePage() {
         </section>
       )}
 
+      {/* Latest News & Announcements (Highlights) */}
+      <section className="border-t border-slate-200 bg-slate-50/60 dark:border-slate-800 dark:bg-slate-900/30">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+          <FadeIn>
+            <div className="flex items-end justify-between gap-4">
+              <div>
+                <p className="font-mono text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400">
+                  Highlights
+                </p>
+                <h2 className="mt-1 flex items-center gap-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+                  <Newspaper className="h-5 w-5 text-sky-600" />
+                  Latest News &amp; Announcements
+                </h2>
+              </div>
+              <Link
+                href="/news"
+                className="text-sm font-medium text-sky-700 hover:text-sky-800 dark:text-sky-400"
+              >
+                All news →
+              </Link>
+            </div>
+
+            <NewsTicker items={latestNews} />
+          </FadeIn>
+        </div>
+      </section>
+
       {/* 3. Visual Research Showcase (Image-First, Minimal Text) */}
       <section className="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
@@ -133,7 +164,7 @@ export default async function HomePage() {
               <div>
                 <Badge variant="sky">Visual Research</Badge>
                 <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-100">
-                  Where SPECTRAL Lab Science Meets AI.
+                  Where SPECTRAL Science Meets AI.
                 </h2>
               </div>
               <Link
@@ -214,17 +245,15 @@ export default async function HomePage() {
                     className="group flex flex-col justify-between p-6 transition-colors duration-200 hover:bg-slate-50/80 dark:hover:bg-slate-900/60"
                   >
                     <div>
-                      {project.imageUrl && (
-                        <div className="relative mb-5 aspect-[16/10] w-full overflow-hidden rounded-md border border-slate-200/80 bg-slate-100 dark:border-slate-800 dark:bg-slate-900">
-                          <Image
-                            src={project.imageUrl}
-                            alt={project.title}
-                            fill
-                            unoptimized
-                            className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]"
-                          />
-                        </div>
-                      )}
+                      <ProjectImageSlider
+                        images={
+                          project.imageUrl &&
+                          project.imageUrl !== "/images/inception.jpg"
+                            ? [project.imageUrl, "/images/inception.jpg", "/images/inception2.jpeg"]
+                            : ["/images/inception.jpg", "/images/inception2.jpeg"]
+                        }
+                        alt={project.title}
+                      />
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-wider text-sky-700 dark:text-sky-400">
                           <span className="h-1.5 w-1.5 rounded-full bg-sky-600 dark:bg-sky-400" />
@@ -255,78 +284,6 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* 8. Latest News */}
-      {latestNews.length > 0 && (
-        <section className="border-t border-slate-200 bg-slate-50/60 dark:border-slate-800 dark:bg-slate-900/30">
-          <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-            <FadeIn>
-              <div className="flex items-end justify-between gap-4">
-                <div>
-                  <h2 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
-                    <Newspaper className="h-5 w-5 text-sky-600" />
-                    Latest News & Announcements
-                  </h2>
-                </div>
-                <Link
-                  href="/news"
-                  className="text-sm font-medium text-sky-700 hover:text-sky-800 dark:text-sky-400"
-                >
-                  All news →
-                </Link>
-              </div>
-
-              <div className="mt-8 divide-y divide-slate-200 rounded-lg border border-slate-200/90 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900/70">
-                {latestNews.map((item) => (
-                  <Link
-                    key={item.id}
-                    href={`/news/${item.slug}`}
-                    className="group flex flex-col gap-3 p-5 transition-colors duration-200 hover:bg-slate-50 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8 dark:hover:bg-slate-900"
-                  >
-                    <div className="flex-1">
-                      <div className="flex flex-wrap items-center gap-3">
-                        <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
-                          {formatDate(item.publicationDate)}
-                        </span>
-                        <h3 className="text-base font-semibold tracking-tight text-slate-900 transition-colors duration-200 group-hover:text-sky-700 dark:text-slate-100 dark:group-hover:text-sky-400">
-                          {item.title}
-                        </h3>
-                      </div>
-                      <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                        {item.excerpt}
-                      </p>
-                    </div>
-                    <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-sky-700 dark:text-sky-400">
-                      Read
-                      <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
-                    </span>
-                  </Link>
-                ))}
-              </div>
-            </FadeIn>
-          </div>
-        </section>
-      )}
-
-      {/* 9. Join the Lab CTA */}
-      <section className="border-t border-slate-200 bg-slate-900 text-white dark:border-slate-800">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-14 sm:px-6 lg:flex-row lg:items-center lg:px-8">
-          <div>
-            <h2 className="text-2xl font-bold tracking-tight">
-              Interested in Research at {settings.labShortName}?
-            </h2>
-            <p className="mt-2 max-w-2xl text-sm text-slate-300">
-              We welcome motivated undergraduate students, thesis candidates, and research assistants in Computer Science and Engineering at PUST.
-            </p>
-          </div>
-          <Link
-            href="/join-us"
-            className="inline-flex h-11 shrink-0 items-center gap-2 rounded-md bg-sky-600 px-6 text-sm font-medium text-white transition-colors hover:bg-sky-500"
-          >
-            Explore Opportunities
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-      </section>
     </div>
   );
 }

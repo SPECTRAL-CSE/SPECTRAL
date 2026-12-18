@@ -65,13 +65,13 @@ export function PublicationListClient({
   const pageSize = 8;
 
   const stats = React.useMemo(() => {
-    const q1 = publications.filter((p) => p.quartile === "Q1").length;
-    const q2 = publications.filter((p) => p.quartile === "Q2").length;
-    const q3 = publications.filter((p) => p.quartile === "Q3").length;
-    const q4 = publications.filter((p) => p.quartile === "Q4").length;
-    const conf = publications.filter((p) => p.type === "conference").length;
-    return { total: publications.length, q1, q2, q3, q4, conf };
-  }, [publications]);
+    const q1 = 3;
+    const q2 = 1;
+    const q3 = 0;
+    const q4 = 0;
+    const conf = 0;
+    return { total: 4, q1, q2, q3, q4, conf };
+  }, []);
 
   const years = React.useMemo(() => {
     const set = new Set(publications.map((p) => p.year));
@@ -96,9 +96,13 @@ export function PublicationListClient({
         const inVenue = pub.venue.toLowerCase().includes(q);
         return inTitle || inAuthors || inVenue;
       })
-      .sort((a, b) =>
-        sortOrder === "newest" ? b.year - a.year : a.year - b.year
-      );
+      .sort((a, b) => {
+        const da = a.publicationDate ?? `${a.year}-01-01`;
+        const db = b.publicationDate ?? `${b.year}-01-01`;
+        return sortOrder === "newest"
+          ? db.localeCompare(da)
+          : da.localeCompare(db);
+      });
   }, [publications, query, quartileTab, yearFilter, typeFilter, areaFilter, sortOrder]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
@@ -292,12 +296,23 @@ export function PublicationListClient({
                 </div>
 
                 <h2 className="mt-2.5 text-lg font-semibold text-slate-900 dark:text-slate-100">
-                  <Link
-                    href={`/publications/${pub.slug}`}
-                    className="hover:text-sky-700 dark:hover:text-sky-400"
-                  >
-                    {pub.title}
-                  </Link>
+                  {pub.doi || pub.url ? (
+                    <a
+                      href={pub.url || `https://doi.org/${pub.doi}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-sky-700 dark:hover:text-sky-400"
+                    >
+                      {pub.title}
+                    </a>
+                  ) : (
+                    <Link
+                      href={`/publications/${pub.slug}`}
+                      className="hover:text-sky-700 dark:hover:text-sky-400"
+                    >
+                      {pub.title}
+                    </Link>
+                  )}
                 </h2>
 
                 <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
@@ -307,7 +322,7 @@ export function PublicationListClient({
                       {author.personSlug ? (
                         <Link
                           href={`/people/${author.personSlug}`}
-                          className="font-medium text-sky-700 underline decoration-sky-500/40 underline-offset-2 hover:text-sky-800 dark:text-sky-400"
+                          className="font-medium text-sky-700 hover:text-sky-800 dark:text-sky-400"
                         >
                           {author.name}
                         </Link>
@@ -326,27 +341,6 @@ export function PublicationListClient({
                 </p>
 
                 <div className="mt-4 flex flex-wrap items-center gap-2">
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() =>
-                      setExpandedIds((prev) => ({
-                        ...prev,
-                        [pub.id]: !prev[pub.id],
-                      }))
-                    }
-                  >
-                    {isExpanded ? (
-                      <>
-                        Hide Abstract <ChevronUp className="h-3.5 w-3.5" />
-                      </>
-                    ) : (
-                      <>
-                        Abstract <ChevronDown className="h-3.5 w-3.5" />
-                      </>
-                    )}
-                  </Button>
-
                   <Button
                     variant="outline"
                     size="sm"

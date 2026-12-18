@@ -41,6 +41,7 @@ export function UavAgriVisual() {
   return (
     <svg
       viewBox="0 0 380 215"
+      preserveAspectRatio="none"
       className="h-full w-full bg-slate-950"
       role="img"
       aria-label="3D UAV-Based Precision Agriculture and Multispectral Crop Monitoring"

@@ -47,7 +47,7 @@ export default function AdminNewsPage() {
         category: "announcements",
         excerpt: "",
         content: "",
-        author: "SPECTRAL Lab",
+        author: "SPECTRAL",
         publicationDate: new Date().toISOString().slice(0, 10),
         featured: false,
         published: true,

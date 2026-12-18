@@ -69,12 +69,11 @@ export function ProjectsFilterClient({
   return (
     <>
       {/* Animated Project Statistics Bar */}
-      <div className="mb-8 grid grid-cols-2 divide-x divide-y divide-slate-200 overflow-hidden rounded-lg border border-slate-200 bg-white sm:grid-cols-4 sm:divide-y-0 dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900/70">
+      <div className="mb-8 grid grid-cols-1 divide-y divide-slate-200 overflow-hidden rounded-lg border border-slate-200 bg-white sm:grid-cols-3 sm:divide-x sm:divide-y-0 dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900/70">
         {[
           { label: "Total Projects", value: stats.total, accent: "text-slate-900 dark:text-slate-100" },
           { label: "Ongoing Projects", value: stats.ongoing, accent: "text-emerald-700 dark:text-emerald-400" },
           { label: "Completed Projects", value: stats.completed, accent: "text-blue-700 dark:text-blue-400" },
-          { label: "Research Domains", value: stats.domains, accent: "text-sky-700 dark:text-sky-400" },
         ].map((stat) => (
           <div key={stat.label} className="px-4 py-5 text-center">
             <p className={`text-3xl font-bold ${stat.accent}`}>
@@ -128,7 +127,9 @@ export function ProjectsFilterClient({
               const imgSrc = project.imageUrl || "/images/inception.jpg";
               return (
                 <Link
-                  href={`/projects/${project.slug}`}
+                  href="https://icsetep-pustcse-b9.github.io/"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="group mt-6 grid overflow-hidden rounded-xl border border-slate-200/90 bg-white transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-sky-500/50 hover:shadow-md md:grid-cols-12 dark:border-slate-800 dark:bg-slate-900/70"
                 >
                   <div className="relative min-h-[260px] w-full overflow-hidden bg-slate-100 sm:min-h-[320px] md:col-span-5 dark:bg-slate-900">
@@ -160,7 +161,7 @@ export function ProjectsFilterClient({
                       <h2 className="mt-4 text-2xl font-bold tracking-tight text-slate-900 transition-colors duration-200 group-hover:text-sky-700 dark:text-slate-100 dark:group-hover:text-sky-400">
                         {project.title}
                       </h2>
-                      <p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">
+                      <p className="mt-3 text-justify text-base leading-relaxed text-slate-600 dark:text-slate-300">
                         {project.description}
                       </p>
                     </div>
@@ -185,7 +186,9 @@ export function ProjectsFilterClient({
               {filtered.map((project) => (
                 <Link
                   key={project.id}
-                  href={`/projects/${project.slug}`}
+                  href="https://icsetep-pustcse-b9.github.io/"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="group flex flex-col justify-between overflow-hidden rounded-lg border border-slate-200/90 bg-white transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-sky-500/50 hover:shadow-md dark:border-slate-800 dark:bg-slate-900/70"
                 >
                   <div>
@@ -219,7 +222,7 @@ export function ProjectsFilterClient({
                       <h2 className="mt-4 text-lg font-semibold tracking-tight text-slate-900 transition-colors duration-200 group-hover:text-sky-700 dark:text-slate-100 dark:group-hover:text-sky-400">
                         {project.title}
                       </h2>
-                      <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                      <p className="mt-2 text-justify text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                         {project.description}
                       </p>
                     </div>

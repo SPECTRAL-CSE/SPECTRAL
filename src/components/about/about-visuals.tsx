@@ -14,7 +14,7 @@ import {
 const METHODOLOGY_STAGES = [
   {
     step: "01",
-    title: "SPECTRAL Lab Data Acquisition",
+    title: "SPECTRAL Data Acquisition",
     desc: "Capturing calibrated reflectance across visible and NIR wavelengths.",
     Icon: Microscope,
   },
@@ -27,13 +27,13 @@ const METHODOLOGY_STAGES = [
   {
     step: "03",
     title: "Feature Selection",
-    desc: "Identifying informative SPECTRAL Lab bands and spatial descriptors.",
+    desc: "Identifying informative SPECTRAL bands and spatial descriptors.",
     Icon: Layers,
   },
   {
     step: "04",
     title: "Deep Learning",
-    desc: "Representation learning with CNNs, ViTs, and SPECTRAL Lab architectures.",
+    desc: "Representation learning with CNNs, ViTs, and SPECTRAL architectures.",
     Icon: Cpu,
   },
   {
@@ -101,7 +101,7 @@ const DISCIPLINES = [
   { label: "Agricultural Sciences", x: 92, y: 46 },
   { label: "Environmental Monitoring", x: 328, y: 46 },
   { label: "Remote Sensing", x: 64, y: 120 },
-  { label: "Biomedical Spectroscopy", x: 356, y: 120 },
+  { label: "Spectroscopy", x: 356, y: 120 },
   { label: "Materials Characterization", x: 98, y: 194 },
   { label: "Scientific Computing", x: 322, y: 194 },
 ];
@@ -111,14 +111,14 @@ export function InterdisciplinaryNetwork() {
   const shouldReduce = useReducedMotion();
 
   return (
-    <div className="overflow-hidden rounded-lg border border-slate-200/90 bg-[#060d1a] p-4 dark:border-slate-800">
+    <div className="overflow-hidden rounded-lg bg-[#060d1a] p-4">
       <svg
         viewBox="0 0 420 240"
         className="h-auto w-full"
         role="img"
-        aria-label="SPECTRAL Lab interdisciplinary research network"
+        aria-label="SPECTRAL interdisciplinary research network"
       >
-        {/* Connecting edges from central SPECTRAL Lab node (210, 120) */}
+        {/* Connecting edges from central SPECTRAL node (210, 120) */}
         {DISCIPLINES.map((d, idx) => {
           const isActive = activeIdx === idx;
           return (
@@ -144,15 +144,15 @@ export function InterdisciplinaryNetwork() {
           );
         })}
 
-        {/* Central SPECTRAL Lab Node */}
+        {/* Central SPECTRAL Node */}
         <g>
           <circle cx="210" cy="120" r="34" fill="#0ea5e9" fillOpacity="0.16" stroke="#38bdf8" strokeWidth="1.5" />
           <circle cx="210" cy="120" r="24" fill="#0f172a" stroke="#38bdf8" strokeWidth="1.2" />
           <text x="210" y="118" textAnchor="middle" className="fill-white font-mono text-[8px] font-bold">
-            SPECTRA
+            SPECTRAL
           </text>
           <text x="210" y="129" textAnchor="middle" className="fill-sky-300 font-mono text-[7px] font-bold">
-            LAB · CSE
+            CSE · PUST
           </text>
         </g>
 

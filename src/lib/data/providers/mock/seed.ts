@@ -15,7 +15,7 @@ const NOW = "2026-01-15T00:00:00.000Z";
 export const initialSiteSettings: SiteSettings = {
   labFullName:
     "Spectroscopic Perception & Explainable Computer-Vision for Transdisciplinary Research using Artificial Intelligence Lab",
-  labShortName: "SPECTRAL Lab",
+  labShortName: "SPECTRAL",
   department: "Department of Computer Science and Engineering (CSE)",
   university: "Pabna University of Science and Technology (PUST)",
   location: "Pabna, Bangladesh",
@@ -38,23 +38,23 @@ export const initialSiteSettings: SiteSettings = {
 
 export const initialAboutContent: AboutContent = {
   overview:
-    "[PLACEHOLDER] The Spectroscopic Perception & Explainable Computer-Vision for Transdisciplinary Research using Artificial Intelligence Lab (SPECTRAL Lab) is an academic research laboratory in the Department of Computer Science and Engineering at Pabna University of Science and Technology (PUST). Replace this overview with the laboratory's official introduction.",
+    "The Spectroscopic Perception & Explainable Computer-Vision for Transdisciplinary Research using Artificial Intelligence (SPECTRAL) Laboratory is an academic research laboratory in the Department of Computer Science and Engineering at Pabna University of Science and Technology (PUST). Our work focuses on bridging optical spectroscopy, hyperspectral imaging, and interpretable deep learning to solve real-world scientific and agricultural challenges.",
   vision:
-    "[PLACEHOLDER] To advance transparent, interpretable, and scientifically grounded artificial intelligence systems for spectroscopic sensing, computer vision, and transdisciplinary applications.",
+    "To advance transparent, interpretable, and scientifically grounded artificial intelligence systems for spectroscopic sensing, computer vision, and transdisciplinary applications.",
   mission:
-    "[PLACEHOLDER] Conduct rigorous foundational and applied research in hyperspectral imaging, spectroscopic perception, and explainable AI; mentor undergraduate and graduate researchers; and foster collaborative scientific computing.",
+    "Conduct rigorous foundational and applied research in hyperspectral imaging, spectroscopic perception, and explainable AI; mentor undergraduate and graduate researchers; and foster collaborative scientific computing.",
   researchPhilosophy:
-    "[PLACEHOLDER] We emphasize reproducibility, physical interpretability, and open scientific methodology—combining domain knowledge in spectroscopy and optics with modern machine learning.",
+    "We emphasize reproducibility, physical interpretability, and open scientific methodology—combining domain knowledge in spectroscopy and optics with modern machine learning.",
   researchMethodology:
-    "[PLACEHOLDER] Our research integrates SPECTRAL Lab data acquisition, mathematical modeling, deep representation learning, and post-hoc as well asante-hoc explainability frameworks.",
+    "Our research integrates spectral data acquisition, mathematical modeling, deep representation learning, and post-hoc as well as ante-hoc explainability frameworks.",
   interdisciplinaryApproach:
-    "[PLACEHOLDER] SPECTRAL Lab bridges Computer Science and Engineering with agricultural sciences, environmental monitoring, remote sensing, and biomedical/material spectroscopy.",
+    "SPECTRAL bridges Computer Science and Engineering with agricultural sciences, environmental monitoring, remote sensing, and biomedical/material spectroscopy.",
   institutionalAffiliation:
     "Department of Computer Science and Engineering (CSE), Pabna University of Science and Technology (PUST), Pabna, Bangladesh.",
   labHistory:
-    "[PLACEHOLDER] Laboratory history and founding milestones will be added here by the administrator.",
+    "SPECTRAL started its journey on September 20, 2025, within the Department of Computer Science and Engineering at Pabna University of Science and Technology (PUST).",
   infrastructure:
-    "[PLACEHOLDER] Details of computing clusters, SPECTRAL Lab imaging equipment, and laboratory facilities will be updated by the administrator.",
+    "Our research environment integrates GPU-accelerated deep learning workstations, portable hyperspectral and multispectral imaging systems, spectrophotometers, and precision measurement instruments.",
   updatedAt: NOW,
 };
 
@@ -64,13 +64,13 @@ export const initialResearchAreas: ResearchArea[] = [
     title: "Hyperspectral Imaging",
     slug: "hyperspectral-imaging",
     shortDescription:
-      "Acquisition, dimensionality reduction, and spatial-SPECTRAL Lab analysis of high-dimensional hyperspectral data cubes.",
+      "Acquisition, dimensionality reduction, and spatial-SPECTRAL analysis of high-dimensional hyperspectral data cubes.",
     description:
-      "Research on hyperspectral image reconstruction, band selection, unmixing, and spatial-SPECTRAL Lab feature extraction for scientific and industrial sensing.",
+      "Research on hyperspectral image reconstruction, band selection, unmixing, and spatial-SPECTRAL feature extraction for scientific and industrial sensing.",
     objectives: [
-      "Develop efficient spatial-SPECTRAL Lab representation models",
+      "Develop efficient spatial-SPECTRAL representation models",
       "Investigate noise-robust hyperspectral unmixing and band selection",
-      "Enable real-time SPECTRAL Lab imaging pipelines",
+      "Enable real-time SPECTRAL imaging pipelines",
     ],
     relatedProjectIds: ["proj-1"],
     relatedPublicationIds: ["pub-1"],
@@ -90,7 +90,7 @@ export const initialResearchAreas: ResearchArea[] = [
     description:
       "Bridging physical spectroscopy with machine perception to infer material, chemical, and biological properties non-destructively.",
     objectives: [
-      "Model non-linear SPECTRAL Lab responses using physics-informed learning",
+      "Model non-linear SPECTRAL responses using physics-informed learning",
       "Design calibration-transferable spectroscopic models",
     ],
     relatedProjectIds: ["proj-1"],
@@ -112,7 +112,7 @@ export const initialResearchAreas: ResearchArea[] = [
       "Advancing core computer vision algorithms tailored to scientific, medical, and environmental imaging modalities.",
     objectives: [
       "Build robust detection and segmentation architectures",
-      "Explore multimodal fusion across RGB, thermal, and SPECTRAL Lab bands",
+      "Explore multimodal fusion across RGB, thermal, and SPECTRAL bands",
     ],
     relatedProjectIds: ["proj-2"],
     relatedPublicationIds: ["pub-2"],
@@ -196,7 +196,7 @@ export const initialResearchAreas: ResearchArea[] = [
       "Applying spectroscopy, computer vision, and explainable AI to address regional and global challenges in agriculture and environmental science.",
     objectives: [
       "Non-destructive crop stress and quality assessment",
-      "Soil and water quality estimation via SPECTRAL Lab sensing",
+      "Soil and water quality estimation via SPECTRAL sensing",
     ],
     relatedProjectIds: ["proj-1"],
     relatedPublicationIds: [],
@@ -220,7 +220,7 @@ export const initialPeople: Person[] = [
       "Associate Professor, Department of CSE, Pabna University of Science and Technology (PUST)",
     category: "founder_pi",
     biography:
-      "Dr. Md. Toukir Ahmed is an Associate Professor in the Department of Computer Science and Engineering at Pabna University of Science and Technology (PUST) since May 17, 2025, and the Founder & Director of SPECTRAL Lab. He earned his Ph.D. with a Data Science & Engineering concentration from the Department of Agricultural and Biological Engineering (ABE) at the University of Illinois Urbana-Champaign (UIUC), USA (2021–2025, CGPA: 4.00/4.00), and his B.Sc. in CSE from Bangladesh University of Engineering and Technology (BUET) (2012–2017, CGPA: 3.67/4.00). Previously, he served as a Graduate Research Assistant at UIUC (IOSNEL Lab), conducting research on ML-based SPECTRAL Lab data analysis, hyperspectral image reconstruction, and spectroscopic software design, and received the Ben and Georgeann Jones Graduate Student Award for Research Excellence (2025).",
+      "Dr. Md. Toukir Ahmed is an Associate Professor in the Department of Computer Science and Engineering at Pabna University of Science and Technology (PUST) since May 17, 2025, and the Founder & Director of SPECTRAL. He earned his Ph.D. with a Data Science & Engineering concentration from the Department of Agricultural and Biological Engineering (ABE) at the University of Illinois Urbana-Champaign (UIUC), USA (2021–2025, CGPA: 4.00/4.00), and his B.Sc. in CSE from Bangladesh University of Engineering and Technology (BUET) (2012–2017, CGPA: 3.67/4.00). Previously, he served as a Graduate Research Assistant at UIUC (IOSNEL Lab), conducting research on ML-based SPECTRAL data analysis, hyperspectral image reconstruction, and spectroscopic software design, and received the Ben and Georgeann Jones Graduate Student Award for Research Excellence (2025).",
     researchInterests: [
       "Machine Learning",
       "Deep Learning",
@@ -290,7 +290,7 @@ export const initialPeople: Person[] = [
     academicPosition: "B.Sc. in CSE, Pabna University of Science and Technology (PUST)",
     category: "current_ra",
     biography:
-      "Md. Zohurul Islam is a Computer Science and Engineering graduate from Pabna University of Science and Technology, Bangladesh. His research interests include Artificial Intelligence, Machine Learning, Computer Vision, Hyperspectral Imaging, Image Reconstruction, and Spectroscopy. He developed an interest in research during his undergraduate studies, focusing on the application of AI and machine learning techniques to real-world challenges in imaging, intelligent systems, and complex data analysis. His work aims to develop innovative computational approaches for extracting meaningful insights from visual and SPECTRAL Lab data.",
+      "Md. Zohurul Islam is a Computer Science and Engineering graduate from Pabna University of Science and Technology, Bangladesh. His research interests include Artificial Intelligence, Machine Learning, Computer Vision, Hyperspectral Imaging, Image Reconstruction, and Spectroscopy. He developed an interest in research during his undergraduate studies, focusing on the application of AI and machine learning techniques to real-world challenges in imaging, intelligent systems, and complex data analysis. His work aims to develop innovative computational approaches for extracting meaningful insights from visual and SPECTRAL data.",
     researchInterests: [
       "Artificial Intelligence",
       "Machine Learning",
@@ -313,21 +313,21 @@ export const initialPeople: Person[] = [
   },
   {
     id: "person-ra-2",
-    fullName: "Johab",
+    fullName: "Md. Abu Johab",
     slug: "johab",
     photoUrl: "/images/Johab.png",
     designation: "Research Assistant",
     academicPosition: "B.Sc. in CSE, Pabna University of Science and Technology (PUST)",
     category: "current_ra",
     biography:
-      "Johab is a Computer Science and Engineering graduate from Pabna University of Science and Technology, Bangladesh. His research interests include Artificial Intelligence, Machine Learning, Computer Vision, Hyperspectral Imaging, Image Reconstruction, and Spectroscopy. He developed an interest in research during his undergraduate studies, focusing on the application of AI and machine learning techniques to real-world challenges in imaging, intelligent systems, and complex data analysis. His work aims to develop innovative computational approaches for extracting meaningful insights from visual and SPECTRAL Lab data.",
+      "Md. Abu Johab is a Computer Science and Engineering graduate from Pabna University of Science and Technology, Bangladesh. His research interests include Hyperspectral Imaging, Image Reconstruction, Spectroscopy, Agentic AI, Foundation Models, Computer Vision, and NLP. He developed an interest in research during his undergraduate studies, focusing on the application of AI and machine learning techniques to real-world challenges in imaging, intelligent systems, and complex data analysis. His work aims to develop innovative computational approaches for extracting meaningful insights from visual and spectral data.",
     researchInterests: [
-      "Artificial Intelligence",
-      "Machine Learning",
-      "Computer Vision",
       "Hyperspectral Imaging",
       "Image Reconstruction",
       "Spectroscopy",
+      "Computer Vision",
+      "Agentic AI",
+      "NLP",
     ],
     education: ["B.Sc. in Computer Science and Engineering, PUST, Bangladesh"],
     joiningDate: "2025-06-01",
@@ -347,68 +347,133 @@ export const initialPublications: Publication[] = [
   {
     id: "pub-1",
     title:
-      "[DEMO / PLACEHOLDER] Explainable Spatial-SPECTRAL Lab Representation Learning for Hyperspectral Perception",
-    slug: "demo-explainable-spatial-spectral-representation",
+      "Hyperspectral Foundation Models for Agricultural Applications: Paradigms, Challenges, and Future Directions",
+    slug: "hyperspectral-foundation-models-agricultural-applications",
     authors: [
-      {
-        name: "[PLACEHOLDER] Principal Investigator",
-        personSlug: "principal-investigator-placeholder",
-      },
-      {
-        name: "[PLACEHOLDER] Research Assistant 1",
-        personSlug: "research-assistant-1-placeholder",
-      },
+      { name: "Md. Abu Johab" },
+      { name: "Sabab Asfaq" },
+      { name: "Md. Zohurul Islam" },
+      { name: "Md. Niaz Imtiaz" },
+      { name: "Most. Mira Khatun" },
+      { name: "Md Rayhanul Masud" },
+      { name: "Ocean Monjur" },
+      { name: "Md Wadud Ahmed" },
+      { name: "Md. Toukir Ahmed", personSlug: "md-toukir-ahmed" },
     ],
     year: 2026,
     type: "journal",
-    venue: "[DEMO] Sample Journal of SPECTRAL Lab & Vision Research",
-    volume: "1",
-    issue: "1",
-    pages: "1-12",
-    publisher: "Sample Publisher",
-    abstract:
-      "[DEMO / PLACEHOLDER] This is a sample publication entry to demonstrate the publication listing, filtering, abstract expansion, and BibTeX copy functionality. Replace or delete this entry from the Admin Dashboard.",
-    keywords: [
-      "Hyperspectral Imaging",
-      "Explainable AI",
-      "Spectroscopic Perception",
-    ],
+    venue: "Advanced Intelligent Systems",
+    publisher: "Wiley",
+    doi: "10.1002/aisy.70682",
+    url: "https://doi.org/10.1002/aisy.70682",
+    quartile: "Q1",
+    keywords: ["Hyperspectral Imaging", "Foundation Models", "Agricultural AI"],
     researchAreaId: "ra-1",
     researchAreaTitle: "Hyperspectral Imaging",
-    relatedProjectIds: ["proj-1"],
     featured: true,
-    publicationDate: "2026-01-10",
-    isPlaceholder: true,
+    publicationDate: "2026-12-11",
+    isPlaceholder: false,
     createdAt: NOW,
     updatedAt: NOW,
   },
   {
     id: "pub-2",
     title:
-      "[DEMO / PLACEHOLDER] Interpretable Computer Vision Pipelines for Scientific Imaging",
-    slug: "demo-interpretable-computer-vision-pipelines",
+      "Comparative Analysis of Explainable Spectroscopic-Fusion Models for Avocado Leaf Nitrogen Prediction",
+    slug: "comparative-analysis-explainable-spectroscopic-fusion-avocado",
     authors: [
-      {
-        name: "[PLACEHOLDER] Principal Investigator",
-        personSlug: "principal-investigator-placeholder",
-      },
-      {
-        name: "[PLACEHOLDER] Previous Research Assistant",
-        personSlug: "previous-research-assistant-placeholder",
-      },
+      { name: "Md. Abu Johab" },
+      { name: "Md Mahmudul Hasan" },
+      { name: "Md. Niaz Imtiaz" },
+      { name: "Most. Mira Khatun" },
+      { name: "Marcus Vinicius da Silva Ferreira" },
+      { name: "Md Wadud Ahmed" },
+      { name: "Md. Toukir Ahmed", personSlug: "md-toukir-ahmed" },
     ],
-    year: 2025,
-    type: "conference",
-    venue: "[DEMO] Sample International Conference on Computer Vision",
-    abstract:
-      "[DEMO / PLACEHOLDER] Sample conference paper entry. Replace with verified laboratory publications.",
-    keywords: ["Computer Vision", "Explainable AI"],
-    researchAreaId: "ra-3",
-    researchAreaTitle: "Computer Vision",
-    relatedProjectIds: ["proj-2"],
+    year: 2026,
+    type: "journal",
+    venue: "AgriEngineering",
+    volume: "8",
+    issue: "11",
+    pages: "488",
+    publisher: "MDPI",
+    doi: "10.3390/agriengineering8110488",
+    url: "https://doi.org/10.3390/agriengineering8110488",
+    quartile: "Q2",
+    keywords: ["Spectroscopy", "Explainable AI", "Agricultural AI"],
+    researchAreaId: "ra-2",
+    researchAreaTitle: "Spectroscopy",
     featured: true,
-    publicationDate: "2025-11-15",
-    isPlaceholder: true,
+    publicationDate: "2026-11-13",
+    isPlaceholder: false,
+    createdAt: NOW,
+    updatedAt: NOW,
+  },
+  {
+    id: "pub-3",
+    title:
+      "Hyperspectral Imaging and Explainable Machine Learning for Broccoli Quality Assessment",
+    slug: "hyperspectral-imaging-explainable-ml-broccoli-quality",
+    authors: [
+      { name: "S. M. Hasan Sazzad Iqbal", personSlug: "s-m-hasan-sazzad-iqbal" },
+      { name: "Minhaz Ahmed Shikder" },
+      { name: "Md. Zohurul Islam" },
+      { name: "Md. Abu Johab" },
+      { name: "Most. Mira Khatun" },
+      { name: "Md. Niaz Imtiaz" },
+      { name: "Md. Shafiul Azam" },
+      { name: "Md. Abdur Rahim" },
+      { name: "Md Wadud Ahmed" },
+      { name: "Md. Toukir Ahmed", personSlug: "md-toukir-ahmed" },
+    ],
+    year: 2026,
+    type: "journal",
+    venue: "Food Analytical Methods",
+    volume: "19",
+    pages: "423",
+    publisher: "Springer Nature",
+    doi: "10.1007/s12161-026-03340-0",
+    url: "https://doi.org/10.1007/s12161-026-03340-0",
+    quartile: "Q1",
+    keywords: ["Hyperspectral Imaging", "Explainable AI", "Food Quality"],
+    researchAreaId: "ra-1",
+    researchAreaTitle: "Hyperspectral Imaging",
+    featured: true,
+    publicationDate: "2026-11-03",
+    isPlaceholder: false,
+    createdAt: NOW,
+    updatedAt: NOW,
+  },
+  {
+    id: "pub-4",
+    title:
+      "Comparative analysis of explainable machine learning integrated with hyperspectral imaging for early prediction of wheat yield",
+    slug: "comparative-analysis-explainable-ml-hsi-wheat-yield",
+    authors: [
+      { name: "Md. Zohurul Islam" },
+      { name: "Most. Mira Khatun" },
+      { name: "Md Sadiul Alam Chyon" },
+      { name: "Rashid Anzoom" },
+      { name: "Md. Niaz Imtiaz" },
+      { name: "S.M. Hasan Sazzad Iqbal", personSlug: "s-m-hasan-sazzad-iqbal" },
+      { name: "Md. Shafiul Azam" },
+      { name: "Md. Abdur Rahim" },
+      { name: "Md Wadud Ahmed" },
+      { name: "Md. Toukir Ahmed", personSlug: "md-toukir-ahmed" },
+    ],
+    year: 2026,
+    type: "journal",
+    venue: "Talanta",
+    publisher: "Elsevier",
+    doi: "10.1016/j.talanta.2026.129955",
+    url: "https://doi.org/10.1016/j.talanta.2026.129955",
+    quartile: "Q1",
+    keywords: ["Hyperspectral Imaging", "Explainable AI", "Wheat Yield"],
+    researchAreaId: "ra-1",
+    researchAreaTitle: "Hyperspectral Imaging",
+    featured: true,
+    publicationDate: "2026-11-20",
+    isPlaceholder: false,
     createdAt: NOW,
     updatedAt: NOW,
   },
@@ -444,37 +509,20 @@ export const initialProjects: Project[] = [
   },
 ];
 
-export const initialResources: Resource[] = [
-  {
-    id: "res-1",
-    title: "[DEMO / PLACEHOLDER] SpectralXAI Benchmark Toolkit",
-    slug: "demo-spectralxai-benchmark-toolkit",
-    description:
-      "[DEMO / PLACEHOLDER] Sample open-source research toolkit entry. Replace with actual lab datasets, code repositories, or pretrained models.",
-    category: "research_tools",
-    researchAreaId: "ra-5",
-    researchAreaTitle: "Explainable AI",
-    license: "MIT",
-    authors: ["SPECTRAL Lab"],
-    datePublished: "2026-01-05",
-    isPlaceholder: true,
-    createdAt: NOW,
-    updatedAt: NOW,
-  },
-];
+export const initialResources: Resource[] = [];
 
 export const initialNews: NewsItem[] = [
   {
     id: "news-1",
-    title: "[DEMO / PLACEHOLDER] SPECTRAL Lab Website & Research Portal Launched",
+    title: "[DEMO / PLACEHOLDER] SPECTRAL Website & Research Portal Launched",
     slug: "demo-spectra-lab-portal-launched",
     excerpt:
-      "[DEMO / PLACEHOLDER] Welcome to the official research portal of SPECTRAL Lab at the Department of CSE, Pabna University of Science and Technology.",
+      "[DEMO / PLACEHOLDER] Welcome to the official research portal of SPECTRAL at the Department of CSE, Pabna University of Science and Technology.",
     content:
       "[DEMO / PLACEHOLDER] This is a sample announcement. Administrators can publish news, conference updates, workshops, and lab events from the Admin Dashboard.",
     category: "announcements",
     publicationDate: "2026-01-15",
-    author: "SPECTRAL Lab",
+    author: "SPECTRAL",
     relatedPersonIds: ["person-pi"],
     relatedProjectIds: ["proj-1"],
     featured: true,
@@ -487,39 +535,21 @@ export const initialNews: NewsItem[] = [
 
 export const initialOpportunities: Opportunity[] = [
   {
-    id: "opp-1",
-    title: "[DEMO / PLACEHOLDER] Undergraduate Research & Thesis Opportunities",
+    id: "opp-ra-1",
+    title: "RA Recruitment — Research Assistant (RA) Position",
     description:
-      "[DEMO / PLACEHOLDER] Motivated undergraduate students in CSE and related disciplines at PUST are invited to apply for research and thesis supervision in hyperspectral imaging, computer vision, and explainable AI.",
-    type: "undergraduate",
-    requirements: [
-      "Strong foundation in Python and linear algebra",
-      "Interest in computer vision, machine learning, or scientific computing",
-      "Commitment to rigorous academic research",
-    ],
-    applicationInstructions:
-      "Submit your academic CV and statement of research interest using the application form or contact the laboratory email.",
-    status: "open",
-    contactEmail: "contact@spectra-lab.example.edu",
-    isPlaceholder: true,
-    createdAt: NOW,
-    updatedAt: NOW,
-  },
-  {
-    id: "opp-2",
-    title: "[DEMO / PLACEHOLDER] Research Assistant (RA) Position",
-    description:
-      "[DEMO / PLACEHOLDER] Opportunities for dedicated Research Assistants to collaborate on ongoing projects in spectroscopic perception and explainable AI.",
+      "SPECTRAL is seeking a dedicated Research Assistant to contribute to ongoing research in hyperspectral imaging, spectroscopy, and machine learning.",
     type: "research_assistant",
     requirements: [
-      "B.Sc. in CSE or related field (or final-year student)",
-      "Experience with PyTorch or TensorFlow",
+      "B.Sc. completed in Computer Science and Engineering (CSE)",
+      "CGPA above 3.25",
+      "At least 2 Q1/Q2 publications in Hyperspectral Imaging (HSI) or Spectroscopy with Machine Learning",
     ],
     applicationInstructions:
-      "Please apply via the form below or email your CV and portfolio.",
+      "Please submit your academic CV, publication list, and statement of research interest using the application form below.",
     status: "open",
     contactEmail: "contact@spectra-lab.example.edu",
-    isPlaceholder: true,
+    isPlaceholder: false,
     createdAt: NOW,
     updatedAt: NOW,
   },

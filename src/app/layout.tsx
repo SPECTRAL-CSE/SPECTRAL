@@ -23,15 +23,15 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "SPECTRAL Lab | Department of CSE, PUST",
-    template: "%s | SPECTRAL Lab",
+    default: "SPECTRAL | Department of CSE, PUST",
+    template: "%s | SPECTRAL",
   },
   description:
     "Spectroscopic Perception & Explainable Computer-Vision for Transdisciplinary Research using Artificial Intelligence Lab — Department of Computer Science and Engineering, Pabna University of Science and Technology.",
   openGraph: {
     type: "website",
     locale: "en_US",
-    siteName: "SPECTRAL Lab — PUST",
+    siteName: "SPECTRAL — PUST",
   },
 };
 

@@ -1,248 +1,155 @@
 "use client";
 
-import * as React from "react";
+import { motion } from "framer-motion";
 
-const NN_LAYERS = [
-  { x: 128, label: "Input Layer", nodes: [78, 104, 130] },
-  { x: 164, label: "Feature Extraction", nodes: [64, 88, 112, 136] },
-  { x: 200, label: "Deep Learning", nodes: [64, 88, 112, 136] },
-  { x: 236, label: "Interpretation", nodes: [70, 94, 118, 142] },
+const SHAP_FEATURES = [
+  { band: "710 nm", value: 44, positive: true, color: "#10B981", delay: 0 },
+  { band: "680 nm", value: 36, positive: true, color: "#38BDF8", delay: 0.2 },
+  { band: "550 nm", value: 26, positive: false, color: "#F59E0B", delay: 0.4 },
+  { band: "850 nm", value: 30, positive: true, color: "#10B981", delay: 0.6 },
+  { band: "490 nm", value: 20, positive: false, color: "#EF4444", delay: 0.8 },
 ];
 
-function clamp01(v: number): number {
-  return Math.max(0, Math.min(1, v));
-}
-
-function smoothstep(e0: number, e1: number, x: number): number {
-  const t = clamp01((x - e0) / (e1 - e0));
-  return t * t * (3 - 2 * t);
-}
-
 export function XaiLeafVisual() {
-  const [t, setT] = React.useState(0.75);
-
-  React.useEffect(() => {
-    const reduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) return;
-
-    let rafId = 0;
-    const tick = () => {
-      setT((prev) => (prev + 0.0022) % 1);
-      rafId = requestAnimationFrame(tick);
-    };
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
-  }, []);
-
-  const loopFade = t > 0.94 ? 1 - smoothstep(0.94, 1.0, t) : 1;
-
-  // Stage 1: Input leaf appears on left (0.00 -> 0.18)
-  const inputAppear = smoothstep(0.02, 0.18, t) * loopFade;
-
-  // Stage 2: Neural network signal wave (0.24 -> 0.56)
-  const nnActive = smoothstep(0.22, 0.3, t) * (1 - smoothstep(0.56, 0.66, t));
-  const signalX = 128 + smoothstep(0.26, 0.56, t) * (236 - 128);
-
-  // Stage 3 & 4: Processed leaf emerges on right (0.52 -> 0.64), Grad-CAM heatmap reveals (0.60 -> 0.82)
-  const outAppear = smoothstep(0.5, 0.62, t) * loopFade;
-  const heatmapReveal = smoothstep(0.6, 0.82, t) * loopFade;
-
   return (
-    <svg
-      viewBox="0 0 380 215"
-      className="h-full w-full bg-[#060d1a]"
-      role="img"
-      aria-label="3D Explainable AI (Grad-CAM) Leaf Important Region Detection"
-    >
-      <defs>
-        <clipPath id="xai-leaf-in-clip">
-          <polygon points="0,12 72,0 72,88 0,100" />
-        </clipPath>
-        <clipPath id="xai-leaf-out-clip">
-          <polygon points="0,12 72,0 72,88 0,100" />
-        </clipPath>
-        <radialGradient id="xai-stage-glow" cx="50%" cy="48%" r="58%">
-          <stop offset="0%" stopColor="#0ea5e9" stopOpacity="0.16" />
-          <stop offset="100%" stopColor="#060d1a" stopOpacity="0" />
-        </radialGradient>
-        <radialGradient id="gradcam-high" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#ef4444" stopOpacity="0.85" />
-          <stop offset="45%" stopColor="#f97316" stopOpacity="0.55" />
-          <stop offset="75%" stopColor="#eab308" stopOpacity="0.25" />
-          <stop offset="100%" stopColor="#3b82f6" stopOpacity="0" />
-        </radialGradient>
-        <radialGradient id="gradcam-med" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#f97316" stopOpacity="0.75" />
-          <stop offset="55%" stopColor="#eab308" stopOpacity="0.4" />
-          <stop offset="100%" stopColor="#3b82f6" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-
-      {/* Subtle 3D perspective floor grid */}
-      <rect x="0" y="0" width="380" height="215" fill="url(#xai-stage-glow)" />
-      <g stroke="#1e293b" strokeWidth="0.75" opacity="0.85">
-        <line x1="10" y1="184" x2="370" y2="184" />
-        <line x1="24" y1="170" x2="356" y2="170" />
-        <line x1="48" y1="156" x2="332" y2="156" />
-      </g>
-
-      {/* STAGE 1: Realistic Input Leaf Image (Left) */}
-      <g transform="translate(16, 44)" opacity={Math.round(inputAppear * 100) / 100}>
-        <g clipPath="url(#xai-leaf-in-clip)">
-          <image
-            href="/images/leaf.png"
-            x="0"
-            y="0"
-            width="72"
-            height="100"
-            preserveAspectRatio="xMidYMid slice"
-          />
-        </g>
-        <polygon
-          points="0,12 72,0 72,88 0,100"
-          fill="none"
-          stroke="#0284c7"
-          strokeWidth="1.4"
-        />
-      </g>
-      <text
-        x="52"
-        y="164"
-        textAnchor="middle"
-        className="fill-slate-200 font-mono text-[8.5px] font-bold"
+    <div className="relative h-full w-full overflow-hidden rounded-lg bg-[#060d1a] p-3 select-none">
+      <svg
+        viewBox="0 0 360 210"
+        className="h-full w-full"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
       >
-        Input Leaf Image
-      </text>
+        {/* Left Panel: SHAP Wavelength Attribution */}
+        <text
+          x="14"
+          y="22"
+          fill="#38BDF8"
+          fontSize="9"
+          fontFamily="monospace"
+          fontWeight="700"
+          letterSpacing="0.06em"
+        >
+          SHAP ATTRIBUTION
+        </text>
 
-      {/* STAGE 2: 3D Deep Learning Neural Network (Center) */}
-      <g>
-        {NN_LAYERS.slice(0, -1).map((layer, lIdx) => {
-          const next = NN_LAYERS[lIdx + 1];
-          return layer.nodes.flatMap((y1) =>
-            next.nodes.map((y2) => (
-              <line
-                key={`${lIdx}-${y1}-${y2}`}
-                x1={layer.x}
-                y1={y1}
-                x2={next.x}
-                y2={y2}
-                className="stroke-slate-700"
-                strokeWidth="0.8"
-                strokeOpacity={0.65 + nnActive * 0.35}
+        {/* Center Zero Baseline */}
+        <line
+          x1="112"
+          y1="34"
+          x2="112"
+          y2="176"
+          stroke="#334155"
+          strokeWidth="1.2"
+          strokeDasharray="3 3"
+        />
+
+        {SHAP_FEATURES.map((feat, i) => {
+          const y = 44 + i * 28;
+          const barX = feat.positive ? 112 : 112 - feat.value;
+          return (
+            <g key={feat.band}>
+              <text
+                x="14"
+                y={y + 11}
+                fill="#94A3B8"
+                fontSize="8.5"
+                fontFamily="monospace"
+              >
+                {feat.band}
+              </text>
+              <rect
+                x="64"
+                y={y + 2}
+                width="104"
+                height="12"
+                rx="3"
+                fill="#0B162B"
               />
-            ))
+              <motion.rect
+                x={barX}
+                y={y + 2}
+                height="12"
+                rx="2"
+                fill={feat.color}
+                fillOpacity="0.85"
+                initial={{ width: 6 }}
+                animate={{ width: [6, feat.value, feat.value * 0.85, feat.value] }}
+                transition={{
+                  duration: 3.2,
+                  repeat: Infinity,
+                  delay: feat.delay,
+                  ease: "easeInOut",
+                }}
+              />
+            </g>
           );
         })}
 
-        {nnActive > 0.05 && (
-          <circle
-            cx={Math.round(signalX * 10) / 10}
-            cy="102"
-            r="16"
-            fill="#06b6d4"
-            fillOpacity={Math.round(nnActive * 0.28 * 100) / 100}
-          />
-        )}
-
-        {NN_LAYERS.map((layer, idx) => (
-          <g key={layer.label}>
-            <rect
-              x={layer.x - 8}
-              y="46"
-              width="16"
-              height="104"
-              rx="3"
-              fill="#0ea5e9"
-              fillOpacity={0.06 + nnActive * 0.09}
-              stroke="#38bdf8"
-              strokeOpacity={0.4 + nnActive * 0.45}
-              strokeWidth="1"
-            />
-            {layer.nodes.map((ny) => {
-              const dist = Math.abs(signalX - layer.x);
-              const nodeGlow = nnActive > 0.05 && dist < 18 ? 1 : 0.45;
-              return (
-                <circle
-                  key={`${idx}-${ny}`}
-                  cx={layer.x}
-                  cy={ny}
-                  r="3.6"
-                  fill={idx === 0 ? "#38bdf8" : idx === 3 ? "#ef4444" : "#06b6d4"}
-                  fillOpacity={nodeGlow}
-                />
-              );
-            })}
-          </g>
-        ))}
-
-        <text x="128" y="34" textAnchor="middle" className="fill-sky-300 font-mono text-[7.5px] font-bold">
-          Input Layer
-        </text>
-        <text x="164" y="164" textAnchor="middle" className="fill-sky-300 font-mono text-[7.5px] font-bold">
-          Features
-        </text>
-        <text x="200" y="34" textAnchor="middle" className="fill-sky-300 font-mono text-[7.5px] font-bold">
-          Deep Net
-        </text>
-        <text x="236" y="164" textAnchor="middle" className="fill-sky-300 font-mono text-[7.5px] font-bold">
-          Interpret
-        </text>
-      </g>
-
-      {/* STAGE 3 & 4: Explainable AI (Grad-CAM) Output (Right) */}
-      <g transform="translate(284, 44)" opacity={Math.round(outAppear * 100) / 100}>
-        <g clipPath="url(#xai-leaf-out-clip)">
-          <image
-            href="/images/leaf.png"
-            x="0"
-            y="0"
-            width="72"
-            height="100"
-            preserveAspectRatio="xMidYMid slice"
-          />
-          {/* Localized Grad-CAM attribution regions over leaf veins & tissue */}
-          <g opacity={Math.round(heatmapReveal * 100) / 100}>
-            <ellipse cx="38" cy="40" rx="18" ry="22" fill="url(#gradcam-high)" />
-            <ellipse cx="26" cy="64" rx="15" ry="16" fill="url(#gradcam-med)" />
-            <ellipse cx="48" cy="62" rx="12" ry="14" fill="url(#gradcam-med)" />
-          </g>
-        </g>
-        <polygon
-          points="0,12 72,0 72,88 0,100"
-          fill="none"
-          stroke="#ef4444"
-          strokeOpacity={0.4 + heatmapReveal * 0.5}
-          strokeWidth="1.4"
-        />
-      </g>
-
-      {/* Output Label & Compact Importance Legend */}
-      <g opacity={Math.round(outAppear * 100) / 100}>
         <text
-          x="320"
-          y="164"
+          x="112"
+          y="194"
           textAnchor="middle"
-          className="fill-slate-100 font-mono text-[8.5px] font-bold"
+          fill="#64748B"
+          fontSize="7.5"
+          fontFamily="monospace"
         >
-          Grad-CAM XAI
+          -SHAP | +SHAP
         </text>
-        <g transform="translate(274, 174)">
-          <circle cx="4" cy="4" r="2.8" fill="#ef4444" />
-          <text x="9" y="6.5" className="fill-slate-300 font-mono text-[6.5px] font-bold">
-            High
-          </text>
-          <circle cx="34" cy="4" r="2.8" fill="#eab308" />
-          <text x="39" y="6.5" className="fill-slate-300 font-mono text-[6.5px] font-bold">
-            Med
-          </text>
-          <circle cx="62" cy="4" r="2.8" fill="#3b82f6" />
-          <text x="67" y="6.5" className="fill-slate-300 font-mono text-[6.5px] font-bold">
-            Low
-          </text>
-        </g>
-      </g>
-    </svg>
+
+        {/* Divider */}
+        <line
+          x1="192"
+          y1="20"
+          x2="192"
+          y2="190"
+          stroke="#1E293B"
+          strokeWidth="1"
+        />
+
+        {/* Right Panel: Grad-CAM Saliency Map */}
+        <text
+          x="276"
+          y="22"
+          textAnchor="middle"
+          fill="#10B981"
+          fontSize="9"
+          fontFamily="monospace"
+          fontWeight="700"
+          letterSpacing="0.06em"
+        >
+          GRAD-CAM SALIENCY
+        </text>
+
+        {/* Real Leaf Image */}
+        <image
+          href="/images/leaf.png"
+          x="220"
+          y="36"
+          width="112"
+          height="128"
+          preserveAspectRatio="xMidYMid meet"
+        />
+
+        {/* Fixed Grad-CAM Saliency Hotspots */}
+        <circle cx="276" cy="96" r="22" fill="#EF4444" fillOpacity="0.48" />
+        <circle cx="266" cy="114" r="14" fill="#F59E0B" fillOpacity="0.42" />
+        <circle cx="286" cy="78" r="12" fill="#38BDF8" fillOpacity="0.42" />
+
+        {/* Legend */}
+        <circle cx="232" cy="184" r="3" fill="#EF4444" />
+        <text x="238" y="187" fill="#94A3B8" fontSize="7.5" fontFamily="monospace">
+          High
+        </text>
+        <circle cx="268" cy="184" r="3" fill="#F59E0B" />
+        <text x="274" y="187" fill="#94A3B8" fontSize="7.5" fontFamily="monospace">
+          Med
+        </text>
+        <circle cx="300" cy="184" r="3" fill="#38BDF8" />
+        <text x="306" y="187" fill="#94A3B8" fontSize="7.5" fontFamily="monospace">
+          Low
+        </text>
+      </svg>
+    </div>
   );
 }

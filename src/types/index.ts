@@ -83,11 +83,12 @@ export interface Publication {
   pages?: string;
   publisher?: string;
   doi?: string;
-  abstract: string;
+  url?: string;
+  abstract?: string;
   keywords: string[];
   researchAreaId?: string;
   researchAreaTitle?: string;
-  relatedProjectIds: string[];
+  relatedProjectIds?: string[];
   publicationUrl?: string;
   pdfUrl?: string;
   bibtex?: string;
@@ -106,7 +107,7 @@ export interface ResearchArea {
   description: string;
   objectives: string[];
   imageUrl?: string;
-  relatedProjectIds: string[];
+  relatedProjectIds?: string[];
   relatedPublicationIds: string[];
   relatedPersonIds: string[];
   displayOrder: number;
@@ -222,7 +223,7 @@ export interface NewsItem {
   publicationDate: string;
   author: string;
   relatedPersonIds: string[];
-  relatedProjectIds: string[];
+  relatedProjectIds?: string[];
   featured: boolean;
   published: boolean;
   isPlaceholder?: boolean;

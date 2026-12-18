@@ -13,13 +13,13 @@ import { getDataProvider } from "@/lib/data";
 import { Badge } from "@/components/ui/badge";
 import { FadeIn } from "@/components/ui/motion";
 import { ApplicationForm } from "@/components/forms/application-form";
-import { HyperspectralCubeDomainVisual } from "@/components/homepage/domain-visuals";
+import { JoinHeroVisual } from "@/components/join/join-hero-visual";
 import { OPPORTUNITY_TYPE_LABELS } from "@/types";
 
 export const metadata: Metadata = {
   title: "Join Us",
   description:
-    "Undergraduate, thesis, research assistant, and graduate research opportunities at SPECTRAL Lab, PUST.",
+    "Undergraduate, thesis, research assistant, and graduate research opportunities at SPECTRAL, PUST.",
 };
 
 const WHY_JOIN = [
@@ -30,12 +30,12 @@ const WHY_JOIN = [
   },
   {
     title: "Hyperspectral & Spectroscopy",
-    desc: "Work with SPECTRAL Lab imaging cubes, optical sensing, and calibration workflows.",
+    desc: "Work with SPECTRAL imaging cubes, optical sensing, and calibration workflows.",
     Icon: Microscope,
   },
   {
     title: "Explainable AI (XAI)",
-    desc: "Build interpretable models grounded in physical and SPECTRAL Lab attribution.",
+    desc: "Build interpretable models grounded in physical and SPECTRAL attribution.",
     Icon: Eye,
   },
   {
@@ -84,17 +84,17 @@ export default async function JoinUsPage() {
   return (
     <div>
       {/* 1. Hero Section */}
-      <section className="border-b border-slate-200 bg-white py-8 dark:border-slate-800 dark:bg-slate-950">
+      <section className="border-b border-slate-200 bg-gradient-to-b from-slate-50/80 to-white py-12 dark:border-slate-800 dark:from-slate-900/40 dark:to-slate-950 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-10 rounded-xl border border-slate-800 bg-[#0B1220] px-6 py-12 text-white sm:px-10 lg:grid-cols-12 lg:py-16">
+          <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <p className="font-mono text-xs font-semibold uppercase tracking-widest text-sky-400">
-                SPECTRAL Lab · {settings.department}
+              <p className="font-mono text-xs font-semibold uppercase tracking-widest text-sky-700 dark:text-sky-400">
+                SPECTRAL · {settings.department}
               </p>
-              <h1 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-                Join SPECTRAL Lab
+              <h1 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl dark:text-slate-100">
+                Join SPECTRAL
               </h1>
-              <p className="mt-4 max-w-2xl text-base font-medium leading-relaxed text-sky-100/90 sm:text-lg">
+              <p className="mt-4 max-w-2xl text-base font-medium leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
                 Explore Research. Build Intelligence. Advance Scientific Discovery.
               </p>
               <div className="mt-6">
@@ -110,7 +110,7 @@ export default async function JoinUsPage() {
             <div className="lg:col-span-5">
               <div className="overflow-hidden rounded-lg border border-slate-800 bg-[#060d1a] shadow-lg">
                 <div className="aspect-[16/10] w-full">
-                  <HyperspectralCubeDomainVisual />
+                  <JoinHeroVisual />
                 </div>
               </div>
             </div>
@@ -118,7 +118,7 @@ export default async function JoinUsPage() {
         </div>
       </section>
 
-      {/* 2. Why Join SPECTRAL Lab? */}
+      {/* 2. Why Join SPECTRAL? */}
       <section className="border-b border-slate-200 bg-white py-14 dark:border-slate-800 dark:bg-slate-950">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <FadeIn>
@@ -126,7 +126,7 @@ export default async function JoinUsPage() {
               Benefits
             </p>
             <h2 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
-              Why Join SPECTRAL Lab?
+              Why Join SPECTRAL?
             </h2>
             <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {WHY_JOIN.map(({ title, desc, Icon }) => (
@@ -221,25 +221,9 @@ export default async function JoinUsPage() {
         </div>
       </section>
 
-      {/* 4. Research Domains & Application Process */}
+      {/* 4. Application Process */}
       <section className="border-b border-slate-200 bg-white py-14 dark:border-slate-800 dark:bg-slate-950">
         <div className="mx-auto max-w-7xl space-y-14 px-4 sm:px-6 lg:px-8">
-          <FadeIn>
-            <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
-              Research Domains
-            </h2>
-            <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-              {RESEARCH_DOMAINS.map((domain) => (
-                <div
-                  key={domain}
-                  className="rounded-lg border border-slate-200/90 bg-slate-50/70 px-4 py-3 text-sm font-medium text-slate-800 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-200"
-                >
-                  {domain}
-                </div>
-              ))}
-            </div>
-          </FadeIn>
-
           <FadeIn>
             <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
               Application Process
@@ -266,26 +250,6 @@ export default async function JoinUsPage() {
         </div>
       </section>
 
-      {/* 5. Closing CTA */}
-      <section className="bg-[#0B1220] py-14 text-white">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 sm:px-6 lg:flex-row lg:items-center lg:px-8">
-          <div>
-            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
-              Your Research Journey Starts Here.
-            </h2>
-            <p className="mt-2 max-w-2xl text-sm text-slate-300">
-              Join a collaborative research environment exploring the intersection of artificial intelligence, spectroscopy, and scientific discovery.
-            </p>
-          </div>
-          <Link
-            href="/contact"
-            className="group inline-flex h-11 shrink-0 items-center gap-2 rounded-md bg-sky-600 px-6 text-sm font-medium text-white transition-colors duration-200 hover:bg-sky-500"
-          >
-            Contact Us
-            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-          </Link>
-        </div>
-      </section>
     </div>
   );
 }

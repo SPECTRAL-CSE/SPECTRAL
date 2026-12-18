@@ -8,7 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 export const metadata: Metadata = {
   title: "Members",
   description:
-    "Leadership, Current Research Assistants, and Alumni of SPECTRAL Lab.",
+    "Leadership, Current Research Assistants, and Alumni of SPECTRAL.",
 };
 
 export default async function MembersPage() {
@@ -29,7 +29,7 @@ export default async function MembersPage() {
           Members
         </h1>
         <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-          Founder &amp; Director, Additional Director, Current Research Assistants, and Alumni of SPECTRAL Lab.
+          Founder &amp; Director, Additional Director, Current Research Assistants, and Alumni of SPECTRAL.
         </p>
       </div>
 
@@ -208,13 +208,13 @@ export default async function MembersPage() {
                     </p>
                     <div className="mt-2 h-0.5 w-24 bg-sky-600 dark:bg-sky-400" />
                   </CardHeader>
-                  <CardContent>
-                    <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  <CardContent className="flex flex-1 flex-col justify-between">
+                    <p className="text-justify text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                       {person.biography}
                     </p>
                     {person.researchInterests.length > 0 && (
                       <div className="mt-4 flex flex-wrap gap-1.5">
-                        {person.researchInterests.slice(0, 4).map((interest) => (
+                        {person.researchInterests.map((interest) => (
                           <Badge key={interest} variant="outline">
                             {interest}
                           </Badge>

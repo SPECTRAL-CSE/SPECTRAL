@@ -131,7 +131,7 @@ export function FacilitiesClient({
                   <h2 className="mt-3 text-lg font-semibold tracking-tight text-slate-900 transition-colors duration-200 group-hover:text-sky-700 dark:text-slate-100 dark:group-hover:text-sky-400">
                     {item.name}
                   </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                  <p className="mt-2 text-justify text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                     {item.description}
                   </p>
                 </div>

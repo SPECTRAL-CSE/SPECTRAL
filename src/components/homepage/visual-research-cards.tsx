@@ -9,15 +9,15 @@ import { UavAgriVisual } from "@/components/homepage/uav-agri-visual";
 const ITEMS = [
   {
     href: "/research/hyperspectral-imaging",
-    tag: "01 · SPECTRAL Lab RECONSTRUCTION",
+    tag: "01 · SPECTRAL RECONSTRUCTION",
     title: "RGB to HSI Reconstruction",
-    desc: "Deep SPECTRAL Lab reconstruction from standard RGB imagery.",
+    desc: "Deep SPECTRAL reconstruction from standard RGB imagery.",
     Visual: RgbToHsiVisual,
   },
   {
     href: "/research/explainable-ai",
     tag: "02 · EXPLAINABLE AI",
-    title: "Explainable SPECTRAL Lab AI",
+    title: "Explainable SPECTRAL AI",
     desc: "Interpretable saliency and wavelength attribution.",
     Visual: XaiLeafVisual,
   },
@@ -25,7 +25,7 @@ const ITEMS = [
     href: "/research/agricultural-and-environmental-applications",
     tag: "03 · REMOTE SENSING",
     title: "Precision Agriculture",
-    desc: "UAV & SPECTRAL Lab sensing for crop health monitoring.",
+    desc: "UAV & SPECTRAL sensing for crop health monitoring.",
     Visual: UavAgriVisual,
   },
 ];

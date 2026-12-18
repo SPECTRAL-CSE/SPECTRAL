@@ -67,7 +67,7 @@ function useSceneClock(
 
 /* ============================================================================
  * DOMAIN 01: HYPERSPECTRAL IMAGING
- * SPECIM IQ Camera inside 3D Cube -> Plant Sample -> Emerging SPECTRAL Lab Bands
+ * SPECIM IQ Camera inside 3D Cube -> Plant Sample -> Emerging SPECTRAL Bands
  * ============================================================================ */
 const HSI_BANDS = [
   { nm: "450 nm", y: 122, color: "#3b82f6" },
@@ -92,7 +92,7 @@ export function HyperspectralCubeDomainVisual() {
       viewBox="0 0 380 215"
       className="h-full w-full bg-[#060d1a]"
       role="img"
-      aria-label="SPECIM IQ Hyperspectral Camera capturing SPECTRAL Lab bands inside a 3D cube"
+      aria-label="SPECIM IQ Hyperspectral Camera capturing SPECTRAL bands inside a 3D cube"
     >
       <defs>
         <linearGradient id="dom1-beam" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -127,7 +127,7 @@ export function HyperspectralCubeDomainVisual() {
         />
       )}
 
-      {/* Emerging SPECTRAL Lab Band Layers */}
+      {/* Emerging SPECTRAL Band Layers */}
       {HSI_BANDS.map((band, idx) => {
         const emerge = smoothstep(0.38 + idx * 0.04, 0.56 + idx * 0.04, t) * loopFade;
         const curY = 166 + (band.y - 166) * emerge;
@@ -165,7 +165,7 @@ export function HyperspectralCubeDomainVisual() {
 
 /* ============================================================================
  * DOMAIN 02: SPECTROSCOPIC PERCEPTION
- * White Light -> Optical Prism -> SPECTRAL Lab Dispersion -> SPECTRAL Lab Signature
+ * White Light -> Optical Prism -> SPECTRAL Dispersion -> SPECTRAL Signature
  * ============================================================================ */
 const PRISM_RAYS = [
   { color: "#ef4444", yEnd: 62 },
@@ -191,7 +191,7 @@ export function SpectroscopyPrismVisual() {
       viewBox="0 0 380 215"
       className="h-full w-full bg-[#060d1a]"
       role="img"
-      aria-label="3D Optical Prism dispersing white light into SPECTRAL Lab wavelengths and signature curve"
+      aria-label="3D Optical Prism dispersing white light into SPECTRAL wavelengths and signature curve"
     >
       {/* Incoming White Light Beam */}
       <line
@@ -224,7 +224,7 @@ export function SpectroscopyPrismVisual() {
         strokeWidth="1"
       />
 
-      {/* Dispersed SPECTRAL Lab Rays */}
+      {/* Dispersed SPECTRAL Rays */}
       {disperse > 0.02 &&
         PRISM_RAYS.map((ray) => (
           <line
@@ -239,7 +239,7 @@ export function SpectroscopyPrismVisual() {
           />
         ))}
 
-      {/* SPECTRAL Lab Detector & Signature Curve (Right) */}
+      {/* SPECTRAL Detector & Signature Curve (Right) */}
       <g transform="translate(256, 48)" opacity={r2(0.35 + graphReveal * 0.65)}>
         <rect x="0" y="0" width="106" height="106" rx="6" fill="#0f172a" stroke="#1e293b" strokeWidth="1.2" />
         <line x1="14" y1="88" x2="96" y2="88" stroke="#475569" strokeWidth="1" />
@@ -258,7 +258,7 @@ export function SpectroscopyPrismVisual() {
       </g>
 
       <text x="190" y="196" textAnchor="middle" className="fill-sky-300 font-mono text-[8px] font-bold">
-        Optical Dispersion · SPECTRAL Lab Signature
+        Optical Dispersion · SPECTRAL Signature
       </text>
     </svg>
   );
@@ -292,7 +292,7 @@ export function ComputerVisionLeafVisual() {
       viewBox="0 0 380 215"
       className="h-full w-full bg-[#060d1a]"
       role="img"
-      aria-label="3D Computer Vision feature extraction and object detection on a plant leaf"
+      aria-label="3D Computer Vision feature extraction and object detection on a mango fruit"
     >
       <defs>
         <clipPath id="cv-leaf-clip">
@@ -300,10 +300,10 @@ export function ComputerVisionLeafVisual() {
         </clipPath>
       </defs>
 
-      {/* 3D Floating Leaf Image Plane */}
+      {/* 3D Floating Mango Image Plane */}
       <g clipPath="url(#cv-leaf-clip)">
         <image
-          href="/images/leaf.png"
+          href="/images/mango.jpg"
           x="134"
           y="34"
           width="112"

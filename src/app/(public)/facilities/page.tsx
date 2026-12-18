@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { FadeIn } from "@/components/ui/motion";
-import { HyperspectralCubeDomainVisual } from "@/components/homepage/domain-visuals";
+import { FacilitiesHeroVisual } from "@/components/facilities/facilities-hero-visual";
 import {
   FacilitiesClient,
   type EquipmentItem,
@@ -9,7 +9,7 @@ import {
 export const metadata: Metadata = {
   title: "Facilities",
   description:
-    "Laboratory facilities, imaging systems, spectroscopy instruments, and GPU computing workstations at SPECTRAL Lab.",
+    "Laboratory facilities, imaging systems, spectroscopy instruments, and GPU computing workstations at SPECTRAL.",
 };
 
 const EQUIPMENT: EquipmentItem[] = [
@@ -19,14 +19,14 @@ const EQUIPMENT: EquipmentItem[] = [
     category: "Hyperspectral Imaging Systems",
     imageUrl: "/images/facilities/specim-iq.jpg",
     description:
-      "A portable hyperspectral imaging system for acquiring SPECTRAL Lab information across multiple wavelength bands, supporting research in material characterization, agricultural analysis, and SPECTRAL Lab imaging.",
+      "A portable hyperspectral imaging system for acquiring SPECTRAL information across multiple wavelength bands, supporting research in material characterization, agricultural analysis, and SPECTRAL imaging.",
     applications: [
-      "Hyperspectral Imaging & SPECTRAL Lab Analysis",
+      "Hyperspectral Imaging & SPECTRAL Analysis",
       "Agricultural Monitoring",
       "Material Characterization",
     ],
     details:
-      "Portable handheld hyperspectral imaging system used to capture spatial-SPECTRAL Lab data cubes for plant phenotyping, agricultural quality assessment, and SPECTRAL Lab reconstruction research.",
+      "Portable handheld hyperspectral imaging system used to capture spatial-SPECTRAL data cubes for plant phenotyping, agricultural quality assessment, and SPECTRAL reconstruction research.",
   },
   {
     id: "uav-multispectral",
@@ -49,7 +49,7 @@ const EQUIPMENT: EquipmentItem[] = [
     category: "Spectroscopic Instruments",
     imageUrl: "/images/facilities/spectrophotometer.jpg",
     description:
-      "An analytical instrument for measuring optical properties and SPECTRAL Lab responses of samples, supporting spectroscopic characterization and scientific investigations.",
+      "An analytical instrument for measuring optical properties and SPECTRAL responses of samples, supporting spectroscopic characterization and scientific investigations.",
     applications: [
       "Spectroscopic Feature Selection",
       "Optical Characterization",
@@ -91,7 +91,7 @@ const EQUIPMENT: EquipmentItem[] = [
 ];
 
 const RESEARCH_APPLICATIONS = [
-  "Hyperspectral Imaging and SPECTRAL Lab Analysis",
+  "Hyperspectral Imaging and SPECTRAL Analysis",
   "Agricultural Monitoring",
   "Fruit Quality Assessment",
   "Spectroscopic Feature Selection",
@@ -104,24 +104,24 @@ export default function FacilitiesPage() {
   return (
     <div>
       {/* 1. Immersive Hero Section */}
-      <section className="border-b border-slate-200 bg-white py-8 dark:border-slate-800 dark:bg-slate-950">
+      <section className="border-b border-slate-200 bg-gradient-to-b from-slate-50/80 to-white py-12 dark:border-slate-800 dark:from-slate-900/40 dark:to-slate-950 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-10 rounded-xl border border-slate-800 bg-[#0B1220] px-6 py-12 text-white sm:px-10 lg:grid-cols-12 lg:py-16">
+          <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <p className="font-mono text-xs font-semibold uppercase tracking-widest text-sky-400">
-                SPECTRAL Lab · Infrastructure
+              <p className="font-mono text-xs font-semibold uppercase tracking-widest text-sky-700 dark:text-sky-400">
+                SPECTRAL · Infrastructure
               </p>
-              <h1 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+              <h1 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl dark:text-slate-100">
                 Research Facilities &amp; Infrastructure
               </h1>
-              <p className="mt-4 max-w-2xl text-base font-medium leading-relaxed text-sky-100/90 sm:text-lg">
+              <p className="mt-4 max-w-2xl text-base font-medium leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
                 Advanced Scientific Instrumentation and Computational Resources for Intelligent Research.
               </p>
             </div>
             <div className="lg:col-span-5">
               <div className="overflow-hidden rounded-lg border border-slate-800 bg-[#060d1a] shadow-lg">
                 <div className="aspect-[16/10] w-full">
-                  <HyperspectralCubeDomainVisual />
+                  <FacilitiesHeroVisual />
                 </div>
               </div>
             </div>

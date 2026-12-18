@@ -43,7 +43,7 @@ export default function AdminResourcesPage() {
         description: "",
         category: "datasets",
         license: "MIT",
-        authors: ["SPECTRAL Lab"],
+        authors: ["SPECTRAL"],
         datePublished: new Date().toISOString().slice(0, 10),
       }}
     />
