@@ -30,14 +30,17 @@ export function ContactForm() {
     try {
       const endpoint =
         process.env.NEXT_PUBLIC_FORMSPREE_CONTACT_ENDPOINT ||
-        "/api/submissions/contact";
+        "https://formsubmit.co/ajax/spectral.cse@gmail.com";
       const res = await fetch(endpoint, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
-        body: JSON.stringify(data),
+        body: JSON.stringify({
+          ...data,
+          _subject: `[SPECTRAL Contact] ${data.subject}`,
+        }),
       });
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));

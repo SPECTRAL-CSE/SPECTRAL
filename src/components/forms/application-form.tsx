@@ -36,14 +36,17 @@ export function ApplicationForm({
     try {
       const endpoint =
         process.env.NEXT_PUBLIC_FORMSPREE_JOIN_ENDPOINT ||
-        "/api/submissions/applications";
+        "https://formsubmit.co/ajax/spectral.cse@gmail.com";
       const res = await fetch(endpoint, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
-        body: JSON.stringify(data),
+        body: JSON.stringify({
+          ...data,
+          _subject: `[SPECTRAL Join Us] Application from ${data.name}`,
+        }),
       });
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
