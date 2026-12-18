@@ -583,46 +583,40 @@ export function RotatingCube() {
           </g>
         )}
 
-        {/* 3D SPECIM IQ Handheld Hyperspectral Camera */}
+        {/* 3D SPECIM IQ Camera (HyperspectralCubeDomainVisual style in 3D) */}
         <g>
           {bodyFaces.map((f, i) => (
             <polygon
               key={`cam-${i}`}
               points={f.pts}
-              fill={f.shade}
+              fill="#0f172a"
+              fillOpacity={i === 0 ? "0.95" : "0.88"}
               stroke="#38bdf8"
-              strokeOpacity="0.65"
-              strokeWidth="1.2"
+              strokeWidth="1.3"
+              strokeLinejoin="round"
             />
           ))}
-          {/* Downward optical lens barrel & blue optical glow */}
+          {/* Protruding downward 3D lens */}
           <line
             x1={lensBase.x}
             y1={lensBase.y}
             x2={lensCenter.x}
             y2={lensCenter.y}
-            stroke="#0f172a"
-            strokeWidth="11"
+            stroke="#1e293b"
+            strokeWidth="12"
             strokeLinecap="round"
           />
           <circle
             cx={lensCenter.x}
             cy={lensCenter.y}
-            r={r2(8 + shutterPulse * 2.5)}
+            r={r2(6.5 + shutterPulse * 2)}
             fill="#0ea5e9"
-            fillOpacity={r2(0.35 + shutterPulse * 0.45)}
+            fillOpacity="0.65"
             stroke="#38bdf8"
-            strokeWidth="1.5"
-            filter="url(#neon-glow)"
+            strokeWidth="1.2"
           />
-          <circle cx={lensCenter.x} cy={lensCenter.y} r="3.2" fill="#e0f2fe" />
-          {/* Camera status LED */}
-          <circle
-            cx={statusLed.x}
-            cy={statusLed.y}
-            r="2.6"
-            fill={cycle < 0.42 ? "#22d3ee" : "#34d399"}
-          />
+          {/* Cyan status LED */}
+          <circle cx={statusLed.x} cy={statusLed.y} r="2.6" fill="#22d3ee" />
         </g>
 
         {/* Front glass faces */}
