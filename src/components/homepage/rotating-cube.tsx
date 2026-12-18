@@ -583,40 +583,69 @@ export function RotatingCube() {
           </g>
         )}
 
-        {/* True 3D SPECIM IQ Camera (6-face 3D mesh + 3D lens + 3D LED) */}
-        <g>
-          {bodyFaces.map((f, i) => (
-            <polygon
-              key={`cam-${i}`}
-              points={f.pts}
-              fill={f.shade}
-              stroke="#38bdf8"
-              strokeOpacity="0.85"
-              strokeWidth="1.4"
-              strokeLinejoin="round"
-            />
-          ))}
-          {/* 3D Protruding Lens Barrel */}
-          <line
-            x1={lensBase.x}
-            y1={lensBase.y}
-            x2={lensCenter.x}
-            y2={lensCenter.y}
-            stroke="#1e293b"
-            strokeWidth="13"
-            strokeLinecap="round"
+        {/* 3D Extruded SPECIM IQ Camera (exact rounded cyan-outline style in 3D) */}
+        <g
+          transform={`translate(${r2(lensBase.x)}, ${r2(lensBase.y - 28)}) skewY(${r2(
+            Math.sin(ay) * 6
+          )}) scale(${r2(
+            (Math.cos(ay) >= 0 ? 1 : -1) *
+              (0.55 + 0.45 * Math.abs(Math.cos(ay))) *
+              1.85
+          )}, 1.85)`}
+        >
+          {/* 3D Back/Side Extrusion */}
+          <rect
+            x="-19"
+            y="-4"
+            width="46"
+            height="20"
+            rx="3.5"
+            fill="#020617"
+            stroke="#0284c7"
+            strokeWidth="1"
           />
-          <circle
-            cx={lensCenter.x}
-            cy={lensCenter.y}
-            r={r2(6.5 + shutterPulse * 2)}
-            fill="#0ea5e9"
-            fillOpacity="0.7"
+          <rect
+            x="-2"
+            y="16"
+            width="12"
+            height="8"
+            rx="1.5"
+            fill="#020617"
+            stroke="#0284c7"
+            strokeWidth="0.9"
+          />
+          {/* 3D Connecting Side Bevel */}
+          <polygon
+            points="-23,0 -19,-4 27,-4 23,0"
+            fill="#1e293b"
+            stroke="#38bdf8"
+            strokeWidth="0.9"
+          />
+          {/* Front Rounded Camera Body */}
+          <rect
+            x="-23"
+            y="0"
+            width="46"
+            height="20"
+            rx="3.5"
+            fill="#0f172a"
             stroke="#38bdf8"
             strokeWidth="1.3"
           />
-          {/* 3D Status LED */}
-          <circle cx={statusLed.x} cy={statusLed.y} r="2.6" fill="#22d3ee" />
+          {/* Front Protruding Lens */}
+          <rect
+            x="-6"
+            y="20"
+            width="12"
+            height="8"
+            rx="1.5"
+            fill="#1e293b"
+            stroke="#38bdf8"
+            strokeWidth="1.1"
+          />
+          <circle cx="0" cy="29" r="3.6" fill="#0ea5e9" fillOpacity="0.7" />
+          {/* Cyan Status LED */}
+          <circle cx="15" cy="6" r="2.2" fill="#22d3ee" />
         </g>
 
         {/* Front glass faces */}
