@@ -140,7 +140,7 @@ export function RotatingCube() {
     t: 0.78, // Start at formed state on SSR / reduced motion
   });
   const hoveredRef = React.useRef(false);
-  const pointerTarget = React.useRef({ ax: -0.44, speedY: 0.005 });
+  const pointerTarget = React.useRef({ ax: -0.44, speedY: -0.005 });
 
   React.useEffect(() => {
     const reduced =
@@ -408,7 +408,7 @@ export function RotatingCube() {
         onPointerLeave={() => {
           hoveredRef.current = false;
           dragRef.current.active = false;
-          pointerTarget.current = { ax: -0.44, speedY: 0.005 };
+          pointerTarget.current = { ax: -0.44, speedY: -0.005 };
         }}
       >
         <defs>
