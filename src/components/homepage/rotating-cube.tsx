@@ -584,11 +584,9 @@ export function RotatingCube() {
 
         {/* SPECIM IQ Handheld Camera (matching HyperspectralCubeDomainVisual) */}
         <g
-          transform={`translate(${r2(lensBase.x)}, ${r2(lensBase.y - 26)}) skewY(${r2(
-            Math.sin(ay) * 8
-          )}) scale(${r2(
-            (Math.cos(ay) >= 0 ? 1 : -1) * Math.max(0.8, Math.abs(Math.cos(ay))) * 1.75
-          )}, 1.75)`}
+          transform={`translate(${r2(lensBase.x)}, ${r2(lensBase.y - 26)}) scale(${
+            Math.cos(ay) >= 0 ? 1.75 : -1.75
+          }, 1.75)`}
         >
           <rect
             x="-23"
