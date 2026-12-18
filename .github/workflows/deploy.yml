@@ -33,6 +33,7 @@ jobs:
       - name: Prepare static export (exclude server-only API & admin routes)
         run: |
           rm -rf src/app/api src/app/admin "src/app/(public)/search"
+          find src -type f \( -name "*.ts" -o -name "*.tsx" \) -exec sed -i 's|"/images/|"/Lab-Website/images/|g; s|"/logo/|"/Lab-Website/logo/|g' {} +
 
       - name: Build with Next.js
         env:
