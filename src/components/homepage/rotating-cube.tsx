@@ -121,7 +121,7 @@ function rotate3D(v: Vec3, ax: number, ay: number): Vec3 {
   return { x: x1, y: y2, z: z2 };
 }
 
-function projectPt(v: Vec3, cx = 230, cy = 230, scale = 180, dist = 5.2): Pt2 {
+function projectPt(v: Vec3, cx = 230, cy = 230, scale = 200, dist = 5.2): Pt2 {
   const f = dist / (dist - v.z);
   return {
     x: r2(cx + v.x * scale * f),
@@ -394,6 +394,7 @@ export function RotatingCube() {
     <div className="relative flex w-full flex-col items-center justify-center">
       <svg
         viewBox="0 0 460 460"
+        shapeRendering="geometricPrecision"
         className="mx-auto aspect-square h-auto w-full max-w-[300px] cursor-grab select-none touch-none active:cursor-grabbing sm:max-w-[380px] lg:max-w-[420px]"
         role="img"
         aria-label="3D SPECIM IQ Hyperspectral Camera capturing SPECTRAL bands from a mango sample inside a transparent cube"
@@ -462,7 +463,7 @@ export function RotatingCube() {
           const cosA = Math.cos(ay);
           const scaleX = (cosA >= 0 ? 1 : -1) * (0.65 + 0.35 * Math.abs(cosA));
           return (
-            <g transform={`translate(${r2(cx)}, ${r2(cy)}) scale(${r2(scaleX * 1.45)}, 1.45)`}>
+            <g transform={`translate(${r2(cx)}, ${r2(cy)}) scale(${r2(scaleX * 1.65)}, 1.65)`}>
               <image
                 href="/images/mango-3d.jpg"
                 x="-36"
@@ -584,9 +585,9 @@ export function RotatingCube() {
 
         {/* SPECIM IQ Handheld Camera (matching HyperspectralCubeDomainVisual) */}
         <g
-          transform={`translate(${r2(lensBase.x)}, ${r2(lensBase.y - 26)}) scale(${
-            Math.cos(ay) >= 0 ? 1.75 : -1.75
-          }, 1.75)`}
+          transform={`translate(${r2(lensBase.x)}, ${r2(lensBase.y - 28)}) scale(${
+            Math.cos(ay) >= 0 ? 1.95 : -1.95
+          }, 1.95)`}
         >
           <rect
             x="-23"
