@@ -1,4 +1,6 @@
 import type { MetadataRoute } from "next";
+
+export const dynamic = "force-static";
 import { env } from "@/lib/config/env";
 import { getDataProvider } from "@/lib/data";
 

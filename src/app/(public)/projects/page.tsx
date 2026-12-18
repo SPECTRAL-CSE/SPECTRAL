@@ -10,12 +10,8 @@ export const metadata: Metadata = {
     "Ongoing, completed, proposed, and collaborative research projects at SPECTRAL.",
 };
 
-export default async function ProjectsPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ status?: string }>;
-}) {
-  const { status } = await searchParams;
+export default async function ProjectsPage() {
+  const status = "all";
   const projects = await getDataProvider().projects.getAll();
 
   const statuses: Array<{ value: string; label: string }> = [

@@ -10,12 +10,8 @@ export const metadata: Metadata = {
     "Datasets, source code, pretrained models, research tools, and educational materials from SPECTRAL.",
 };
 
-export default async function ResourcesPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ category?: string }>;
-}) {
-  const { category } = await searchParams;
+export default async function ResourcesPage() {
+  const category = "all";
   const resources = await getDataProvider().resources.getAll();
 
   const categories: Array<{ value: string; label: string }> = [

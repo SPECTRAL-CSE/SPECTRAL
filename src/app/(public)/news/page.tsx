@@ -10,12 +10,8 @@ export const metadata: Metadata = {
     "Latest news, publications, workshops, conferences, and announcements from SPECTRAL.",
 };
 
-export default async function NewsPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ category?: string }>;
-}) {
-  const { category } = await searchParams;
+export default async function NewsPage() {
+  const category = "all";
   const allNews = (await getDataProvider().news.getAll()).filter(
     (n) => n.published && !n.isPlaceholder
   );
