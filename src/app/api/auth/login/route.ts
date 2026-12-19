@@ -1,3 +1,4 @@
+export const dynamic = "force-static";
 import { NextRequest, NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { getDataProvider } from "@/lib/data";
@@ -57,3 +58,5 @@ export async function POST(req: NextRequest) {
     );
   }
 }
+
+export function generateStaticParams() { return [{ id: "placeholder" }]; }

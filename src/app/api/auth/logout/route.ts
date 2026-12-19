@@ -1,3 +1,4 @@
+export const dynamic = "force-static";
 import { NextResponse } from "next/server";
 import { clearSessionCookie } from "@/lib/auth/session";
 
@@ -5,3 +6,5 @@ export async function POST() {
   await clearSessionCookie();
   return NextResponse.json({ ok: true });
 }
+
+export function generateStaticParams() { return [{ id: "placeholder" }]; }

@@ -4,6 +4,8 @@ import { getDataProvider } from "@/lib/data";
 import { requireAuth } from "@/lib/auth/session";
 import { adminUserCreateSchema } from "@/lib/validation/schemas";
 
+export const dynamic = "force-static";
+
 export async function GET() {
   const user = await requireAuth(["super_admin"]);
   if (!user) {
@@ -38,3 +40,5 @@ export async function POST(req: NextRequest) {
   const { passwordHash: _, ...safe } = created;
   return NextResponse.json({ data: safe }, { status: 201 });
 }
+
+export function generateStaticParams() { return [{ id: "placeholder" }]; }

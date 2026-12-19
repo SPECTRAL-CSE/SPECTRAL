@@ -1,3 +1,4 @@
+export const dynamic = "force-static";
 import { NextResponse } from "next/server";
 import { getSession } from "@/lib/auth/session";
 
@@ -8,3 +9,5 @@ export async function GET() {
   }
   return NextResponse.json({ user });
 }
+
+export function generateStaticParams() { return [{ id: "placeholder" }]; }

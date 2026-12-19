@@ -1,3 +1,4 @@
+export const dynamic = "force-static";
 import { NextRequest, NextResponse } from "next/server";
 import { getDataProvider } from "@/lib/data";
 import { opportunityApplicationSchema } from "@/lib/validation/schemas";
@@ -34,3 +35,5 @@ export async function POST(req: NextRequest) {
     );
   }
 }
+
+export function generateStaticParams() { return [{ id: "placeholder" }]; }

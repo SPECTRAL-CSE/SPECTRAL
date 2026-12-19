@@ -1,3 +1,4 @@
+export const dynamic = "force-static";
 import { NextRequest, NextResponse } from "next/server";
 import { getDataProvider } from "@/lib/data";
 import { requireAuth } from "@/lib/auth/session";
@@ -25,3 +26,5 @@ export async function PUT(req: NextRequest) {
   const updated = await db.settings.updateSiteSettings(body.data);
   return NextResponse.json({ data: updated });
 }
+
+export function generateStaticParams() { return [{ id: "placeholder" }]; }

@@ -406,8 +406,9 @@ export function AiMlNetworkVisual() {
               y1={y1}
               x2={next.x}
               y2={y2}
-              stroke="#1e293b"
-              strokeWidth="0.9"
+              stroke="#38bdf8"
+              strokeOpacity="0.48"
+              strokeWidth="1.15"
             />
           ))
         );
