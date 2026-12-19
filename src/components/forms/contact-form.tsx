@@ -35,10 +35,10 @@ export function ContactForm() {
           Accept: "application/json",
         },
         body: JSON.stringify({
+          ...data,
           access_key: "4afd8f4f-69fc-4c1d-8c7e-e2417970123d",
           subject: `[SPECTRAL Contact] ${data.subject}`,
           from_name: data.name,
-          ...data,
         }),
       });
       const result = await res.json().catch(() => ({}));
