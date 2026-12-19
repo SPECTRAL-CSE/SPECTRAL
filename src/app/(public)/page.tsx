@@ -249,8 +249,19 @@ export default async function HomePage() {
                         images={
                           project.imageUrl &&
                           project.imageUrl !== "/images/inception.jpg"
-                            ? [project.imageUrl, "/images/inception.jpg", "/images/inception2.jpeg"]
-                            : ["/images/inception.jpg", "/images/inception2.jpeg"]
+                            ? [
+                                project.imageUrl,
+                                "/images/inception.jpg",
+                                "/images/inception2.jpeg",
+                                "/images/inception3.jpg",
+                                "/images/inception4.jpg",
+                              ]
+                            : [
+                                "/images/inception.jpg",
+                                "/images/inception2.jpeg",
+                                "/images/inception3.jpg",
+                                "/images/inception4.jpg",
+                              ]
                         }
                         alt={project.title}
                       />
