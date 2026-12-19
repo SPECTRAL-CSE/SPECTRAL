@@ -144,13 +144,6 @@ export function UavAgriVisual() {
 
       {/* Minimal Scientific Labels */}
       <g>
-        <rect x="12" y="12" width="128" height="18" rx="4" fill="#09111e" fillOpacity="0.72" />
-        <circle cx="22" cy="21" r="2.5" fill="#22d3ee" />
-        <text x="30" y="24" className="fill-slate-100 font-mono text-[8px] font-bold">
-          UAV Remote Sensing
-        </text>
-      </g>
-      <g>
         <rect x="252" y="12" width="116" height="18" rx="4" fill="#09111e" fillOpacity="0.72" />
         <text x="310" y="24" textAnchor="middle" className="fill-sky-300 font-mono text-[8px] font-bold">
           Crop Monitoring
