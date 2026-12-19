@@ -26,7 +26,7 @@ export function ProjectImageSlider({
     if (images.length <= 1) return;
     const timer = setInterval(() => {
       setIndex((prev) => (prev + 1) % images.length);
-    }, 6000);
+    }, 3000);
     return () => clearInterval(timer);
   }, [images.length]);
 
