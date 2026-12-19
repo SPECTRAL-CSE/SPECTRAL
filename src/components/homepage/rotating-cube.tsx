@@ -1,282 +1,689 @@
 "use client";
 
 import * as React from "react";
-import * as THREE from "three";
-import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
-import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+
+interface Vec3 {
+  x: number;
+  y: number;
+  z: number;
+}
+
+interface Pt2 {
+  x: number;
+  y: number;
+}
+
+// 8 corners of the outer wireframe bounding cube
+const CUBE_VERTS: Vec3[] = [
+  { x: -1, y: -1, z: -1 },
+  { x: 1, y: -1, z: -1 },
+  { x: 1, y: 1, z: -1 },
+  { x: -1, y: 1, z: -1 },
+  { x: -1, y: -1, z: 1 },
+  { x: 1, y: -1, z: 1 },
+  { x: 1, y: 1, z: 1 },
+  { x: -1, y: 1, z: 1 },
+];
+
+const CUBE_EDGES: [number, number][] = [
+  [0, 1], [1, 2], [2, 3], [3, 0], // back face
+  [4, 5], [5, 6], [6, 7], [7, 4], // front face
+  [0, 4], [1, 5], [2, 6], [3, 7], // connectors
+];
+
+const CUBE_FACES: [number, number, number, number][] = [
+  [4, 5, 6, 7],
+  [1, 0, 3, 2],
+  [5, 1, 2, 6],
+  [0, 4, 7, 3],
+  [0, 1, 5, 4],
+  [3, 7, 6, 2],
+];
+
+interface SpectralBandDef {
+  id: string;
+  label: string;
+  targetY: number;
+  stroke: string;
+  fill: string;
+}
+
+// 6 illustrative wavelength layers stacked from bottom (Blue) to top (NIR 950 nm)
+const BAND_PLANES: SpectralBandDef[] = [
+  {
+    id: "blue-450",
+    label: "Blue · 450 nm",
+    targetY: 0.54,
+    stroke: "#3b82f6",
+    fill: "#2563eb",
+  },
+  {
+    id: "green-550",
+    label: "Green · 550 nm",
+    targetY: 0.36,
+    stroke: "#22c55e",
+    fill: "#16a34a",
+  },
+  {
+    id: "red-660",
+    label: "Red · 660 nm",
+    targetY: 0.18,
+    stroke: "#ef4444",
+    fill: "#dc2626",
+  },
+  {
+    id: "red-edge-720",
+    label: "Red Edge · 720 nm",
+    targetY: 0.0,
+    stroke: "#06b6d4",
+    fill: "#0891b2",
+  },
+  {
+    id: "nir-850",
+    label: "NIR · 850 nm",
+    targetY: -0.18,
+    stroke: "#a855f7",
+    fill: "#9333ea",
+  },
+  {
+    id: "nir-950",
+    label: "NIR · 950 nm",
+    targetY: -0.36,
+    stroke: "#ec4899",
+    fill: "#db2777",
+  },
+];
+
+function clamp01(v: number): number {
+  return Math.max(0, Math.min(1, v));
+}
+
+function smoothstep(edge0: number, edge1: number, x: number): number {
+  const t = clamp01((x - edge0) / (edge1 - edge0));
+  return t * t * (3 - 2 * t);
+}
+
+function r2(n: number): number {
+  return Math.round(n * 100) / 100;
+}
+
+function rotate3D(v: Vec3, ax: number, ay: number): Vec3 {
+  const cosY = Math.cos(ay);
+  const sinY = Math.sin(ay);
+  const x1 = v.x * cosY + v.z * sinY;
+  const z1 = -v.x * sinY + v.z * cosY;
+
+  const cosX = Math.cos(ax);
+  const sinX = Math.sin(ax);
+  const y2 = v.y * cosX - z1 * sinX;
+  const z2 = v.y * sinX + z1 * cosX;
+
+  return { x: x1, y: y2, z: z2 };
+}
+
+function projectPt(v: Vec3, cx = 230, cy = 230, scale = 200, dist = 5.2): Pt2 {
+  const f = dist / (dist - v.z);
+  return {
+    x: r2(cx + v.x * scale * f),
+    y: r2(cy + v.y * scale * f),
+  };
+}
+
+function toPointsStr(pts: Pt2[]): string {
+  return pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+}
 
 export function RotatingCube() {
-  const stageRef = React.useRef<HTMLDivElement>(null);
+  const [state, setState] = React.useState({
+    ax: -0.44,
+    ay: 0.62,
+    t: 0.78, // Start at formed state on SSR / reduced motion
+  });
+  const hoveredRef = React.useRef(false);
+  const pointerTarget = React.useRef({ ax: -0.44, speedY: -0.005 });
 
   React.useEffect(() => {
-    const el = stageRef.current;
-    if (!el) return;
+    const reduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) return;
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    el.appendChild(renderer.domElement);
-
-    const scene = new THREE.Scene();
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const envTarget = pmrem.fromScene(new RoomEnvironment(), 0.04);
-    scene.environment = envTarget.texture;
-
-    const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
-    camera.position.set(4.2, 2.0, 5.2);
-
-    const controls = new OrbitControls(camera, renderer.domElement);
-    controls.enableDamping = true;
-    controls.enablePan = false;
-    controls.enableZoom = false;
-    controls.autoRotate = true;
-    controls.autoRotateSpeed = 1.6;
-    controls.minPolarAngle = Math.PI * 0.3;
-    controls.maxPolarAngle = Math.PI * 0.65;
-
-    const key = new THREE.DirectionalLight(0xffffff, 2.2);
-    key.position.set(4, 6, 5);
-    key.castShadow = true;
-    const fill = new THREE.DirectionalLight(0x7fd4ff, 1.0);
-    fill.position.set(-5, 2, -3);
-    scene.add(key, fill);
-
-    // Materials
-    const body = new THREE.MeshPhysicalMaterial({
-      color: 0x1b2230,
-      roughness: 0.38,
-      metalness: 0.55,
-      clearcoat: 0.6,
-      clearcoatRoughness: 0.3,
-    });
-    const dark = new THREE.MeshStandardMaterial({
-      color: 0x0b0e14,
-      roughness: 0.6,
-      metalness: 0.3,
-    });
-    const rubber = new THREE.MeshStandardMaterial({
-      color: 0x07090d,
-      roughness: 0.95,
-      metalness: 0,
-    });
-    const metal = new THREE.MeshStandardMaterial({
-      color: 0xb9c3cf,
-      roughness: 0.25,
-      metalness: 1,
-    });
-    const accent = new THREE.MeshStandardMaterial({
-      color: 0x1fb6ff,
-      roughness: 0.3,
-      metalness: 0.2,
-      emissive: 0x0a5f8f,
-      emissiveIntensity: 0.8,
-    });
-    const glass = new THREE.MeshPhysicalMaterial({
-      color: 0x0a1a2e,
-      roughness: 0.02,
-      metalness: 0,
-      clearcoat: 1,
-      clearcoatRoughness: 0,
-      iridescence: 1,
-      iridescenceIOR: 1.6,
-      envMapIntensity: 2.5,
-    });
-
-    const cam = new THREE.Group();
-    const add = (
-      m: THREE.Object3D,
-      p: [number, number, number],
-      parent: THREE.Object3D = cam
-    ) => {
-      m.position.set(...p);
-      m.castShadow = true;
-      parent.add(m);
-      return m;
+    let rafId = 0;
+    const tick = () => {
+      setState((prev) => ({
+        ax: prev.ax + (pointerTarget.current.ax - prev.ax) * 0.06,
+        ay: prev.ay + pointerTarget.current.speedY,
+        t: performance.now() / 3800,
+      }));
+      rafId = requestAnimationFrame(tick);
     };
-    const cyl = (
-      rt: number,
-      rb: number,
-      h: number,
-      mat: THREE.Material,
-      seg = 64
-    ) => new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), mat);
-    const alongZ = (m: THREE.Object3D) => {
-      m.rotation.x = Math.PI / 2;
-      return m;
-    };
-
-    // Body
-    add(
-      new THREE.Mesh(new RoundedBoxGeometry(1.7, 1.15, 1.9, 8, 0.14), body),
-      [0, 0, 0]
-    );
-    // Accent stripe
-    add(
-      new THREE.Mesh(new RoundedBoxGeometry(1.72, 0.07, 1.2, 3, 0.03), accent),
-      [0, 0.22, -0.2]
-    );
-    // Top handle
-    const handle = add(
-      new THREE.Mesh(
-        new THREE.TorusGeometry(0.42, 0.07, 16, 48, Math.PI),
-        rubber
-      ),
-      [0, 0.57, -0.3]
-    );
-    handle.rotation.set(0, Math.PI / 2, 0);
-    add(
-      new THREE.Mesh(new RoundedBoxGeometry(0.5, 0.1, 0.5, 4, 0.04), dark),
-      [0, 0.6, 0.15]
-    );
-    // Side grip pads
-    [-0.86, 0.86].forEach((x) =>
-      add(
-        new THREE.Mesh(
-          new RoundedBoxGeometry(0.06, 0.8, 1.2, 3, 0.025),
-          rubber
-        ),
-        [x, -0.02, -0.2]
-      )
-    );
-    // Bottom tripod mount
-    add(cyl(0.16, 0.16, 0.08, metal, 32), [0, -0.6, 0.1]);
-
-    // Lens assembly (front, +Z)
-    const lens = new THREE.Group();
-    lens.position.set(0, 0.02, 0.95);
-    cam.add(lens);
-    add(alongZ(cyl(0.56, 0.56, 0.18, dark)), [0, 0, 0.09], lens);
-    add(alongZ(cyl(0.46, 0.5, 0.55, body)), [0, 0, 0.45], lens);
-    for (let i = 0; i < 3; i++) {
-      add(
-        alongZ(cyl(0.505, 0.505, 0.07, rubber)),
-        [0, 0, 0.3 + i * 0.12],
-        lens
-      );
-    }
-    add(alongZ(cyl(0.5, 0.5, 0.05, accent, 64)), [0, 0, 0.74], lens);
-    add(alongZ(cyl(0.42, 0.42, 0.22, metal)), [0, 0, 0.86], lens);
-    add(alongZ(cyl(0.45, 0.45, 0.04, dark)), [0, 0, 0.98], lens);
-    add(alongZ(cyl(0.36, 0.36, 0.02, glass)), [0, 0, 0.995], lens);
-    const dome = new THREE.Mesh(
-      new THREE.SphereGeometry(0.36, 48, 24, 0, Math.PI * 2, 0, 0.35),
-      glass
-    );
-    dome.rotation.x = Math.PI / 2;
-    add(dome, [0, 0, 0.9], lens);
-    [0.28, 0.2].forEach((r, i) =>
-      add(
-        new THREE.Mesh(
-          new THREE.TorusGeometry(r, 0.012, 12, 64),
-          i ? accent : metal
-        ),
-        [0, 0, 1.0],
-        lens
-      )
-    );
-
-    // Back: display + buttons
-    const screen = new THREE.Mesh(
-      new RoundedBoxGeometry(1.1, 0.7, 0.04, 3, 0.02),
-      new THREE.MeshStandardMaterial({
-        color: 0x021018,
-        emissive: 0x0b7fbf,
-        emissiveIntensity: 0.55,
-        roughness: 0.15,
-        metalness: 0.4,
-      })
-    );
-    add(screen, [0, 0.05, -0.96]);
-    for (let i = 0; i < 4; i++) {
-      add(
-        cyl(0.05, 0.05, 0.05, metal, 24),
-        [-0.42 + i * 0.28, -0.38, -0.95]
-      ).rotation.x = Math.PI / 2;
-    }
-    // Front-top status LED
-    add(
-      new THREE.Mesh(
-        new THREE.SphereGeometry(0.035, 16, 16),
-        new THREE.MeshBasicMaterial({ color: 0x2cff9a })
-      ),
-      [0.55, 0.42, 0.96]
-    );
-    // Top shutter button
-    add(cyl(0.08, 0.08, 0.06, accent, 32), [0.55, 0.6, 0.55]);
-
-    // Ground shadow
-    const shadow = new THREE.Mesh(
-      new THREE.CircleGeometry(1.6, 48),
-      new THREE.ShaderMaterial({
-        transparent: true,
-        depthWrite: false,
-        vertexShader:
-          "varying vec2 v; void main(){ v=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }",
-        fragmentShader:
-          "varying vec2 v; void main(){ float d=distance(v,vec2(.5))*2.; gl_FragColor=vec4(0.,.1,.2,smoothstep(1.,0.,d)*.22); }",
-      })
-    );
-    shadow.rotation.x = -Math.PI / 2;
-    shadow.position.y = -1.5;
-    scene.add(shadow);
-
-    cam.rotation.y = -0.5;
-    scene.add(cam);
-
-    const reduce = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (reduce) controls.autoRotate = false;
-    const clock = new THREE.Clock();
-
-    const resize = () => {
-      const w = el.clientWidth || 360;
-      const h = el.clientHeight || 360;
-      renderer.setSize(w, h);
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-    };
-    window.addEventListener("resize", resize);
-    resize();
-
-    renderer.setAnimationLoop(() => {
-      const t = clock.getElapsedTime();
-      if (!reduce) {
-        cam.position.y = Math.sin(t * 1.2) * 0.07;
-        shadow.scale.setScalar(1 - Math.sin(t * 1.2) * 0.03);
-      }
-      controls.update();
-      renderer.render(scene, camera);
-    });
-
-    return () => {
-      renderer.setAnimationLoop(null);
-      window.removeEventListener("resize", resize);
-      controls.dispose();
-      envTarget.dispose();
-      pmrem.dispose();
-      renderer.dispose();
-      if (renderer.domElement.parentNode === el) {
-        el.removeChild(renderer.domElement);
-      }
-    };
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
   }, []);
 
+  const dragRef = React.useRef<{ active: boolean; lastX: number; lastY: number }>({
+    active: false,
+    lastX: 0,
+    lastY: 0,
+  });
+
+  const handlePointerDown = (e: React.PointerEvent<SVGSVGElement>) => {
+    e.currentTarget.setPointerCapture(e.pointerId);
+    dragRef.current = { active: true, lastX: e.clientX, lastY: e.clientY };
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<SVGSVGElement>) => {
+    if (dragRef.current.active) {
+      const dx = e.clientX - dragRef.current.lastX;
+      const dy = e.clientY - dragRef.current.lastY;
+      dragRef.current.lastX = e.clientX;
+      dragRef.current.lastY = e.clientY;
+      setState((prev) => ({
+        ...prev,
+        ax: Math.max(-1.35, Math.min(1.35, prev.ax + dy * 0.008)),
+        ay: prev.ay + dx * 0.008,
+      }));
+      pointerTarget.current.ax = Math.max(
+        -1.35,
+        Math.min(1.35, pointerTarget.current.ax + dy * 0.008)
+      );
+      return;
+    }
+    if (!hoveredRef.current) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    pointerTarget.current = {
+      ax: -0.44 + ny * 0.75,
+      speedY: nx * 0.025,
+    };
+  };
+
+  const handlePointerUp = () => {
+    dragRef.current.active = false;
+  };
+
+  const { ax, ay, t } = state;
+  // Seamless 0..1 animation cycle
+  const cycle = t % 1;
+
+  // Step 1 (0.00-0.18): Camera init & optical glow
+  // Step 2 (0.18-0.34): Image capturing & scan sweep
+  // Step 3 (0.34-0.66): SPECTRAL band extraction & display, then fade out
+  // Step 4 (0.68-0.94): SPECTRAL reflectance curve only (layers gone)
+  // Fade out (0.94-1.00) for seamless loop
+  const loopFade = cycle > 0.94 ? 1 - smoothstep(0.94, 1.0, cycle) : 1;
+  const beamIntensity =
+    cycle < 0.54
+      ? smoothstep(0.0, 0.05, cycle) * (1 - smoothstep(0.46, 0.54, cycle))
+      : 0;
+  const scanProgress =
+    cycle >= 0 && cycle <= 0.52 ? smoothstep(0.0, 0.52, cycle) : 0;
+  const shutterPulse =
+    cycle >= 0.18 && cycle <= 0.26 ? Math.sin(((cycle - 0.18) / 0.08) * Math.PI) : 0;
+  const bandsFadeOut = cycle >= 0.6 ? 1 - smoothstep(0.6, 0.68, cycle) : 1;
+
+  // Transform outer cube vertices
+  const tVerts = CUBE_VERTS.map((v) => rotate3D(v, ax, ay));
+  const pVerts = tVerts.map((v) => projectPt(v));
+
+  const edges = CUBE_EDGES.map(([a, b]) => ({
+    a: pVerts[a],
+    b: pVerts[b],
+    avgZ: (tVerts[a].z + tVerts[b].z) / 2,
+  })).sort((e1, e2) => e1.avgZ - e2.avgZ);
+
+  const glassFaces = CUBE_FACES.map((indices) => {
+    const avgZ = indices.reduce((s, i) => s + tVerts[i].z, 0) / 4;
+    const pts = toPointsStr(indices.map((i) => pVerts[i]));
+    return { avgZ, pts };
+  }).sort((f1, f2) => f1.avgZ - f2.avgZ);
+
+  // --- SPECIM IQ Hyperspectral Camera (positioned INSIDE upper cube) ---
+  const camY = -0.68 + 0.012 * Math.sin(t * Math.PI * 2);
+  const projCam = (lx: number, ly: number, lz: number) =>
+    projectPt(rotate3D({ x: lx, y: camY + ly, z: lz }, ax, ay));
+
+  // Camera main body box (compact handheld SPECIM IQ silhouette)
+  const bw = 0.26;
+  const bh = 0.14;
+  const bd = 0.18;
+  const bodyVerts: Vec3[] = [
+    { x: -bw, y: -bh, z: -bd },
+    { x: bw, y: -bh, z: -bd },
+    { x: bw, y: bh, z: -bd },
+    { x: -bw, y: bh, z: -bd },
+    { x: -bw, y: -bh, z: bd },
+    { x: bw, y: -bh, z: bd },
+    { x: bw, y: bh, z: bd },
+    { x: -bw, y: bh, z: bd },
+  ];
+  const tBody = bodyVerts.map((v) =>
+    rotate3D({ x: v.x, y: camY + v.y, z: v.z }, ax, ay)
+  );
+  const pBody = tBody.map((v) => projectPt(v));
+  const bodyFaces = CUBE_FACES.map((indices, idx) => ({
+    avgZ: indices.reduce((s, i) => s + tBody[i].z, 0) / 4,
+    pts: toPointsStr(indices.map((i) => pBody[i])),
+    shade: idx === 4 ? "#334155" : idx === 0 ? "#1e293b" : "#0f172a",
+  })).sort((a, b) => a.avgZ - b.avgZ);
+
+  // Downward-facing SPECIM IQ optical lens & blue glow ring
+  const lensCenter = projCam(0, bh + 0.06, 0);
+  const lensBase = projCam(0, bh, 0);
+  const statusLed = projCam(bw * 0.65, -bh * 0.2, bd + 0.01);
+
+  // --- Wheat Leaf / Plant Sample at bottom of cube (y = 0.85) ---
+  const leafY = 0.85;
+  const leafOutline3D: Vec3[] = [
+    { x: -0.56, y: leafY, z: 0.06 },
+    { x: -0.32, y: leafY - 0.03, z: -0.14 },
+    { x: 0.0, y: leafY - 0.04, z: -0.16 },
+    { x: 0.34, y: leafY - 0.02, z: -0.09 },
+    { x: 0.58, y: leafY, z: 0.02 },
+    { x: 0.34, y: leafY, z: 0.14 },
+    { x: 0.0, y: leafY, z: 0.18 },
+    { x: -0.32, y: leafY, z: 0.15 },
+  ];
+  const pLeaf = leafOutline3D.map((v) => projectPt(rotate3D(v, ax, ay)));
+  const leafMidrib = [
+    { x: -0.54, y: leafY, z: 0.06 },
+    { x: 0.0, y: leafY - 0.02, z: 0.01 },
+    { x: 0.56, y: leafY, z: 0.02 },
+  ].map((v) => projectPt(rotate3D(v, ax, ay)));
+
+  // Scanning beam cone from SPECIM IQ lens onto wheat leaf
+  const scanX = -0.45 + scanProgress * 0.9;
+  const scanHalfW = cycle >= 0.18 && cycle <= 0.34 ? 0.14 : 0.32;
+  const beamTarget3D: Vec3[] = [
+    { x: scanX - scanHalfW, y: leafY, z: -0.22 },
+    { x: scanX + scanHalfW, y: leafY, z: -0.22 },
+    { x: scanX + scanHalfW, y: leafY, z: 0.22 },
+    { x: scanX - scanHalfW, y: leafY, z: 0.22 },
+  ];
+  const pBeamTarget = beamTarget3D.map((v) => projectPt(rotate3D(v, ax, ay)));
+
+  // --- Depth-sorted SPECTRAL Band Layers emerging from the leaf ---
+  const spectralLayers = BAND_PLANES.map((band, idx) => {
+    const startT = 0.34 + idx * 0.032;
+    const endT = startT + 0.12;
+    const emerge = smoothstep(startT, endT, cycle) * bandsFadeOut;
+    const floatOffset =
+      cycle >= 0.5 && cycle < 0.68
+        ? 0.012 * Math.sin(t * Math.PI * 4 + idx * 0.8)
+        : 0;
+    const curY = leafY + (band.targetY - leafY) * emerge + floatOffset;
+
+    const half = 0.58;
+    const corners3D: Vec3[] = [
+      { x: -half, y: curY, z: -half },
+      { x: half, y: curY, z: -half },
+      { x: half, y: curY, z: half },
+      { x: -half, y: curY, z: half },
+    ];
+    const tCorners = corners3D.map((v) => rotate3D(v, ax, ay));
+    const pCorners = tCorners.map((v) => projectPt(v));
+    const avgZ = tCorners.reduce((s, v) => s + v.z, 0) / 4;
+
+    // Rightmost corner for floating wavelength label
+    const labelPt = pCorners.reduce((best, cur) =>
+      cur.x > best.x ? cur : best
+    );
+
+    return {
+      ...band,
+      emerge,
+      avgZ,
+      pts: toPointsStr(pCorners),
+      labelPt,
+    };
+  }).sort((a, b) => a.avgZ - b.avgZ);
+
+  // --- 3D SPECTRAL Reflectance Curve (400 nm -> 1000 nm) with X/Y Axes ---
+  // Appears immediately as the scan happens
+  const curveProgress = smoothstep(0.22, 0.42, cycle) * loopFade;
+  const curveSamples: Array<{ x: number; r: number }> = [
+    { x: -0.54, r: 0.05 }, // 400 nm
+    { x: -0.42, r: 0.08 }, // 450 nm (Blue)
+    { x: -0.26, r: 0.28 }, // 550 nm (Green peak)
+    { x: -0.06, r: 0.11 }, // 660 nm (Red dip)
+    { x: 0.08, r: 0.42 },  // 720 nm (Red Edge)
+    { x: 0.30, r: 0.82 },  // 850 nm (NIR plateau)
+    { x: 0.54, r: 0.76 },  // 1000 nm
+  ];
+  const curveBaseY = 0.54;
+  const curveHeight = 0.92;
+  const curveZ = 0.62;
+  const pCurve = curveSamples.map((pt) =>
+    projectPt(
+      rotate3D(
+        {
+          x: pt.x,
+          y: curveBaseY - pt.r * curveHeight * curveProgress,
+          z: curveZ,
+        },
+        ax,
+        ay
+      )
+    )
+  );
+  const pAxisOrigin = projectPt(rotate3D({ x: -0.56, y: curveBaseY, z: curveZ }, ax, ay));
+  const pAxisXEnd = projectPt(rotate3D({ x: 0.58, y: curveBaseY, z: curveZ }, ax, ay));
+  const pAxisYEnd = projectPt(
+    rotate3D({ x: -0.56, y: curveBaseY - curveHeight, z: curveZ }, ax, ay)
+  );
+  const xTicks = [
+    { label: "400", x: -0.54 },
+    { label: "700", x: 0.02 },
+    { label: "1000 nm", x: 0.54 },
+  ].map((tk) => ({
+    label: tk.label,
+    pt: projectPt(rotate3D({ x: tk.x, y: curveBaseY + 0.04, z: curveZ }, ax, ay)),
+  }));
+
+  const stageStatus =
+    cycle < 0.18
+      ? "INITIALIZING"
+      : cycle < 0.34
+        ? "CAPTURING"
+        : cycle < 0.68
+          ? "EXTRACTING BANDS"
+          : "SPECTRAL SIGNATURE";
+
   return (
-    <div className="relative flex w-full flex-col items-center">
-      <div
-        ref={stageRef}
-        className="mx-auto aspect-square w-full max-w-[320px] cursor-grab active:cursor-grabbing sm:max-w-[380px] lg:max-w-[420px]"
+    <div className="relative flex w-full flex-col items-center justify-center">
+      <svg
+        viewBox="0 0 460 460"
+        shapeRendering="geometricPrecision"
+        className="mx-auto aspect-square h-auto w-full max-w-[300px] cursor-grab select-none touch-none active:cursor-grabbing sm:max-w-[380px] lg:max-w-[420px]"
         role="img"
-        aria-label="Interactive 3D Hyperspectral Camera"
-      />
-      <p className="mt-1 flex items-center gap-1.5 font-mono text-[10px] tracking-widest text-slate-500 dark:text-slate-400">
+        aria-label="3D SPECIM IQ Hyperspectral Camera capturing SPECTRAL bands from a mango sample inside a transparent cube"
+        onPointerEnter={() => {
+          hoveredRef.current = true;
+        }}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
+        onPointerLeave={() => {
+          hoveredRef.current = false;
+          dragRef.current.active = false;
+          pointerTarget.current = { ax: -0.44, speedY: -0.005 };
+        }}
+      >
+        <defs>
+          <filter id="neon-glow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="2.2" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <linearGradient id="specim-beam" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="#22d3ee" stopOpacity="0.06" />
+          </linearGradient>
+        </defs>
+
+        {/* Back wireframe edges */}
+        {edges
+          .filter((e) => e.avgZ <= 0)
+          .map((e, i) => (
+            <line
+              key={`be-${i}`}
+              x1={e.a.x}
+              y1={e.a.y}
+              x2={e.b.x}
+              y2={e.b.y}
+              stroke="#38bdf8"
+              strokeOpacity="0"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+            />
+          ))}
+
+        {/* Back glass faces */}
+        {glassFaces
+          .filter((f) => f.avgZ <= 0)
+          .map((f, i) => (
+            <polygon
+              key={`bf-${i}`}
+              points={f.pts}
+              fill="#0ea5e9"
+              fillOpacity="0"
+            />
+          ))}
+
+        {/* Photorealistic 3D Mango Sample at bottom of cube */}
+        {(() => {
+          const cx =
+            pLeaf.reduce((acc, p) => acc + p.x, 0) / Math.max(1, pLeaf.length);
+          const cy =
+            pLeaf.reduce((acc, p) => acc + p.y, 0) / Math.max(1, pLeaf.length);
+          const cosA = Math.cos(ay);
+          const scaleX = (cosA >= 0 ? 1 : -1) * (0.65 + 0.35 * Math.abs(cosA));
+          return (
+            <g transform={`translate(${r2(cx)}, ${r2(cy)}) scale(${r2(scaleX * 1.65)}, 1.65)`}>
+              <image
+                href="/images/mango-3d.jpg"
+                x="-36"
+                y="-28"
+                width="72"
+                height="56"
+                preserveAspectRatio="xMidYMid meet"
+                style={{ mixBlendMode: "multiply" }}
+              />
+            </g>
+          );
+        })()}
+
+        {/* Optical Scanning Beam from SPECIM IQ lens to Wheat Leaf */}
+        {beamIntensity > 0.02 && (
+          <g opacity={r2(beamIntensity)}>
+            {pBeamTarget.map((corner, i) => {
+              const next = pBeamTarget[(i + 1) % 4];
+              return (
+                <polygon
+                  key={`beam-${i}`}
+                  points={`${lensCenter.x.toFixed(1)},${lensCenter.y.toFixed(1)} ${corner.x.toFixed(1)},${corner.y.toFixed(1)} ${next.x.toFixed(1)},${next.y.toFixed(1)}`}
+                  fill="url(#specim-beam)"
+                />
+              );
+            })}
+            <polygon
+              points={toPointsStr(pBeamTarget)}
+              fill="#22d3ee"
+              fillOpacity="0.22"
+              stroke="#38bdf8"
+              strokeWidth="1.2"
+              strokeDasharray="3 3"
+            />
+          </g>
+        )}
+
+        {/* Emerging 3D Hyperspectral Band Layers (disabled) */}
+        {false && spectralLayers.map(
+          (layer) =>
+            layer.emerge > 0.02 && (
+              <g key={layer.id} opacity={r2(layer.emerge)}>
+                <polygon
+                  points={layer.pts}
+                  fill={layer.fill}
+                  fillOpacity="0.24"
+                  stroke={layer.stroke}
+                  strokeWidth="1.5"
+                  filter="url(#neon-glow)"
+                />
+                {layer.emerge > 0.65 && (
+                  <text
+                    x={r2(layer.labelPt.x + 8)}
+                    y={r2(layer.labelPt.y + 3)}
+                    textAnchor="start"
+                    className="fill-slate-700 font-mono text-[8px] font-semibold dark:fill-slate-200"
+                  >
+                    {layer.label}
+                  </text>
+                )}
+              </g>
+            )
+        )}
+
+        {/* 3D SPECTRAL Reflectance Curve (400 - 1000 nm) with X/Y Axes */}
+        {curveProgress > 0.04 && (
+          <g opacity={r2(curveProgress)}>
+            {/* X-axis (Wavelength: 400 - 1000 nm) & Y-axis (Reflectance %) */}
+            <line
+              x1={pAxisOrigin.x}
+              y1={pAxisOrigin.y}
+              x2={pAxisXEnd.x}
+              y2={pAxisXEnd.y}
+              stroke="#64748b"
+              strokeWidth="1.2"
+            />
+            <line
+              x1={pAxisOrigin.x}
+              y1={pAxisOrigin.y}
+              x2={pAxisYEnd.x}
+              y2={pAxisYEnd.y}
+              stroke="#64748b"
+              strokeWidth="1.2"
+            />
+            {xTicks.map((tk) => (
+              <text
+                key={tk.label}
+                x={tk.pt.x}
+                y={r2(tk.pt.y + 8)}
+                textAnchor="middle"
+                className="fill-slate-500 font-mono text-[7.5px] dark:fill-slate-400"
+              >
+                {tk.label}
+              </text>
+            ))}
+
+            <polyline
+              points={toPointsStr(pCurve)}
+              fill="none"
+              stroke="#38bdf8"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              filter="url(#neon-glow)"
+            />
+            {pCurve.map((pt, idx) => (
+              <circle
+                key={`cp-${idx}`}
+                cx={pt.x}
+                cy={pt.y}
+                r="2.6"
+                fill="#e0f2fe"
+                stroke="#0284c7"
+                strokeWidth="1.2"
+              />
+            ))}
+          </g>
+        )}
+
+        {/* 3D Extruded SPECIM IQ Camera (exact rounded cyan-outline style in 3D) */}
+        <g
+          transform={`translate(${r2(lensBase.x)}, ${r2(lensBase.y - 28)}) skewY(${r2(
+            Math.sin(ay) * 6
+          )}) scale(${r2(
+            (Math.cos(ay) >= 0 ? 1 : -1) *
+              (0.55 + 0.45 * Math.abs(Math.cos(ay))) *
+              1.85
+          )}, 1.85)`}
+        >
+          {/* 3D Back/Side Extrusion */}
+          <rect
+            x="-19"
+            y="-4"
+            width="46"
+            height="20"
+            rx="3.5"
+            fill="#020617"
+            stroke="#0284c7"
+            strokeWidth="1"
+          />
+          <rect
+            x="-2"
+            y="16"
+            width="12"
+            height="8"
+            rx="1.5"
+            fill="#020617"
+            stroke="#0284c7"
+            strokeWidth="0.9"
+          />
+          {/* 3D Connecting Side Bevel */}
+          <polygon
+            points="-23,0 -19,-4 27,-4 23,0"
+            fill="#1e293b"
+            stroke="#38bdf8"
+            strokeWidth="0.9"
+          />
+          {/* Front Rounded Camera Body */}
+          <rect
+            x="-23"
+            y="0"
+            width="46"
+            height="20"
+            rx="3.5"
+            fill="#0f172a"
+            stroke="#38bdf8"
+            strokeWidth="1.3"
+          />
+          {/* Front Protruding Lens */}
+          <rect
+            x="-6"
+            y="20"
+            width="12"
+            height="8"
+            rx="1.5"
+            fill="#1e293b"
+            stroke="#38bdf8"
+            strokeWidth="1.1"
+          />
+          <circle cx="0" cy="29" r="3.6" fill="#0ea5e9" fillOpacity="0.7" />
+          {/* Cyan Status LED */}
+          <circle cx="15" cy="6" r="2.2" fill="#22d3ee" />
+        </g>
+
+        {/* Front glass faces */}
+        {glassFaces
+          .filter((f) => f.avgZ > 0)
+          .map((f, i) => (
+            <polygon
+              key={`ff-${i}`}
+              points={f.pts}
+              fill="#38bdf8"
+              fillOpacity="0"
+            />
+          ))}
+
+        {/* Front wireframe edges */}
+        {edges
+          .filter((e) => e.avgZ > 0)
+          .map((e, i) => (
+            <line
+              key={`fe-${i}`}
+              x1={e.a.x}
+              y1={e.a.y}
+              x2={e.b.x}
+              y2={e.b.y}
+              stroke="#0284c7"
+              strokeOpacity="0"
+              strokeWidth="2"
+              strokeLinecap="round"
+              filter="url(#neon-glow)"
+            />
+          ))}
+      </svg>
+
+      {/* Subtle scientific acquisition status caption */}
+      <div className="mt-1 flex items-center gap-2 font-mono text-[11px] tracking-wider text-slate-500 dark:text-slate-400">
         <span className="h-1.5 w-1.5 rounded-full bg-sky-500" />
-        3D HYPERSPECTRAL CAMERA · DRAG TO ROTATE
-      </p>
+        <span>SPECIM IQ · {stageStatus}</span>
+      </div>
     </div>
   );
 }
