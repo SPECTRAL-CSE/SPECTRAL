@@ -26,7 +26,7 @@ import {
   SpectroscopyPrismVisual,
 } from "@/components/homepage/domain-visuals";
 import { AboutHeroVisual } from "@/components/about/about-hero-visual";
-import { XaiLeafVisual } from "@/components/homepage/xai-leaf-visual";
+import { XaiDomainVisual } from "@/components/homepage/xai-domain-visual";
 import { UavAgriVisual } from "@/components/homepage/uav-agri-visual";
 
 export const metadata: Metadata = {
@@ -74,7 +74,7 @@ export default async function AboutPage() {
     {
       title: "Explainable Artificial Intelligence (XAI)",
       caption: "Grad-CAM attribution highlighting informative spatial leaf regions.",
-      Visual: XaiLeafVisual,
+      Visual: XaiDomainVisual,
     },
     {
       title: "Deep Learning & Computer Vision",
