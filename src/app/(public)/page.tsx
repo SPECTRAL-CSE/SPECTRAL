@@ -259,11 +259,6 @@ export default async function HomePage() {
                           <span className="h-1.5 w-1.5 rounded-full bg-sky-600 dark:bg-sky-400" />
                           {PROJECT_STATUS_LABELS[project.status]}
                         </span>
-                        {project.researchAreaTitle && (
-                          <span className="text-xs text-slate-500 dark:text-slate-400">
-                            {project.researchAreaTitle}
-                          </span>
-                        )}
                       </div>
                       <h3 className="mt-3 text-base font-semibold tracking-tight text-slate-900 transition-colors duration-200 group-hover:text-sky-700 dark:text-slate-100 dark:group-hover:text-sky-400">
                         {project.title}

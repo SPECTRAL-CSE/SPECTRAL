@@ -21,7 +21,7 @@ export const initialSiteSettings: SiteSettings = {
   location: "Pabna, Bangladesh",
   address:
     "Department of Computer Science and Engineering, Pabna University of Science and Technology, Pabna-6600, Bangladesh",
-  contactEmail: "contact@spectra-lab.example.edu",
+  contactEmail: "spectral.cse@gmail.com",
   universityWebsite: "https://www.pust.ac.bd",
   googleMapsEmbedUrl: "",
   googleScholarUrl: "",
@@ -548,7 +548,7 @@ export const initialOpportunities: Opportunity[] = [
     applicationInstructions:
       "Please submit your academic CV, publication list, and statement of research interest using the application form below.",
     status: "open",
-    contactEmail: "contact@spectra-lab.example.edu",
+    contactEmail: "spectral.cse@gmail.com",
     isPlaceholder: false,
     createdAt: NOW,
     updatedAt: NOW,
