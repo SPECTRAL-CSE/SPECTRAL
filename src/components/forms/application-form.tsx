@@ -33,16 +33,32 @@ export function ApplicationForm({
   const onSubmit = async (data: FormValues) => {
     setStatus("idle");
     setErrorMsg("");
-    const subject = encodeURIComponent(
-      `[SPECTRAL Join Us] Application from ${data.fullName}`
-    );
-    const body = encodeURIComponent(
-      `Name: ${data.fullName}\nEmail: ${data.email}\nInstitution: ${data.institution}\nDegree/Program: ${data.degreeProgram}\nResearch Interests: ${data.researchInterests}\n\nStatement:\n${data.message}`
-    );
-    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=spectral.cse@gmail.com&su=${subject}&body=${body}`;
-    window.open(gmailUrl, "_blank", "noopener,noreferrer");
-    setStatus("success");
-    reset();
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: "4afd8f4f-69fc-4c1d-8c7e-e2417970123d",
+          subject: `[SPECTRAL Join Us] Application from ${data.fullName}`,
+          from_name: data.fullName,
+          ...data,
+        }),
+      });
+      const result = await res.json().catch(() => ({}));
+      if (!res.ok || !result.success) {
+        throw new Error(result.message || "Failed to submit application");
+      }
+      setStatus("success");
+      reset();
+    } catch (err) {
+      setStatus("error");
+      setErrorMsg(
+        err instanceof Error ? err.message : "Failed to submit application"
+      );
+    }
   };
 
   return (
