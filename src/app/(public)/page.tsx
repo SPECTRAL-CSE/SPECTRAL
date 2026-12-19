@@ -45,7 +45,7 @@ export default async function HomePage() {
   return (
     <div>
       {/* 1. Hero Section */}
-      <section className="relative overflow-hidden border-b border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-900/40">
+      <section className="relative overflow-hidden bg-white dark:bg-slate-950">
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 pt-6 pb-12 sm:px-6 sm:pt-8 sm:pb-16 lg:grid-cols-12 lg:px-8">
           <div className="flex flex-col items-start text-left lg:col-span-7">
             <HeroLogo />
@@ -75,7 +75,7 @@ export default async function HomePage() {
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
               </Link>
               <Link
-                href="/members"
+                href="/about"
                 className="inline-flex h-11 items-center gap-2 rounded-md border border-slate-300 bg-white px-6 text-sm font-medium text-slate-800 transition-colors duration-200 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
               >
                 Meet Our Team
@@ -91,8 +91,9 @@ export default async function HomePage() {
 
       {/* 2. Animated Statistics */}
       {settings.showStatistics && (
-        <section className="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
-          <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-slate-200 sm:grid-cols-4 dark:divide-slate-800">
+        <section className="bg-white dark:bg-slate-950">
+          <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-2 divide-x divide-y divide-slate-200 overflow-hidden rounded-lg border border-slate-200 bg-white sm:grid-cols-4 sm:divide-y-0 dark:divide-slate-800 dark:bg-slate-900/70">
             <div className="px-6 py-6 text-center">
               <p className="text-3xl font-bold text-slate-900 dark:text-slate-100">
                 <AnimatedCounter value={6} />
@@ -126,11 +127,12 @@ export default async function HomePage() {
               </p>
             </div>
           </div>
+          </div>
         </section>
       )}
 
       {/* Latest News & Announcements (Highlights) */}
-      <section className="border-t border-slate-200 bg-slate-50/60 dark:border-slate-800 dark:bg-slate-900/30">
+      <section className="bg-white dark:bg-slate-950">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
           <FadeIn>
             <div className="flex items-end justify-between gap-4">
@@ -157,7 +159,7 @@ export default async function HomePage() {
       </section>
 
       {/* 3. Visual Research Showcase (Image-First, Minimal Text) */}
-      <section className="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
+      <section className="bg-white dark:bg-slate-950">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
           <FadeIn>
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -208,7 +210,7 @@ export default async function HomePage() {
 
       {/* 6. Featured Research Projects */}
       {featuredProjects.length > 0 && (
-        <section className="border-t border-slate-200 bg-slate-50/60 dark:border-slate-800 dark:bg-slate-900/30">
+        <section className="bg-white dark:bg-slate-950">
           <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
             <FadeIn>
               <div className="flex items-end justify-between gap-4">
@@ -230,7 +232,7 @@ export default async function HomePage() {
               </div>
 
               <div
-                className={`mt-8 grid grid-cols-1 divide-y divide-slate-200 overflow-hidden rounded-lg border border-slate-200 bg-white lg:divide-x lg:divide-y-0 dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-950 ${
+                className={`mt-8 grid grid-cols-1 divide-y divide-slate-200 overflow-hidden rounded-lg border border-slate-200 bg-white lg:divide-x lg:divide-y-0 dark:divide-slate-800 dark:bg-slate-950 ${
                   featuredProjects.length === 1
                     ? "lg:grid-cols-1"
                     : featuredProjects.length === 2
@@ -242,7 +244,7 @@ export default async function HomePage() {
                   <Link
                     key={project.id}
                     href={`/projects/${project.slug}`}
-                    className="group flex flex-col justify-between p-6 transition-colors duration-200 hover:bg-slate-50/80 dark:hover:bg-slate-900/60"
+                    className="group flex flex-col justify-between p-6 transition-colors duration-200 hover:bg-white dark:hover:bg-slate-900/60"
                   >
                     <div>
                       <ProjectImageSlider

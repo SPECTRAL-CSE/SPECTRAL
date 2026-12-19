@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { FadeIn } from "@/components/ui/motion";
 import { FacilitiesHeroVisual } from "@/components/facilities/facilities-hero-visual";
+import { ContactForm } from "@/components/forms/contact-form";
 import {
   FacilitiesClient,
   type EquipmentItem,
 } from "@/components/facilities/facilities-client";
 
 export const metadata: Metadata = {
-  title: "Facilities",
+  title: "Services",
   description:
     "Laboratory facilities, imaging systems, spectroscopy instruments, and GPU computing workstations at SPECTRAL.",
 };
@@ -17,7 +18,7 @@ const EQUIPMENT: EquipmentItem[] = [
     id: "specim-iq",
     name: "SPECIM IQ Hyperspectral Imaging Camera",
     category: "Hyperspectral Imaging Systems",
-    imageUrl: "/images/facilities/specim-iq.jpg",
+    imageUrl: "/images/facilities/specim-iq.webp",
     description:
       "A portable hyperspectral imaging system for acquiring SPECTRAL information across multiple wavelength bands, supporting research in material characterization, agricultural analysis, and SPECTRAL imaging.",
     applications: [
@@ -59,6 +60,21 @@ const EQUIPMENT: EquipmentItem[] = [
       "Laboratory analytical instrument used for measuring optical reflectance, transmittance, and absorbance spectra across controlled sample preparations.",
   },
   {
+    id: "benchtop-spectrophotometer",
+    name: "Benchtop Spectrophotometer",
+    category: "Spectroscopic Instruments",
+    imageUrl: "/images/facilities/benchtop-spectrophotometer.webp",
+    description:
+      "A high-precision benchtop analytical spectrophotometer with touchscreen interface for controlled laboratory reflectance, transmittance, and color/spectral measurements.",
+    applications: [
+      "Spectroscopic Feature Selection",
+      "Optical Characterization",
+      "Reference Calibration",
+    ],
+    details:
+      "Benchtop analytical spectrophotometer used for controlled laboratory optical reflectance, transmittance, and absorbance measurements.",
+  },
+  {
     id: "digital-brix-meter",
     name: "Digital Brix Meter",
     category: "Measurement Instruments",
@@ -98,13 +114,14 @@ const RESEARCH_APPLICATIONS = [
   "Deep Learning and Image Reconstruction",
   "Explainable Artificial Intelligence",
   "Scientific Computing and Visualization",
+  "Mobile App Development",
 ];
 
 export default function FacilitiesPage() {
   return (
     <div>
       {/* 1. Immersive Hero Section */}
-      <section className="border-b border-slate-200 bg-gradient-to-b from-slate-50/80 to-white py-12 dark:border-slate-800 dark:from-slate-900/40 dark:to-slate-950 lg:py-16">
+      <section className="bg-white py-12 dark:border-slate-800 dark:bg-slate-950 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
@@ -112,7 +129,7 @@ export default function FacilitiesPage() {
                 SPECTRAL · Infrastructure
               </p>
               <h1 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl dark:text-slate-100">
-                Research Facilities &amp; Infrastructure
+                Research Services &amp; Infrastructure
               </h1>
               <p className="mt-4 max-w-2xl text-base font-medium leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
                 Advanced Scientific Instrumentation and Computational Resources for Intelligent Research.
@@ -135,7 +152,7 @@ export default function FacilitiesPage() {
       </section>
 
       {/* 3. Supported Research Applications */}
-      <section className="border-t border-slate-200 bg-slate-50/70 py-14 dark:border-slate-800 dark:bg-slate-900/30">
+      <section className="bg-white py-14 dark:bg-slate-950">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <FadeIn>
             <p className="font-mono text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400">
@@ -148,7 +165,7 @@ export default function FacilitiesPage() {
               {RESEARCH_APPLICATIONS.map((app, idx) => (
                 <div
                   key={app}
-                  className="rounded-lg border border-slate-200/90 bg-white p-4 dark:border-slate-800 dark:bg-slate-950"
+                  className="rounded-lg border border-slate-200/90 bg-white p-4 dark:bg-slate-950"
                 >
                   <span className="font-mono text-xs font-bold text-sky-700 dark:text-sky-400">
                     {String(idx + 1).padStart(2, "0")}
@@ -160,6 +177,28 @@ export default function FacilitiesPage() {
               ))}
             </div>
           </FadeIn>
+        </div>
+      </section>
+      {/* 4. Consultancy Service */}
+      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-5">
+            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400">
+              Consultancy
+            </p>
+            <h2 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-100">
+              Consultancy Service
+            </h2>
+            <p className="mt-3 text-justify text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
+              SPECTRAL provides specialized technical and research consultancy in hyperspectral imaging, spectroscopic analysis, computer vision, explainable AI, agricultural monitoring, and custom software or mobile application development. If your organization or research team needs expert guidance, please send us a quick message.
+            </p>
+          </div>
+          <div className="rounded-xl border border-slate-200/90 bg-white p-6 shadow-sm sm:p-8 lg:col-span-7 dark:border-slate-800 dark:bg-slate-900/70">
+            <h3 className="mb-4 text-lg font-bold text-slate-900 dark:text-slate-100">
+              Quick Consultancy Inquiry
+            </h3>
+            <ContactForm />
+          </div>
         </div>
       </section>
     </div>

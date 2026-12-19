@@ -65,12 +65,12 @@ export function PublicationListClient({
   const pageSize = 8;
 
   const stats = React.useMemo(() => {
-    const q1 = 3;
+    const q1 = 5;
     const q2 = 1;
     const q3 = 0;
     const q4 = 0;
     const conf = 0;
-    return { total: 4, q1, q2, q3, q4, conf };
+    return { total: 6, q1, q2, q3, q4, conf };
   }, []);
 
   const years = React.useMemo(() => {

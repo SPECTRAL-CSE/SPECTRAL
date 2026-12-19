@@ -17,7 +17,7 @@ const ITEMS = [
   {
     href: "/research/explainable-ai",
     tag: "02 · EXPLAINABLE AI",
-    title: "Explainable SPECTRAL AI",
+    title: "Explainable AI",
     desc: "Interpretable saliency and wavelength attribution.",
     Visual: XaiLeafVisual,
   },

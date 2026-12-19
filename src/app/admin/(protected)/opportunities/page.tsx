@@ -51,7 +51,7 @@ export default function AdminOpportunitiesPage() {
         description: "",
         requirements: [],
         applicationInstructions: "",
-        contactEmail: "contact@spectra-lab.example.edu",
+        contactEmail: "spectral.cse@gmail.com",
         status: "open",
       }}
     />

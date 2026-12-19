@@ -12,10 +12,9 @@ import { cn } from "@/lib/utils/cn";
 const NAV_ITEMS = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
-  { href: "/members", label: "Members" },
   { href: "/publications", label: "Publications" },
   { href: "/projects", label: "Projects" },
-  { href: "/facilities", label: "Facilities" },
+  { href: "/facilities", label: "Services" },
   { href: "/resources", label: "Resources" },
   { href: "/news", label: "News" },
   { href: "/join-us", label: "Join Us" },

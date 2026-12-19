@@ -46,11 +46,6 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
                 </Link>
               </li>
               <li>
-                <Link href="/members" className="hover:text-sky-700 dark:hover:text-sky-400">
-                  Members
-                </Link>
-              </li>
-              <li>
                 <Link href="/research" className="hover:text-sky-700 dark:hover:text-sky-400">
                   Research Areas
                 </Link>
@@ -67,7 +62,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
               </li>
               <li>
                 <Link href="/facilities" className="hover:text-sky-700 dark:hover:text-sky-400">
-                  Facilities
+                  Services
                 </Link>
               </li>
               <li>

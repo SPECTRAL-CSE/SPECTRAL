@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   ArrowRight,
   BarChart3,
@@ -37,10 +39,16 @@ export const metadata: Metadata = {
 
 export default async function AboutPage() {
   const db = getDataProvider();
-  const [about, settings] = await Promise.all([
+  const [about, settings, allPeople] = await Promise.all([
     db.settings.getAboutContent(),
     db.settings.getSiteSettings(),
+    db.people.getAll(),
   ]);
+  const people = allPeople
+    .filter((p) => p.visible)
+    .sort((a, b) => a.displayOrder - b.displayOrder);
+  const founders = people.filter((p) => p.category === "founder_pi");
+  const currentRAs = people.filter((p) => p.category === "current_ra");
 
   const philosophyItems = [
     {
@@ -67,7 +75,7 @@ export default async function AboutPage() {
       Visual: HyperspectralCubeDomainVisual,
     },
     {
-      title: "Spectroscopic Perception",
+      title: "Spectroscopic Analysis",
       caption: "Optical dispersion and wavelength-versus-intensity signature analysis.",
       Visual: SpectroscopyPrismVisual,
     },
@@ -119,7 +127,7 @@ export default async function AboutPage() {
   return (
     <div>
       {/* 1. Hero Section */}
-      <section className="border-b border-slate-200 bg-gradient-to-b from-slate-50/80 to-white py-12 dark:border-slate-800 dark:from-slate-900/40 dark:to-slate-950 lg:py-16">
+      <section className="bg-white py-12 dark:border-slate-800 dark:bg-slate-950 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
@@ -145,8 +153,285 @@ export default async function AboutPage() {
         </div>
       </section>
 
+      {/* Members Section (above Laboratory Overview) */}
+      <section className="bg-white py-14 dark:bg-slate-950">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400">
+            Team
+          </p>
+          <h2 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-100">
+            Members
+          </h2>
+
+          {founders.length > 0 && (
+            <div className="mt-8">
+              <h3 className="text-xl font-semibold text-slate-900 dark:text-slate-100">
+                Leadership
+              </h3>
+              <div className="mt-6 grid gap-6 sm:grid-cols-2">
+                {founders.map((person, idx) => (
+                  <Card
+                    key={person.id}
+                    className={`flex flex-col overflow-hidden transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-sky-500/50 hover:shadow-md ${
+                      idx === 0 ? "border-t-4 border-t-sky-600 dark:border-t-sky-400" : ""
+                    }`}
+                  >
+                    {person.photoUrl && (
+                      <Link
+                        href={`/people/${person.slug}`}
+                        className="group relative block aspect-[4/3] w-full bg-slate-100 dark:bg-slate-800"
+                      >
+                        <Image
+                          src={person.photoUrl}
+                          alt={person.fullName}
+                          fill
+                          className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+                        />
+                      </Link>
+                    )}
+                    <CardHeader className="pb-2">
+                      <Link href={`/people/${person.slug}`} className="group w-fit">
+                        <CardTitle className="text-xl group-hover:text-sky-700 dark:group-hover:text-sky-400">
+                          {person.fullName}
+                        </CardTitle>
+                      </Link>
+                      <p className="text-sm font-semibold text-sky-700 dark:text-sky-400">
+                        {person.designation}
+                      </p>
+                      <p className="text-xs text-slate-500 dark:text-slate-400">
+                        {person.academicPosition}
+                      </p>
+                    </CardHeader>
+                    <CardContent className="flex flex-1 flex-col justify-between">
+                      <p className="text-justify text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                        {person.biography}
+                      </p>
+                      {person.researchInterests.length > 0 && (
+                        <div className="mt-4 flex flex-wrap gap-1.5">
+                          {person.researchInterests.map((interest) => (
+                            <Badge key={interest} variant="outline" className="text-[11px]">
+                              {interest}
+                            </Badge>
+                          ))}
+                        </div>
+                      )}
+                      {person.id === "person-pi" && (
+                        <div className="mt-5 flex w-full flex-wrap items-center justify-between gap-3">
+                          <a
+                            href="https://www.linkedin.com/in/md-toukir-ahmed-phd"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="LinkedIn"
+                            title="LinkedIn"
+                            className="inline-flex h-10 w-10 items-center justify-center rounded-md bg-slate-900 text-white transition-transform hover:scale-110 dark:bg-slate-100 dark:text-slate-900"
+                          >
+                            <span className="text-lg font-bold leading-none tracking-tight">in</span>
+                          </a>
+                          <a
+                            href="https://scholar.google.com/citations?user=mSZMgVgAAAAJ&hl=en&oi=ao"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Google Scholar"
+                            title="Google Scholar"
+                            className="inline-flex h-10 w-10 items-center justify-center rounded-md transition-transform hover:scale-110"
+                          >
+                            <svg viewBox="0 0 48 48" className="h-10 w-10" aria-hidden="true">
+                              <path
+                                fill="currentColor"
+                                className="text-slate-900 dark:text-slate-100"
+                                d="M24 6 4 17l20 11 16-8.8V31h4V17L24 6zm-10 17.5V32c0 4.4 4.5 8 10 8s10-3.6 10-8v-8.5L24 29l-10-5.5z"
+                              />
+                            </svg>
+                          </a>
+                          <a
+                            href="https://www.researchgate.net/profile/Md-Toukir-Ahmed-2"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="ResearchGate"
+                            title="ResearchGate"
+                            className="inline-flex h-10 w-10 items-center justify-center rounded-md bg-slate-900 text-white transition-transform hover:scale-110 dark:bg-slate-100 dark:text-slate-900"
+                          >
+                            <span className="font-serif text-base font-bold leading-none">
+                              R<sup className="text-[10px]">G</sup>
+                            </span>
+                          </a>
+                          <a
+                            href="https://www.scopus.com/authid/detail.uri?authorId=57679639500&origin=resultslist"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Scopus"
+                            title="Scopus"
+                            className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#e9711c] text-white transition-transform hover:scale-110"
+                          >
+                            <span className="text-sm font-semibold tracking-tight">SC</span>
+                          </a>
+                          <a
+                            href="https://www.webofscience.com/wos/author/record/IAN-7044-2023"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Web of Science"
+                            title="Web of Science"
+                            className="inline-flex h-10 w-10 items-center justify-center transition-transform hover:scale-110"
+                          >
+                            <svg viewBox="0 0 48 48" className="h-10 w-10" aria-hidden="true">
+                              <path fill="#5E33BF" d="M24 6c7.2 0 13.4 4.2 16.3 10.3L24 24V6z" />
+                              <path fill="#111827" d="M8 24c0-5.5 2.8-10.4 7-13.3L20 24l-5 13.3C10.8 34.4 8 29.5 8 24z" />
+                              <path fill="#16A34A" d="M24 42c7.2 0 13.4-4.2 16.3-10.3L24 24v18z" />
+                            </svg>
+                          </a>
+                          <a
+                            href="https://orcid.org/0000-0003-1968-4564"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="ORCID"
+                            title="ORCID"
+                            className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#a6ce39] text-white transition-transform hover:scale-110"
+                          >
+                            <span className="text-base font-bold leading-none">iD</span>
+                          </a>
+                        </div>
+                      )}
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {currentRAs.length > 0 && (
+            <div className="mt-14">
+              <h3 className="text-xl font-semibold text-slate-900 dark:text-slate-100">
+                Research Assistants
+              </h3>
+              <div className="mt-6 grid gap-6 sm:grid-cols-2">
+                {currentRAs.map((person) => (
+                  <Card
+                    key={person.id}
+                    className="flex flex-col overflow-hidden transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-sky-500/50 hover:shadow-md"
+                  >
+                    {person.photoUrl && (
+                      <Link
+                        href={`/people/${person.slug}`}
+                        className="group relative block aspect-[4/3] w-full bg-slate-100 dark:bg-slate-800"
+                      >
+                        <Image
+                          src={person.photoUrl}
+                          alt={person.fullName}
+                          fill
+                          className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+                        />
+                      </Link>
+                    )}
+                    <CardHeader className="pb-2">
+                      <Link href={`/people/${person.slug}`} className="group w-fit">
+                        <CardTitle className="text-lg group-hover:text-sky-700 dark:group-hover:text-sky-400">
+                          {person.fullName}
+                        </CardTitle>
+                      </Link>
+                      <p className="text-xs font-medium text-sky-700 dark:text-sky-400">
+                        {person.designation}
+                      </p>
+                    </CardHeader>
+                    <CardContent className="flex flex-1 flex-col justify-between">
+                      <p className="text-justify text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                        {person.biography}
+                      </p>
+                      {person.researchInterests.length > 0 && (
+                        <div className="mt-4 flex flex-wrap gap-1.5">
+                          {person.researchInterests.map((interest) => (
+                            <Badge key={interest} variant="outline" className="text-[11px]">
+                              {interest}
+                            </Badge>
+                          ))}
+                        </div>
+                      )}
+                      {person.id === "person-pi" && (
+                        <div className="mt-5 flex w-full flex-wrap items-center justify-between gap-3">
+                          <a
+                            href="https://www.linkedin.com/in/md-toukir-ahmed-phd"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="LinkedIn"
+                            title="LinkedIn"
+                            className="inline-flex h-10 w-10 items-center justify-center rounded-md bg-slate-900 text-white transition-transform hover:scale-110 dark:bg-slate-100 dark:text-slate-900"
+                          >
+                            <span className="text-lg font-bold leading-none tracking-tight">in</span>
+                          </a>
+                          <a
+                            href="https://scholar.google.com/citations?user=mSZMgVgAAAAJ&hl=en&oi=ao"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Google Scholar"
+                            title="Google Scholar"
+                            className="inline-flex h-10 w-10 items-center justify-center rounded-md transition-transform hover:scale-110"
+                          >
+                            <svg viewBox="0 0 48 48" className="h-10 w-10" aria-hidden="true">
+                              <path
+                                fill="currentColor"
+                                className="text-slate-900 dark:text-slate-100"
+                                d="M24 6 4 17l20 11 16-8.8V31h4V17L24 6zm-10 17.5V32c0 4.4 4.5 8 10 8s10-3.6 10-8v-8.5L24 29l-10-5.5z"
+                              />
+                            </svg>
+                          </a>
+                          <a
+                            href="https://www.researchgate.net/profile/Md-Toukir-Ahmed-2"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="ResearchGate"
+                            title="ResearchGate"
+                            className="inline-flex h-10 w-10 items-center justify-center rounded-md bg-slate-900 text-white transition-transform hover:scale-110 dark:bg-slate-100 dark:text-slate-900"
+                          >
+                            <span className="font-serif text-base font-bold leading-none">
+                              R<sup className="text-[10px]">G</sup>
+                            </span>
+                          </a>
+                          <a
+                            href="https://www.scopus.com/authid/detail.uri?authorId=57679639500&origin=resultslist"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Scopus"
+                            title="Scopus"
+                            className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#e9711c] text-white transition-transform hover:scale-110"
+                          >
+                            <span className="text-sm font-semibold tracking-tight">SC</span>
+                          </a>
+                          <a
+                            href="https://www.webofscience.com/wos/author/record/IAN-7044-2023"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Web of Science"
+                            title="Web of Science"
+                            className="inline-flex h-10 w-10 items-center justify-center transition-transform hover:scale-110"
+                          >
+                            <svg viewBox="0 0 48 48" className="h-10 w-10" aria-hidden="true">
+                              <path fill="#5E33BF" d="M24 6c7.2 0 13.4 4.2 16.3 10.3L24 24V6z" />
+                              <path fill="#111827" d="M8 24c0-5.5 2.8-10.4 7-13.3L20 24l-5 13.3C10.8 34.4 8 29.5 8 24z" />
+                              <path fill="#16A34A" d="M24 42c7.2 0 13.4-4.2 16.3-10.3L24 24v18z" />
+                            </svg>
+                          </a>
+                          <a
+                            href="https://orcid.org/0000-0003-1968-4564"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="ORCID"
+                            title="ORCID"
+                            className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#a6ce39] text-white transition-transform hover:scale-110"
+                          >
+                            <span className="text-base font-bold leading-none">iD</span>
+                          </a>
+                        </div>
+                      )}
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+
       {/* 2. Laboratory Overview */}
-      <section className="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
+      <section className="bg-white dark:bg-slate-950">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:px-8">
           <FadeIn className="lg:col-span-7">
             <p className="font-mono text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400">
@@ -170,11 +455,11 @@ export default async function AboutPage() {
       </section>
 
       {/* 3. Vision and Mission */}
-      <section className="border-b border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-900/30">
+      <section className="bg-white dark:bg-slate-950">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
           <FadeIn>
             <div className="grid gap-6 md:grid-cols-2">
-              <div className="rounded-lg border border-slate-200/90 bg-white p-7 transition-colors duration-200 hover:border-sky-500/50 dark:border-slate-800 dark:bg-slate-950">
+              <div className="rounded-lg border border-slate-200/90 bg-white p-7 transition-colors duration-200 hover:border-sky-500/50 dark:bg-slate-950">
                 <div className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-sky-200 bg-sky-50 text-sky-700 dark:border-sky-900 dark:bg-sky-950/60 dark:text-sky-400">
                   <Compass className="h-5 w-5" />
                 </div>
@@ -186,7 +471,7 @@ export default async function AboutPage() {
                 </p>
               </div>
 
-              <div className="rounded-lg border border-slate-200/90 bg-white p-7 transition-colors duration-200 hover:border-sky-500/50 dark:border-slate-800 dark:bg-slate-950">
+              <div className="rounded-lg border border-slate-200/90 bg-white p-7 transition-colors duration-200 hover:border-sky-500/50 dark:bg-slate-950">
                 <div className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-sky-200 bg-sky-50 text-sky-700 dark:border-sky-900 dark:bg-sky-950/60 dark:text-sky-400">
                   <Network className="h-5 w-5" />
                 </div>
@@ -203,7 +488,7 @@ export default async function AboutPage() {
       </section>
 
       {/* 4. Our Research Philosophy */}
-      <section className="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
+      <section className="bg-white dark:bg-slate-950">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
           <FadeIn>
             <div>
@@ -222,7 +507,7 @@ export default async function AboutPage() {
               {philosophyItems.map(({ title, desc, Icon }) => (
                 <div
                   key={title}
-                  className="rounded-lg border border-slate-200/90 bg-slate-50/60 p-6 transition-colors duration-200 hover:border-sky-500/50 dark:border-slate-800 dark:bg-slate-900/50"
+                  className="rounded-lg border border-slate-200/90 bg-white p-6 transition-colors duration-200 hover:border-sky-500/50 dark:bg-slate-900/50"
                 >
                   <Icon className="h-5 w-5 text-sky-700 dark:text-sky-400" />
                   <h3 className="mt-4 text-base font-semibold text-slate-900 dark:text-slate-100">
@@ -239,7 +524,7 @@ export default async function AboutPage() {
       </section>
 
       {/* 5. Research Methodology */}
-      <section className="border-b border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-900/30">
+      <section className="bg-white dark:bg-slate-950">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
           <FadeIn>
             <div>
@@ -259,7 +544,7 @@ export default async function AboutPage() {
       </section>
 
       {/* 6. Interdisciplinary Research Approach */}
-      <section className="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
+      <section className="bg-white dark:bg-slate-950">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:px-8">
           <FadeIn className="lg:col-span-5">
             <p className="font-mono text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400">
@@ -279,7 +564,7 @@ export default async function AboutPage() {
       </section>
 
       {/* 7. Research Areas – Visual Showcase */}
-      <section className="border-b border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-900/30">
+      <section className="bg-white dark:bg-slate-950">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
           <FadeIn>
             <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-100">
@@ -293,7 +578,7 @@ export default async function AboutPage() {
               {showcaseItems.map(({ title, caption, Visual }) => (
                 <div
                   key={title}
-                  className="overflow-hidden rounded-lg border border-slate-200/90 bg-white dark:border-slate-800 dark:bg-slate-950"
+                  className="overflow-hidden rounded-lg border border-slate-200/90 bg-white dark:bg-slate-950"
                 >
                   <div className="aspect-[16/10] w-full bg-[#060d1a]">
                     <Visual />
@@ -314,7 +599,7 @@ export default async function AboutPage() {
       </section>
 
       {/* 8. Institutional Affiliation */}
-      <section className="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
+      <section className="bg-white dark:bg-slate-950">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:px-8">
           <FadeIn className="lg:col-span-6">
             <p className="font-mono text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400">
@@ -348,7 +633,7 @@ export default async function AboutPage() {
       </section>
 
       {/* 9. Laboratory History & 10. Research Infrastructure */}
-      <section className="border-b border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-900/30">
+      <section className="bg-white dark:bg-slate-950">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-12">
             {/* Our Journey */}
@@ -381,7 +666,7 @@ export default async function AboutPage() {
                 {infrastructurePanels.map(({ title, desc, Icon }) => (
                   <div
                     key={title}
-                    className="rounded-lg border border-slate-200/90 bg-white p-4 dark:border-slate-800 dark:bg-slate-950"
+                    className="rounded-lg border border-slate-200/90 bg-white p-4 dark:bg-slate-950"
                   >
                     <Icon className="h-4 w-4 text-sky-700 dark:text-sky-400" />
                     <h3 className="mt-2.5 text-sm font-semibold text-slate-900 dark:text-slate-100">

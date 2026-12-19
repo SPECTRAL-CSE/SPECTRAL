@@ -26,7 +26,7 @@ export default async function PublicationsPage() {
   return (
     <div>
       {/* 1. Immersive Hero Section */}
-      <section className="border-b border-slate-200 bg-gradient-to-b from-slate-50/80 to-white py-12 dark:border-slate-800 dark:from-slate-900/40 dark:to-slate-950 lg:py-16">
+      <section className="bg-white py-12 dark:border-slate-800 dark:bg-slate-950 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
@@ -61,7 +61,7 @@ export default async function PublicationsPage() {
 
       {/* 3. Chronological Publication Timeline */}
       {years.length > 0 && (
-        <section className="border-t border-slate-200 bg-slate-50/70 py-14 dark:border-slate-800 dark:bg-slate-900/30">
+        <section className="bg-white py-14 dark:bg-slate-950">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <FadeIn>
               <p className="font-mono text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400">

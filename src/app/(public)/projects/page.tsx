@@ -24,7 +24,7 @@ export default async function ProjectsPage() {
   return (
     <div>
       {/* 1. Immersive Hero Section */}
-      <section className="border-b border-slate-200 bg-gradient-to-b from-slate-50/80 to-white py-12 dark:border-slate-800 dark:from-slate-900/40 dark:to-slate-950 lg:py-16">
+      <section className="bg-white py-12 dark:border-slate-800 dark:bg-slate-950 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">

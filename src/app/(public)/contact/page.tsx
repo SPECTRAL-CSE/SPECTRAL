@@ -16,7 +16,7 @@ export default async function ContactPage() {
   return (
     <div>
       {/* 1. Hero Section */}
-      <section className="border-b border-slate-200 bg-gradient-to-b from-slate-50/80 to-white py-12 dark:border-slate-800 dark:from-slate-900/40 dark:to-slate-950 lg:py-16">
+      <section className="bg-white py-12 dark:border-slate-800 dark:bg-slate-950 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="font-mono text-xs font-semibold uppercase tracking-widest text-sky-700 dark:text-sky-400">
             SPECTRAL · {settings.department}
@@ -34,7 +34,7 @@ export default async function ContactPage() {
       <section id="contact-form" className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-8 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-5">
-            <div className="rounded-lg border border-slate-200/90 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/70">
+            <div className="rounded-lg border border-slate-200/90 bg-white p-6 dark:bg-slate-900/70">
               <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
                 Laboratory Information
               </h2>
@@ -109,7 +109,7 @@ export default async function ContactPage() {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="rounded-lg border border-slate-200/90 bg-white p-6 sm:p-8 dark:border-slate-800 dark:bg-slate-900/70">
+            <div className="rounded-lg border border-slate-200/90 bg-white p-6 sm:p-8 dark:bg-slate-900/70">
               <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
                 Send a Message
               </h2>

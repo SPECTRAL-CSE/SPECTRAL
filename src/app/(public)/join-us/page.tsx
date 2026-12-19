@@ -84,7 +84,7 @@ export default async function JoinUsPage() {
   return (
     <div>
       {/* 1. Hero Section */}
-      <section className="border-b border-slate-200 bg-gradient-to-b from-slate-50/80 to-white py-12 dark:border-slate-800 dark:from-slate-900/40 dark:to-slate-950 lg:py-16">
+      <section className="bg-white py-12 dark:border-slate-800 dark:bg-slate-950 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
@@ -119,7 +119,7 @@ export default async function JoinUsPage() {
       </section>
 
       {/* 2. Why Join SPECTRAL? */}
-      <section className="border-b border-slate-200 bg-white py-14 dark:border-slate-800 dark:bg-slate-950">
+      <section className="bg-white py-14 dark:bg-slate-950">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <FadeIn>
             <p className="font-mono text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400">
@@ -132,7 +132,7 @@ export default async function JoinUsPage() {
               {WHY_JOIN.map(({ title, desc, Icon }) => (
                 <div
                   key={title}
-                  className="rounded-lg border border-slate-200/90 bg-slate-50/60 p-6 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-sky-500/50 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900/50"
+                  className="rounded-lg border border-slate-200/90 bg-white p-6 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-sky-500/50 hover:shadow-sm dark:bg-slate-900/50"
                 >
                   <Icon className="h-5 w-5 text-sky-700 dark:text-sky-400" />
                   <h3 className="mt-3 text-base font-semibold text-slate-900 dark:text-slate-100">
@@ -151,7 +151,7 @@ export default async function JoinUsPage() {
       {/* 3. Research Opportunities & Application Form */}
       <section
         id="opportunities"
-        className="border-b border-slate-200 bg-slate-50/70 py-14 dark:border-slate-800 dark:bg-slate-900/30"
+        className="bg-white py-14 dark:bg-slate-950"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-12">
@@ -167,7 +167,7 @@ export default async function JoinUsPage() {
                 opportunities.map((opp) => (
                   <div
                     key={opp.id}
-                    className="rounded-lg border border-slate-200/90 bg-white p-6 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-sky-500/50 hover:shadow-md dark:border-slate-800 dark:bg-slate-950"
+                    className="rounded-lg border border-slate-200/90 bg-white p-6 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-sky-500/50 hover:shadow-md dark:bg-slate-950"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <Badge variant="teal">
@@ -207,7 +207,7 @@ export default async function JoinUsPage() {
 
             {settings.enableApplicationForm && (
               <div className="lg:col-span-5">
-                <div className="rounded-lg border border-slate-200/90 bg-white p-6 dark:border-slate-800 dark:bg-slate-950">
+                <div className="rounded-lg border border-slate-200/90 bg-white p-6 dark:bg-slate-950">
                   <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
                     Apply Online
                   </h2>
@@ -222,7 +222,7 @@ export default async function JoinUsPage() {
       </section>
 
       {/* 4. Application Process */}
-      <section className="border-b border-slate-200 bg-white py-14 dark:border-slate-800 dark:bg-slate-950">
+      <section className="bg-white py-14 dark:bg-slate-950">
         <div className="mx-auto max-w-7xl space-y-14 px-4 sm:px-6 lg:px-8">
           <FadeIn>
             <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
@@ -232,7 +232,7 @@ export default async function JoinUsPage() {
               {APPLICATION_STEPS.map((s) => (
                 <div
                   key={s.step}
-                  className="rounded-lg border border-slate-200/90 bg-white p-4 dark:border-slate-800 dark:bg-slate-900/60"
+                  className="rounded-lg border border-slate-200/90 bg-white p-4 dark:bg-slate-900/60"
                 >
                   <span className="font-mono text-xs font-bold text-sky-700 dark:text-sky-400">
                     {s.step}
