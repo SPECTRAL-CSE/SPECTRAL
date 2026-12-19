@@ -12,6 +12,7 @@ import {
   SpectroscopyPrismVisual,
 } from "@/components/homepage/domain-visuals";
 import { XaiLeafVisual } from "@/components/homepage/xai-leaf-visual";
+import { XaiDomainVisual } from "@/components/homepage/xai-domain-visual";
 import { UavAgriVisual } from "@/components/homepage/uav-agri-visual";
 
 const DOMAIN_VISUALS: Record<string, React.ComponentType> = {
@@ -19,7 +20,7 @@ const DOMAIN_VISUALS: Record<string, React.ComponentType> = {
   "spectroscopic-perception": SpectroscopyPrismVisual,
   "computer-vision": ComputerVisionLeafVisual,
   "artificial-intelligence-and-machine-learning": AiMlNetworkVisual,
-  "explainable-ai": XaiLeafVisual,
+  "explainable-ai": XaiDomainVisual,
   "remote-sensing": RemoteSensingSatelliteVisual,
   "agricultural-and-environmental-applications": UavAgriVisual,
 };
@@ -34,7 +35,7 @@ export function ResearchAreasGrid({ areas }: { areas: ResearchArea[] }) {
   const visibleAreas = areas.filter((a) => a.slug !== "remote-sensing");
 
   return (
-    <div className="mt-8 grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-slate-200 bg-slate-200 sm:grid-cols-2 lg:grid-cols-3 dark:border-slate-800 dark:bg-slate-800">
+    <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {visibleAreas.map((area, idx) => {
         const isOpen = Boolean(openIds[area.id]);
         const indexLabel = String(idx + 1).padStart(2, "0");
@@ -44,7 +45,7 @@ export function ResearchAreasGrid({ areas }: { areas: ResearchArea[] }) {
         return (
           <div
             key={area.id}
-            className="group flex flex-col justify-between bg-white transition-colors duration-200 hover:bg-slate-50/80 dark:bg-slate-950 dark:hover:bg-slate-900/70"
+            className="group flex flex-col justify-between overflow-hidden rounded-xl border border-slate-200/90 bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-500/50 hover:shadow-md dark:border-slate-800 dark:bg-slate-950 dark:hover:bg-slate-900/70"
           >
             <div>
               <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-slate-200/80 bg-[#060d1a] dark:border-slate-800">

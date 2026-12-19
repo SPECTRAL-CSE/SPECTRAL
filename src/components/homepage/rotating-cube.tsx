@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { SpecimCamera3D, SPECIM_LENS_TIP } from "./SpecimCamera3D";
 
 interface Vec3 {
   x: number;
@@ -121,6 +122,7 @@ function rotate3D(v: Vec3, ax: number, ay: number): Vec3 {
   return { x: x1, y: y2, z: z2 };
 }
 
+// NOTE: SpecimCamera3D uses the same numbers (230 / 200 / 5.2) to match this projection.
 function projectPt(v: Vec3, cx = 230, cy = 230, scale = 200, dist = 5.2): Pt2 {
   const f = dist / (dist - v.z);
   return {
@@ -239,39 +241,14 @@ export function RotatingCube() {
     return { avgZ, pts };
   }).sort((f1, f2) => f1.avgZ - f2.avgZ);
 
-  // --- SPECIM IQ Hyperspectral Camera (positioned INSIDE upper cube) ---
+  // --- SPECIM IQ Hyperspectral Camera (real 3D model, rendered by <SpecimCamera3D />) ---
   const camY = -0.68 + 0.012 * Math.sin(t * Math.PI * 2);
-  const projCam = (lx: number, ly: number, lz: number) =>
-    projectPt(rotate3D({ x: lx, y: camY + ly, z: lz }, ax, ay));
-
-  // Camera main body box (compact handheld SPECIM IQ silhouette)
-  const bw = 0.26;
-  const bh = 0.14;
-  const bd = 0.18;
-  const bodyVerts: Vec3[] = [
-    { x: -bw, y: -bh, z: -bd },
-    { x: bw, y: -bh, z: -bd },
-    { x: bw, y: bh, z: -bd },
-    { x: -bw, y: bh, z: -bd },
-    { x: -bw, y: -bh, z: bd },
-    { x: bw, y: -bh, z: bd },
-    { x: bw, y: bh, z: bd },
-    { x: -bw, y: bh, z: bd },
-  ];
-  const tBody = bodyVerts.map((v) =>
-    rotate3D({ x: v.x, y: camY + v.y, z: v.z }, ax, ay)
+  // Front glass of the lens (beam origin), rotated exactly like the 3D model
+  const lensCenter = projectPt(
+    rotate3D({ x: 0, y: camY + SPECIM_LENS_TIP, z: 0 }, ax, ay)
   );
-  const pBody = tBody.map((v) => projectPt(v));
-  const bodyFaces = CUBE_FACES.map((indices, idx) => ({
-    avgZ: indices.reduce((s, i) => s + tBody[i].z, 0) / 4,
-    pts: toPointsStr(indices.map((i) => pBody[i])),
-    shade: idx === 4 ? "#334155" : idx === 0 ? "#1e293b" : "#0f172a",
-  })).sort((a, b) => a.avgZ - b.avgZ);
-
-  // Downward-facing SPECIM IQ optical lens & blue glow ring
-  const lensCenter = projCam(0, bh + 0.06, 0);
-  const lensBase = projCam(0, bh, 0);
-  const statusLed = projCam(bw * 0.65, -bh * 0.2, bd + 0.01);
+  // Lens glow follows beam, with a small flash while capturing
+  const lensGlow = clamp01(beamIntensity + shutterPulse * 0.25);
 
   // --- Wheat Leaf / Plant Sample at bottom of cube (y = 0.85) ---
   const leafY = 0.85;
@@ -286,13 +263,8 @@ export function RotatingCube() {
     { x: -0.32, y: leafY, z: 0.15 },
   ];
   const pLeaf = leafOutline3D.map((v) => projectPt(rotate3D(v, ax, ay)));
-  const leafMidrib = [
-    { x: -0.54, y: leafY, z: 0.06 },
-    { x: 0.0, y: leafY - 0.02, z: 0.01 },
-    { x: 0.56, y: leafY, z: 0.02 },
-  ].map((v) => projectPt(rotate3D(v, ax, ay)));
 
-  // Scanning beam cone from SPECIM IQ lens onto wheat leaf
+  // Scanning beam cone from SPECIM IQ lens onto the mango
   const scanX = -0.45 + scanProgress * 0.9;
   const scanHalfW = cycle >= 0.18 && cycle <= 0.34 ? 0.14 : 0.32;
   const beamTarget3D: Vec3[] = [
@@ -303,7 +275,7 @@ export function RotatingCube() {
   ];
   const pBeamTarget = beamTarget3D.map((v) => projectPt(rotate3D(v, ax, ay)));
 
-  // --- Depth-sorted SPECTRAL Band Layers emerging from the leaf ---
+  // --- Depth-sorted SPECTRAL Band Layers emerging from the leaf (currently disabled below) ---
   const spectralLayers = BAND_PLANES.map((band, idx) => {
     const startT = 0.34 + idx * 0.032;
     const endT = startT + 0.12;
@@ -392,292 +364,233 @@ export function RotatingCube() {
 
   return (
     <div className="relative flex w-full flex-col items-center justify-center">
-      <svg
-        viewBox="0 0 460 460"
-        shapeRendering="geometricPrecision"
-        className="mx-auto aspect-square h-auto w-full max-w-[300px] cursor-grab select-none touch-none active:cursor-grabbing sm:max-w-[380px] lg:max-w-[420px]"
-        role="img"
-        aria-label="3D SPECIM IQ Hyperspectral Camera capturing SPECTRAL bands from a mango sample inside a transparent cube"
-        onPointerEnter={() => {
-          hoveredRef.current = true;
-        }}
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerUp}
-        onPointerCancel={handlePointerUp}
-        onPointerLeave={() => {
-          hoveredRef.current = false;
-          dragRef.current.active = false;
-          pointerTarget.current = { ax: -0.44, speedY: -0.005 };
-        }}
-      >
-        <defs>
-          <filter id="neon-glow" x="-30%" y="-30%" width="160%" height="160%">
-            <feGaussianBlur stdDeviation="2.2" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-          <linearGradient id="specim-beam" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.55" />
-            <stop offset="100%" stopColor="#22d3ee" stopOpacity="0.06" />
-          </linearGradient>
-        </defs>
+      {/* Square stage: SVG scene underneath, real 3D camera canvas on top (same size, same projection) */}
+      <div className="relative mx-auto aspect-square w-full max-w-[300px] sm:max-w-[380px] lg:max-w-[420px]">
+        <svg
+          viewBox="0 0 460 460"
+          shapeRendering="geometricPrecision"
+          className="absolute inset-0 h-full w-full cursor-grab select-none touch-none active:cursor-grabbing"
+          role="img"
+          aria-label="3D SPECIM IQ Hyperspectral Camera capturing SPECTRAL bands from a mango sample inside a transparent cube"
+          onPointerEnter={() => {
+            hoveredRef.current = true;
+          }}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={handlePointerUp}
+          onPointerLeave={() => {
+            hoveredRef.current = false;
+            dragRef.current.active = false;
+            pointerTarget.current = { ax: -0.44, speedY: -0.005 };
+          }}
+        >
+          <defs>
+            <filter id="neon-glow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="2.2" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+            <linearGradient id="specim-beam" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.55" />
+              <stop offset="100%" stopColor="#22d3ee" stopOpacity="0.06" />
+            </linearGradient>
+          </defs>
 
-        {/* Back wireframe edges */}
-        {edges
-          .filter((e) => e.avgZ <= 0)
-          .map((e, i) => (
-            <line
-              key={`be-${i}`}
-              x1={e.a.x}
-              y1={e.a.y}
-              x2={e.b.x}
-              y2={e.b.y}
-              stroke="#38bdf8"
-              strokeOpacity="0"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-            />
-          ))}
+          {/* Back wireframe edges */}
+          {edges
+            .filter((e) => e.avgZ <= 0)
+            .map((e, i) => (
+              <line
+                key={`be-${i}`}
+                x1={e.a.x}
+                y1={e.a.y}
+                x2={e.b.x}
+                y2={e.b.y}
+                stroke="#38bdf8"
+                strokeOpacity="0"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+              />
+            ))}
 
-        {/* Back glass faces */}
-        {glassFaces
-          .filter((f) => f.avgZ <= 0)
-          .map((f, i) => (
-            <polygon
-              key={`bf-${i}`}
-              points={f.pts}
-              fill="#0ea5e9"
-              fillOpacity="0"
-            />
-          ))}
+          {/* Back glass faces */}
+          {glassFaces
+            .filter((f) => f.avgZ <= 0)
+            .map((f, i) => (
+              <polygon
+                key={`bf-${i}`}
+                points={f.pts}
+                fill="#0ea5e9"
+                fillOpacity="0"
+              />
+            ))}
 
-        {/* Photorealistic 3D Mango Sample at bottom of cube */}
-        {(() => {
-          const cx =
-            pLeaf.reduce((acc, p) => acc + p.x, 0) / Math.max(1, pLeaf.length);
-          const cy =
-            pLeaf.reduce((acc, p) => acc + p.y, 0) / Math.max(1, pLeaf.length);
-          const cosA = Math.cos(ay);
-          const scaleX = (cosA >= 0 ? 1 : -1) * (0.65 + 0.35 * Math.abs(cosA));
-          return (
-            <g transform={`translate(${r2(cx)}, ${r2(cy)}) scale(${r2(scaleX * 1.65)}, 1.65)`}>
-              <image
-                href="/images/mango-3d.jpg"
-                x="-36"
-                y="-28"
-                width="72"
-                height="56"
-                preserveAspectRatio="xMidYMid meet"
-                style={{ mixBlendMode: "multiply" }}
+          {/* Photorealistic 3D Mango Sample at bottom of cube */}
+          {(() => {
+            const cx =
+              pLeaf.reduce((acc, p) => acc + p.x, 0) / Math.max(1, pLeaf.length);
+            const cy =
+              pLeaf.reduce((acc, p) => acc + p.y, 0) / Math.max(1, pLeaf.length);
+            const cosA = Math.cos(ay);
+            const scaleX = (cosA >= 0 ? 1 : -1) * (0.65 + 0.35 * Math.abs(cosA));
+            return (
+              <g transform={`translate(${r2(cx)}, ${r2(cy)}) scale(${r2(scaleX * 1.65)}, 1.65)`}>
+                <image
+                  href="/images/mango-3d.jpg"
+                  x="-36"
+                  y="-28"
+                  width="72"
+                  height="56"
+                  preserveAspectRatio="xMidYMid meet"
+                  style={{ mixBlendMode: "multiply" }}
+                />
+              </g>
+            );
+          })()}
+
+          {/* Optical Scanning Beam from SPECIM IQ lens to the mango */}
+          {beamIntensity > 0.02 && (
+            <g opacity={r2(beamIntensity)}>
+              {pBeamTarget.map((corner, i) => {
+                const next = pBeamTarget[(i + 1) % 4];
+                return (
+                  <polygon
+                    key={`beam-${i}`}
+                    points={`${lensCenter.x.toFixed(1)},${lensCenter.y.toFixed(1)} ${corner.x.toFixed(1)},${corner.y.toFixed(1)} ${next.x.toFixed(1)},${next.y.toFixed(1)}`}
+                    fill="url(#specim-beam)"
+                  />
+                );
+              })}
+              <polygon
+                points={toPointsStr(pBeamTarget)}
+                fill="#22d3ee"
+                fillOpacity="0.22"
+                stroke="#38bdf8"
+                strokeWidth="1.2"
+                strokeDasharray="3 3"
               />
             </g>
-          );
-        })()}
+          )}
 
-        {/* Optical Scanning Beam from SPECIM IQ lens to Wheat Leaf */}
-        {beamIntensity > 0.02 && (
-          <g opacity={r2(beamIntensity)}>
-            {pBeamTarget.map((corner, i) => {
-              const next = pBeamTarget[(i + 1) % 4];
-              return (
-                <polygon
-                  key={`beam-${i}`}
-                  points={`${lensCenter.x.toFixed(1)},${lensCenter.y.toFixed(1)} ${corner.x.toFixed(1)},${corner.y.toFixed(1)} ${next.x.toFixed(1)},${next.y.toFixed(1)}`}
-                  fill="url(#specim-beam)"
-                />
-              );
-            })}
-            <polygon
-              points={toPointsStr(pBeamTarget)}
-              fill="#22d3ee"
-              fillOpacity="0.22"
-              stroke="#38bdf8"
-              strokeWidth="1.2"
-              strokeDasharray="3 3"
-            />
-          </g>
-        )}
+          {/* Emerging 3D Hyperspectral Band Layers (disabled) */}
+          {false && spectralLayers.map(
+            (layer) =>
+              layer.emerge > 0.02 && (
+                <g key={layer.id} opacity={r2(layer.emerge)}>
+                  <polygon
+                    points={layer.pts}
+                    fill={layer.fill}
+                    fillOpacity="0.24"
+                    stroke={layer.stroke}
+                    strokeWidth="1.5"
+                    filter="url(#neon-glow)"
+                  />
+                  {layer.emerge > 0.65 && (
+                    <text
+                      x={r2(layer.labelPt.x + 8)}
+                      y={r2(layer.labelPt.y + 3)}
+                      textAnchor="start"
+                      className="fill-slate-700 font-mono text-[8px] font-semibold dark:fill-slate-200"
+                    >
+                      {layer.label}
+                    </text>
+                  )}
+                </g>
+              )
+          )}
 
-        {/* Emerging 3D Hyperspectral Band Layers (disabled) */}
-        {false && spectralLayers.map(
-          (layer) =>
-            layer.emerge > 0.02 && (
-              <g key={layer.id} opacity={r2(layer.emerge)}>
-                <polygon
-                  points={layer.pts}
-                  fill={layer.fill}
-                  fillOpacity="0.24"
-                  stroke={layer.stroke}
-                  strokeWidth="1.5"
-                  filter="url(#neon-glow)"
-                />
-                {layer.emerge > 0.65 && (
-                  <text
-                    x={r2(layer.labelPt.x + 8)}
-                    y={r2(layer.labelPt.y + 3)}
-                    textAnchor="start"
-                    className="fill-slate-700 font-mono text-[8px] font-semibold dark:fill-slate-200"
-                  >
-                    {layer.label}
-                  </text>
-                )}
-              </g>
-            )
-        )}
-
-        {/* 3D SPECTRAL Reflectance Curve (400 - 1000 nm) with X/Y Axes */}
-        {curveProgress > 0.04 && (
-          <g opacity={r2(curveProgress)}>
-            {/* X-axis (Wavelength: 400 - 1000 nm) & Y-axis (Reflectance %) */}
-            <line
-              x1={pAxisOrigin.x}
-              y1={pAxisOrigin.y}
-              x2={pAxisXEnd.x}
-              y2={pAxisXEnd.y}
-              stroke="#64748b"
-              strokeWidth="1.2"
-            />
-            <line
-              x1={pAxisOrigin.x}
-              y1={pAxisOrigin.y}
-              x2={pAxisYEnd.x}
-              y2={pAxisYEnd.y}
-              stroke="#64748b"
-              strokeWidth="1.2"
-            />
-            {xTicks.map((tk) => (
-              <text
-                key={tk.label}
-                x={tk.pt.x}
-                y={r2(tk.pt.y + 8)}
-                textAnchor="middle"
-                className="fill-slate-500 font-mono text-[7.5px] dark:fill-slate-400"
-              >
-                {tk.label}
-              </text>
-            ))}
-
-            <polyline
-              points={toPointsStr(pCurve)}
-              fill="none"
-              stroke="#38bdf8"
-              strokeWidth="2.4"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              filter="url(#neon-glow)"
-            />
-            {pCurve.map((pt, idx) => (
-              <circle
-                key={`cp-${idx}`}
-                cx={pt.x}
-                cy={pt.y}
-                r="2.6"
-                fill="#e0f2fe"
-                stroke="#0284c7"
+          {/* 3D SPECTRAL Reflectance Curve (400 - 1000 nm) with X/Y Axes */}
+          {curveProgress > 0.04 && (
+            <g opacity={r2(curveProgress)}>
+              {/* X-axis (Wavelength: 400 - 1000 nm) & Y-axis (Reflectance %) */}
+              <line
+                x1={pAxisOrigin.x}
+                y1={pAxisOrigin.y}
+                x2={pAxisXEnd.x}
+                y2={pAxisXEnd.y}
+                stroke="#64748b"
                 strokeWidth="1.2"
               />
+              <line
+                x1={pAxisOrigin.x}
+                y1={pAxisOrigin.y}
+                x2={pAxisYEnd.x}
+                y2={pAxisYEnd.y}
+                stroke="#64748b"
+                strokeWidth="1.2"
+              />
+              {xTicks.map((tk) => (
+                <text
+                  key={tk.label}
+                  x={tk.pt.x}
+                  y={r2(tk.pt.y + 8)}
+                  textAnchor="middle"
+                  className="fill-slate-500 font-mono text-[7.5px] dark:fill-slate-400"
+                >
+                  {tk.label}
+                </text>
+              ))}
+
+              <polyline
+                points={toPointsStr(pCurve)}
+                fill="none"
+                stroke="#38bdf8"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                filter="url(#neon-glow)"
+              />
+              {pCurve.map((pt, idx) => (
+                <circle
+                  key={`cp-${idx}`}
+                  cx={pt.x}
+                  cy={pt.y}
+                  r="2.6"
+                  fill="#e0f2fe"
+                  stroke="#0284c7"
+                  strokeWidth="1.2"
+                />
+              ))}
+            </g>
+          )}
+
+          {/* Front glass faces */}
+          {glassFaces
+            .filter((f) => f.avgZ > 0)
+            .map((f, i) => (
+              <polygon
+                key={`ff-${i}`}
+                points={f.pts}
+                fill="#38bdf8"
+                fillOpacity="0"
+              />
             ))}
-          </g>
-        )}
 
-        {/* 3D Extruded SPECIM IQ Camera (exact rounded cyan-outline style in 3D) */}
-        <g
-          transform={`translate(${r2(lensBase.x)}, ${r2(lensBase.y - 28)}) skewY(${r2(
-            Math.sin(ay) * 6
-          )}) scale(${r2(
-            (Math.cos(ay) >= 0 ? 1 : -1) *
-              (0.55 + 0.45 * Math.abs(Math.cos(ay))) *
-              1.85
-          )}, 1.85)`}
-        >
-          {/* 3D Back/Side Extrusion */}
-          <rect
-            x="-19"
-            y="-4"
-            width="46"
-            height="20"
-            rx="3.5"
-            fill="#020617"
-            stroke="#0284c7"
-            strokeWidth="1"
-          />
-          <rect
-            x="-2"
-            y="16"
-            width="12"
-            height="8"
-            rx="1.5"
-            fill="#020617"
-            stroke="#0284c7"
-            strokeWidth="0.9"
-          />
-          {/* 3D Connecting Side Bevel */}
-          <polygon
-            points="-23,0 -19,-4 27,-4 23,0"
-            fill="#1e293b"
-            stroke="#38bdf8"
-            strokeWidth="0.9"
-          />
-          {/* Front Rounded Camera Body */}
-          <rect
-            x="-23"
-            y="0"
-            width="46"
-            height="20"
-            rx="3.5"
-            fill="#0f172a"
-            stroke="#38bdf8"
-            strokeWidth="1.3"
-          />
-          {/* Front Protruding Lens */}
-          <rect
-            x="-6"
-            y="20"
-            width="12"
-            height="8"
-            rx="1.5"
-            fill="#1e293b"
-            stroke="#38bdf8"
-            strokeWidth="1.1"
-          />
-          <circle cx="0" cy="29" r="3.6" fill="#0ea5e9" fillOpacity="0.7" />
-          {/* Cyan Status LED */}
-          <circle cx="15" cy="6" r="2.2" fill="#22d3ee" />
-        </g>
+          {/* Front wireframe edges */}
+          {edges
+            .filter((e) => e.avgZ > 0)
+            .map((e, i) => (
+              <line
+                key={`fe-${i}`}
+                x1={e.a.x}
+                y1={e.a.y}
+                x2={e.b.x}
+                y2={e.b.y}
+                stroke="#0284c7"
+                strokeOpacity="0"
+                strokeWidth="2"
+                strokeLinecap="round"
+                filter="url(#neon-glow)"
+              />
+            ))}
+        </svg>
 
-        {/* Front glass faces */}
-        {glassFaces
-          .filter((f) => f.avgZ > 0)
-          .map((f, i) => (
-            <polygon
-              key={`ff-${i}`}
-              points={f.pts}
-              fill="#38bdf8"
-              fillOpacity="0"
-            />
-          ))}
-
-        {/* Front wireframe edges */}
-        {edges
-          .filter((e) => e.avgZ > 0)
-          .map((e, i) => (
-            <line
-              key={`fe-${i}`}
-              x1={e.a.x}
-              y1={e.a.y}
-              x2={e.b.x}
-              y2={e.b.y}
-              stroke="#0284c7"
-              strokeOpacity="0"
-              strokeWidth="2"
-              strokeLinecap="round"
-              filter="url(#neon-glow)"
-            />
-          ))}
-      </svg>
+        {/* Real 3D SPECIM IQ (replaces the old flat SVG camera) */}
+        <SpecimCamera3D ax={ax} ay={ay} camY={camY} glow={lensGlow} />
+      </div>
 
       {/* Subtle scientific acquisition status caption */}
       <div className="mt-1 flex items-center gap-2 font-mono text-[11px] tracking-wider text-slate-500 dark:text-slate-400">
