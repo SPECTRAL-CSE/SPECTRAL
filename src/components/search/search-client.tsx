@@ -10,7 +10,7 @@ import type {
   Publication,
   Project,
   ResearchArea,
-  ResourceItem,
+  Resource,
   NewsItem,
 } from "@/types";
 
@@ -19,7 +19,7 @@ interface SearchClientProps {
   publications: Publication[];
   projects: Project[];
   research: ResearchArea[];
-  resources: ResourceItem[];
+  resources: Resource[];
   news: NewsItem[];
 }
 
@@ -65,7 +65,7 @@ export function SearchClient({
     ? projects.filter(
         (p) =>
           p.title.toLowerCase().includes(query) ||
-          (p.summary ?? "").toLowerCase().includes(query)
+          (p.description ?? "").toLowerCase().includes(query)
       )
     : [];
 
@@ -90,7 +90,7 @@ export function SearchClient({
         (n) =>
           n.published &&
           (n.title.toLowerCase().includes(query) ||
-            (n.summary ?? "").toLowerCase().includes(query))
+            (n.excerpt ?? "").toLowerCase().includes(query))
       )
     : [];
 
