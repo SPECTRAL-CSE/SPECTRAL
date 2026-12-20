@@ -349,6 +349,7 @@ export const initialPublications: Publication[] = [
     title:
       "Hyperspectral Foundation Models for Agricultural Applications: Paradigms, Challenges, and Future Directions",
     slug: "hyperspectral-foundation-models-agricultural-applications",
+    graphicalAbstract: "/images/foundation model.png",
     authors: [
       { name: "Md. Abu Johab" },
       { name: "Sabab Asfaq" },
@@ -381,6 +382,7 @@ export const initialPublications: Publication[] = [
     title:
       "Comparative Analysis of Explainable Spectroscopic-Fusion Models for Avocado Leaf Nitrogen Prediction",
     slug: "comparative-analysis-explainable-spectroscopic-fusion-avocado",
+    graphicalAbstract: "/images/avocado.jpg",
     authors: [
       { name: "Md. Abu Johab" },
       { name: "Md Mahmudul Hasan" },
@@ -414,6 +416,7 @@ export const initialPublications: Publication[] = [
     title:
       "Hyperspectral Imaging and Explainable Machine Learning for Broccoli Quality Assessment",
     slug: "hyperspectral-imaging-explainable-ml-broccoli-quality",
+    graphicalAbstract: "/images/broccoli.webp",
     authors: [
       { name: "S. M. Hasan Sazzad Iqbal", personSlug: "s-m-hasan-sazzad-iqbal" },
       { name: "Minhaz Ahmed Shikder" },
@@ -449,6 +452,7 @@ export const initialPublications: Publication[] = [
     title:
       "Comparative analysis of explainable machine learning integrated with hyperspectral imaging for early prediction of wheat yield",
     slug: "comparative-analysis-explainable-ml-hsi-wheat-yield",
+    graphicalAbstract: "/images/wheat.jpg",
     authors: [
       { name: "Md. Zohurul Islam" },
       { name: "Most. Mira Khatun" },
@@ -482,6 +486,7 @@ export const initialPublications: Publication[] = [
     title:
       "Explainable AI-Guided Hyperspectral Feature Selection in Fruit Quality Assessment and Spatial Visualization",
     slug: "explainable-ai-guided-hyperspectral-feature-selection-fruit-quality",
+    graphicalAbstract: "/images/fruit.png",
     authors: [
       { name: "Most. Mira Khatun" },
       { name: "Md. Zohurul Islam" },
@@ -513,6 +518,7 @@ export const initialPublications: Publication[] = [
     title:
       "Estimating soil organic carbon by integrating mid-infrared spectroscopy with explainable machine learning",
     slug: "estimating-soil-organic-carbon-mid-infrared-spectroscopy-xai",
+    graphicalAbstract: "/images/soil.jpg",
     authors: [
       { name: "Most. Mira Khatun" },
       { name: "Md. Abir Hasan" },

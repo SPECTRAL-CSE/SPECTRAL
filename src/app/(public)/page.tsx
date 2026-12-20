@@ -68,14 +68,14 @@ export default async function HomePage() {
 
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
-                href="/research"
+                href="/publications"
                 className="group inline-flex h-11 items-center gap-2 rounded-md bg-sky-600 px-6 text-sm font-medium text-white transition-colors duration-200 hover:bg-sky-500"
               >
                 Explore Our Research
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
               </Link>
               <Link
-                href="/about"
+                href="/about#members"
                 className="inline-flex h-11 items-center gap-2 rounded-md border border-slate-300 bg-white px-6 text-sm font-medium text-slate-800 transition-colors duration-200 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
               >
                 Meet Our Team
@@ -241,9 +241,11 @@ export default async function HomePage() {
                 }`}
               >
                 {featuredProjects.map((project) => (
-                  <Link
+                  <a
                     key={project.id}
-                    href={`/projects/${project.slug}`}
+                    href="https://icsetep-pustcse-b9.github.io/"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="group flex flex-col justify-between p-6 transition-colors duration-200 hover:bg-white dark:hover:bg-slate-900/60"
                   >
                     <div>
@@ -284,7 +286,7 @@ export default async function HomePage() {
                       View project
                       <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
                     </span>
-                  </Link>
+                  </a>
                 ))}
               </div>
             </FadeIn>

@@ -3,14 +3,14 @@
 import { motion } from "framer-motion";
 
 const PUBLISHERS = [
-  { name: "Wiley", x: -108, y: -64, delay: 0.85, color: "#38BDF8" },
-  { name: "MDPI", x: 102, y: -66, delay: 1.0, color: "#10B981" },
-  { name: "IEEE", x: -116, y: -20, delay: 1.15, color: "#60A5FA" },
-  { name: "Elsevier", x: 112, y: -22, delay: 1.3, color: "#F59E0B" },
-  { name: "Taylor & Francis", x: -8, y: -92, delay: 1.45, color: "#A78BFA" },
-  { name: "Nature", x: 0, y: -58, delay: 1.6, color: "#F472B6" },
-  { name: "ACM", x: -56, y: -44, delay: 1.9, color: "#22D3EE" },
-  { name: "Oxford", x: 56, y: -44, delay: 2.05, color: "#FB923C" },
+  { name: "Wiley", x: -108, y: -64, start: 0.18, color: "#38BDF8" },
+  { name: "MDPI", x: 102, y: -66, start: 0.22, color: "#10B981" },
+  { name: "IEEE", x: -116, y: -20, start: 0.26, color: "#60A5FA" },
+  { name: "Elsevier", x: 112, y: -22, start: 0.30, color: "#F59E0B" },
+  { name: "Taylor & Francis", x: -8, y: -92, start: 0.34, color: "#A78BFA" },
+  { name: "Nature", x: 0, y: -58, start: 0.38, color: "#F472B6" },
+  { name: "ACM", x: -56, y: -44, start: 0.42, color: "#22D3EE" },
+  { name: "Oxford", x: 56, y: -44, start: 0.46, color: "#FB923C" },
 ];
 
 export function PublicationHeroVisual() {
@@ -37,17 +37,16 @@ export function PublicationHeroVisual() {
             }}
             initial={{ opacity: 0, scale: 0.3, x: 0, y: 12 }}
             animate={{
-              opacity: [0, 1, 1, 0],
-              scale: [0.3, 1.05, 1, 0.85],
-              x: [0, pub.x, pub.x, pub.x],
-              y: [12, pub.y, pub.y - 6, pub.y - 12],
+              opacity: [0, 0, 1, 1, 0, 0],
+              scale: [0.3, 0.3, 1.05, 1, 0.85, 0.3],
+              x: [0, 0, pub.x, pub.x, pub.x, 0],
+              y: [12, 12, pub.y, pub.y - 4, pub.y - 10, 12],
             }}
             transition={{
               duration: 5.2,
               repeat: Infinity,
               repeatDelay: 1.2,
-              delay: pub.delay,
-              times: [0, 0.22, 0.78, 1],
+              times: [0, pub.start, pub.start + 0.08, 0.78, 0.86, 1],
               ease: "easeOut",
             }}
           >
@@ -59,10 +58,10 @@ export function PublicationHeroVisual() {
           </motion.div>
         ))}
 
-        {/* Closed -> Opening Book SVG */}
+        {/* Closed -> Opening Book SVG (larger, high-contrast spectral & Q1/Q2 pages) */}
         <svg
           viewBox="0 0 260 150"
-          className="relative z-10 h-36 w-60"
+          className="relative z-10 h-44 w-72"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           aria-hidden="true"
@@ -82,18 +81,26 @@ export function PublicationHeroVisual() {
             strokeWidth="1.1"
             strokeOpacity="0.5"
           />
-          {/* Right Page Lines */}
-          {[0, 1, 2, 3].map((row) => (
+          {/* Right Page Q1 / Q2 Badges + Lines */}
+          <rect x="142" y="45" width="26" height="13" rx="6.5" fill="#060d1a" stroke="#34d399" strokeWidth="1" />
+          <text x="155" y="54.5" textAnchor="middle" fontSize="8.5" fontWeight="700" fontFamily="ui-monospace, monospace" fill="#34d399">
+            Q1
+          </text>
+          <rect x="172" y="42" width="26" height="13" rx="6.5" fill="#060d1a" stroke="#38bdf8" strokeWidth="1" />
+          <text x="185" y="51.5" textAnchor="middle" fontSize="8.5" fontWeight="700" fontFamily="ui-monospace, monospace" fill="#38bdf8">
+            Q2
+          </text>
+          {[0, 1, 2].map((row) => (
             <line
               key={`r-${row}`}
               x1="142"
-              y1={56 + row * 12}
-              x2={row === 3 ? "182" : "196"}
-              y2={50 + row * 12}
+              y1={68 + row * 12}
+              x2={row === 2 ? "182" : "196"}
+              y2={62 + row * 12}
               stroke="#94A3B8"
               strokeWidth="1.8"
               strokeLinecap="round"
-              strokeOpacity="0.45"
+              strokeOpacity="0.55"
             />
           ))}
 
@@ -120,17 +127,25 @@ export function PublicationHeroVisual() {
               strokeWidth="1.1"
               strokeOpacity="0.5"
             />
-            {[0, 1, 2, 3].map((row) => (
+            <rect x="62" y="44" width="58" height="32" rx="4" fill="#060d1a" stroke="#1e3a5f" strokeWidth="1" />
+            <polyline
+              points="67,70 76,65 86,52 96,57 106,48 115,50"
+              stroke="#22d3ee"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            {[0, 1].map((row) => (
               <line
                 key={`l-${row}`}
-                x1="64"
-                y1={50 + row * 12}
-                x2={row === 3 ? "102" : "118"}
-                y2={56 + row * 12}
+                x1="62"
+                y1={86 + row * 11}
+                x2={row === 1 ? "102" : "118"}
+                y2={90 + row * 11}
                 stroke="#38BDF8"
                 strokeWidth="1.8"
                 strokeLinecap="round"
-                strokeOpacity="0.45"
+                strokeOpacity="0.55"
               />
             ))}
           </motion.g>

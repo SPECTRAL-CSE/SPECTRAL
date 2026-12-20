@@ -274,7 +274,19 @@ export function PublicationListClient({
                 key={pub.id}
                 className="rounded-lg border border-slate-200 bg-white p-5 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-sky-500/50 hover:shadow-md dark:border-slate-800 dark:bg-slate-900/60"
               >
-                <div className="flex flex-wrap items-center gap-2 text-xs">
+                <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
+                  {pub.graphicalAbstract && (
+                    <div className="w-full shrink-0 overflow-hidden rounded-md border border-slate-200 bg-white p-1.5 sm:w-56 md:w-64 dark:border-slate-800 dark:bg-slate-950">
+                      <img
+                        src={pub.graphicalAbstract}
+                        alt={`Graphical abstract for ${pub.title}`}
+                        className="aspect-[4/3] w-full object-contain"
+                        loading="lazy"
+                      />
+                    </div>
+                  )}
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-2 text-xs">
                   <Badge variant="teal">{pub.year}</Badge>
                   <Badge variant="outline">
                     {PUBLICATION_TYPE_LABELS[pub.type]}
@@ -395,6 +407,8 @@ export function PublicationListClient({
                     {pub.abstract}
                   </div>
                 )}
+                  </div>
+                </div>
               </article>
             );
           })}

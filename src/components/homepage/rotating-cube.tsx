@@ -511,24 +511,29 @@ export function RotatingCube() {
                 y1={pAxisOrigin.y}
                 x2={pAxisXEnd.x}
                 y2={pAxisXEnd.y}
-                stroke="#64748b"
-                strokeWidth="1.2"
+                stroke="#475569"
+                strokeWidth="2"
+                strokeLinecap="round"
               />
               <line
                 x1={pAxisOrigin.x}
                 y1={pAxisOrigin.y}
                 x2={pAxisYEnd.x}
                 y2={pAxisYEnd.y}
-                stroke="#64748b"
-                strokeWidth="1.2"
+                stroke="#475569"
+                strokeWidth="2"
+                strokeLinecap="round"
               />
               {xTicks.map((tk) => (
                 <text
                   key={tk.label}
                   x={tk.pt.x}
-                  y={r2(tk.pt.y + 8)}
+                  y={r2(tk.pt.y + 10)}
                   textAnchor="middle"
-                  className="fill-slate-500 font-mono text-[7.5px] dark:fill-slate-400"
+                  fontSize="10"
+                  fontWeight="700"
+                  fontFamily="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+                  className="fill-slate-700 dark:fill-slate-200"
                 >
                   {tk.label}
                 </text>
@@ -537,8 +542,8 @@ export function RotatingCube() {
               <polyline
                 points={toPointsStr(pCurve)}
                 fill="none"
-                stroke="#38bdf8"
-                strokeWidth="2.4"
+                stroke="#0ea5e9"
+                strokeWidth="3"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 filter="url(#neon-glow)"
@@ -548,10 +553,10 @@ export function RotatingCube() {
                   key={`cp-${idx}`}
                   cx={pt.x}
                   cy={pt.y}
-                  r="2.6"
+                  r="3.2"
                   fill="#e0f2fe"
                   stroke="#0284c7"
-                  strokeWidth="1.2"
+                  strokeWidth="1.5"
                 />
               ))}
             </g>

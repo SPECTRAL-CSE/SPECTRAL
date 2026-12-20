@@ -85,6 +85,7 @@ export interface Publication {
   doi?: string;
   url?: string;
   abstract?: string;
+  graphicalAbstract?: string;
   keywords: string[];
   researchAreaId?: string;
   researchAreaTitle?: string;

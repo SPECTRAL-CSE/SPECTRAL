@@ -136,12 +136,6 @@ export function FacilitiesClient({
                   </p>
                 </div>
               </div>
-              <div className="w-full border-t border-slate-100 px-5 py-3 dark:border-slate-800/80">
-                <span className="inline-flex items-center gap-1 text-xs font-medium text-sky-700 dark:text-sky-400">
-                  View Details
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
-                </span>
-              </div>
             </button>
           ))}
         </motion.div>

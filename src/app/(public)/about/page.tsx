@@ -70,7 +70,7 @@ export default async function AboutPage() {
 
   const showcaseItems = [
     {
-      title: "Hyperspectral Imaging (HSI)",
+      title: "Hyperspectral Imaging",
       caption: "3D hyperspectral data cube acquisition with visible SPECTRAL bands.",
       Visual: HyperspectralCubeDomainVisual,
     },
@@ -80,22 +80,22 @@ export default async function AboutPage() {
       Visual: SpectroscopyPrismVisual,
     },
     {
-      title: "Explainable Artificial Intelligence (XAI)",
-      caption: "Grad-CAM attribution highlighting informative spatial leaf regions.",
-      Visual: XaiDomainVisual,
-    },
-    {
-      title: "Deep Learning & Computer Vision",
+      title: "Computer Vision",
       caption: "Automated visual feature extraction, keypoints, and object recognition.",
       Visual: ComputerVisionLeafVisual,
     },
     {
-      title: "SPECTRAL Feature Selection",
+      title: "Artificial Intelligence and Machine Learning",
       caption: "Deep neural architectures learning compact SPECTRAL representations.",
       Visual: AiMlNetworkVisual,
     },
     {
-      title: "UAV Remote Sensing & Monitoring",
+      title: "Explainable AI",
+      caption: "Grad-CAM attribution highlighting informative spatial leaf regions.",
+      Visual: XaiDomainVisual,
+    },
+    {
+      title: "Agricultural and Environmental Applications",
       caption: "Autonomous aerial surveying and multispectral crop health mapping.",
       Visual: UavAgriVisual,
     },
@@ -154,7 +154,7 @@ export default async function AboutPage() {
       </section>
 
       {/* Members Section (above Laboratory Overview) */}
-      <section className="bg-white py-14 dark:bg-slate-950">
+      <section id="members" className="scroll-mt-20 bg-white py-14 dark:bg-slate-950">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="font-mono text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400">
             Team

@@ -11,7 +11,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
         <div className="grid gap-6 md:grid-cols-12">
           <div className="md:col-span-5">
             <div className="flex items-center gap-3">
-              <div className="rounded-md bg-white/95 px-2 py-0.5">
+              <div className="rounded-md bg-white/95 px-2 py-1">
                 <Image
                   src="/logo/spectra-logo.png"
                   alt="SPECTRAL Logo"
@@ -138,7 +138,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-slate-200 pt-6 text-xs text-slate-500 sm:flex-row dark:border-slate-800 dark:text-slate-400">
+        <div className="mt-4 flex flex-col items-center justify-between gap-4 border-t border-slate-200 pt-3 text-xs text-slate-500 sm:flex-row dark:border-slate-800 dark:text-slate-400">
           <p>
             © {year} {settings.labShortName}, {settings.department}, {settings.university}.
           </p>
