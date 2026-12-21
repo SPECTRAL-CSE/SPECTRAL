@@ -46,7 +46,7 @@ const EQUIPMENT: EquipmentItem[] = [
   },
   {
     id: "spectrophotometer",
-    name: "Spectrophotometer",
+    name: "Benchtop Spectrophotometer",
     category: "Spectroscopic Instruments",
     imageUrl: "/images/facilities/spectrophotometer.jpg",
     description:
@@ -60,19 +60,19 @@ const EQUIPMENT: EquipmentItem[] = [
       "Laboratory analytical instrument used for measuring optical reflectance, transmittance, and absorbance spectra across controlled sample preparations.",
   },
   {
-    id: "benchtop-spectrophotometer",
-    name: "Benchtop Spectrophotometer",
+    id: "nirscan-nano",
+    name: "Portable Handheld Spectrophotometer",
     category: "Spectroscopic Instruments",
-    imageUrl: "/images/facilities/benchtop-spectrophotometer.webp",
+    imageUrl: "/images/facilities/nirscan-nano.webp",
     description:
-      "A high-precision benchtop analytical spectrophotometer with touchscreen interface for controlled laboratory reflectance, transmittance, and color/spectral measurements.",
+      "A compact, portable near-infrared (NIR) spectrometer module (900-1700 nm) for rapid, non-destructive chemical and material spectral analysis in laboratory and field settings.",
     applications: [
       "Spectroscopic Feature Selection",
-      "Optical Characterization",
-      "Reference Calibration",
+      "NIR Material Analysis",
+      "Field & Lab Sensing",
     ],
     details:
-      "Benchtop analytical spectrophotometer used for controlled laboratory optical reflectance, transmittance, and absorbance measurements.",
+      "Compact Texas Instruments DLP NIRscan Nano evaluation module for portable near-infrared reflectance and absorbance spectroscopy.",
   },
   {
     id: "digital-brix-meter",

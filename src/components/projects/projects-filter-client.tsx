@@ -69,15 +69,20 @@ export function ProjectsFilterClient({
   return (
     <>
       {/* Animated Project Statistics Bar */}
-      <div className="mb-8 grid grid-cols-1 divide-y divide-slate-200 overflow-hidden rounded-lg border border-slate-200 bg-white sm:grid-cols-3 sm:divide-x sm:divide-y-0 dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900/70">
+      <div className="mb-8 grid grid-cols-1 divide-y divide-slate-200 overflow-hidden rounded-lg border border-slate-200 bg-white sm:grid-cols-4 sm:divide-x sm:divide-y-0 dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900/70">
         {[
           { label: "Total Projects", value: stats.total, accent: "text-slate-900 dark:text-slate-100" },
           { label: "Ongoing Projects", value: stats.ongoing, accent: "text-emerald-700 dark:text-emerald-400" },
           { label: "Completed Projects", value: stats.completed, accent: "text-blue-700 dark:text-blue-400" },
+          { label: "Current Fund", value: "2.35 Crore", accent: "text-sky-700 dark:text-sky-400" },
         ].map((stat) => (
           <div key={stat.label} className="px-4 py-5 text-center">
             <p className={`text-3xl font-bold ${stat.accent}`}>
-              <AnimatedCounter value={stat.value} />
+              {typeof stat.value === "number" ? (
+                <AnimatedCounter value={stat.value} />
+              ) : (
+                stat.value
+              )}
             </p>
             <p className="mt-1 text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
               {stat.label}
@@ -176,13 +181,7 @@ export function ProjectsFilterClient({
               );
             })()
           ) : (
-            <div
-              className={`mt-6 grid gap-6 ${
-                filtered.length === 2
-                  ? "md:grid-cols-2"
-                  : "md:grid-cols-2 lg:grid-cols-3"
-              }`}
-            >
+            <div className="mt-6 flex flex-col gap-6">
               {filtered.map((project) => (
                 <Link
                   key={project.id}

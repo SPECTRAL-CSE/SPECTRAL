@@ -65,8 +65,8 @@ export function PublicationListClient({
   const pageSize = 8;
 
   const stats = React.useMemo(() => {
-    const q1 = 5;
-    const q2 = 1;
+    const q1 = 4;
+    const q2 = 2;
     const q3 = 0;
     const q4 = 0;
     const conf = 0;
@@ -266,10 +266,24 @@ export function PublicationListClient({
           No publications match your current filters.
         </div>
       ) : (
-        <div className="mt-6 space-y-4">
-          {paginated.map((pub) => {
-            const isExpanded = Boolean(expandedIds[pub.id]);
-            return (
+        <div className="mt-8 space-y-10">
+          {Array.from(
+            paginated.reduce((map, pub) => {
+              const list = map.get(pub.year) ?? [];
+              list.push(pub);
+              map.set(pub.year, list);
+              return map;
+            }, new Map<number, Publication[]>())
+          )
+            .sort(([a], [b]) => b - a)
+            .map(([year, pubs]) => (
+              <div key={year} className="space-y-4">
+                <h2 className="border-b border-slate-200 pb-2 text-2xl font-bold tracking-tight text-slate-900 dark:border-slate-800 dark:text-slate-100">
+                  {year}
+                </h2>
+                {pubs.map((pub) => {
+                  const isExpanded = Boolean(expandedIds[pub.id]);
+                  return (
               <article
                 key={pub.id}
                 className="rounded-lg border border-slate-200 bg-white p-5 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-sky-500/50 hover:shadow-md dark:border-slate-800 dark:bg-slate-900/60"
@@ -287,7 +301,6 @@ export function PublicationListClient({
                   )}
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2 text-xs">
-                  <Badge variant="teal">{pub.year}</Badge>
                   <Badge variant="outline">
                     {PUBLICATION_TYPE_LABELS[pub.type]}
                   </Badge>
@@ -296,6 +309,7 @@ export function PublicationListClient({
                       className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold ${quartileStyles[pub.quartile]}`}
                     >
                       {pub.quartile}
+                      {pub.impactFactor ? ` · IF: ${pub.impactFactor}` : ""}
                     </span>
                   ) : pub.type === "journal" ? (
                     <span className="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-xs font-medium text-slate-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400">
@@ -410,8 +424,10 @@ export function PublicationListClient({
                   </div>
                 </div>
               </article>
-            );
-          })}
+                  );
+                })}
+              </div>
+            ))}
         </div>
       )}
 

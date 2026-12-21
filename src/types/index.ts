@@ -57,7 +57,7 @@ export type PublicationType =
   | "other";
 
 export const PUBLICATION_TYPE_LABELS: Record<PublicationType, string> = {
-  journal: "Journal Articles",
+  journal: "Journal Article",
   conference: "Conference Papers",
   book_chapter: "Book Chapters",
   preprint: "Preprints",
@@ -78,6 +78,7 @@ export interface Publication {
   type: PublicationType;
   venue: string;
   quartile?: "Q1" | "Q2" | "Q3" | "Q4";
+  impactFactor?: string;
   volume?: string;
   issue?: string;
   pages?: string;
