@@ -44,7 +44,7 @@ export const initialAboutContent: AboutContent = {
   mission:
     "Conduct rigorous foundational and applied research in hyperspectral imaging, spectroscopic perception, and explainable AI; mentor undergraduate and graduate researchers; and foster collaborative scientific computing.",
   researchPhilosophy:
-    "We emphasize reproducibility, physical interpretability, and open scientific methodology—combining domain knowledge in spectroscopy and optics with modern machine learning.",
+    "We emphasize reproducibility, physical interpretability, and open scientific methodology-combining domain knowledge in spectroscopy and optics with modern machine learning.",
   researchMethodology:
     "Our research integrates spectral data acquisition, mathematical modeling, deep representation learning, and post-hoc as well as ante-hoc explainability frameworks.",
   interdisciplinaryApproach:

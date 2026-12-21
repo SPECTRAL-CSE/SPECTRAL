@@ -27,11 +27,11 @@ export const metadata: Metadata = {
     template: "%s | SPECTRAL",
   },
   description:
-    "Spectroscopic Perception & Explainable Computer-Vision for Transdisciplinary Research using Artificial Intelligence Lab — Department of Computer Science and Engineering, Pabna University of Science and Technology.",
+    "Spectroscopic Perception & Explainable Computer-Vision for Transdisciplinary Research using Artificial Intelligence Lab - Department of Computer Science and Engineering, Pabna University of Science and Technology.",
   openGraph: {
     type: "website",
     locale: "en_US",
-    siteName: "SPECTRAL — PUST",
+    siteName: "SPECTRAL - PUST",
   },
 };
 

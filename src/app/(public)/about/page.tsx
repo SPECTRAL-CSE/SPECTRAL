@@ -141,7 +141,7 @@ export default async function AboutPage() {
                 Advancing Scientific Discovery through Spectroscopy, Explainable AI, and Intelligent Computer Vision.
               </p>
               <p className="mt-4 max-w-2xl text-justify text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
-                {settings.labFullName} — an academic research laboratory within the {settings.department}, {settings.university}, Pabna, Bangladesh.
+                {settings.labFullName} - an academic research laboratory within the {settings.department}, {settings.university}, Pabna, Bangladesh.
               </p>
             </div>
             <div className="lg:col-span-5">

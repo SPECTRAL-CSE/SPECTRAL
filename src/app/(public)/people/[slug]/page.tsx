@@ -23,7 +23,7 @@ export async function generateMetadata({
   if (!person || !person.visible) return { title: "Person Not Found" };
   return {
     title: person.fullName,
-    description: `${person.designation} — ${person.academicPosition}`,
+    description: `${person.designation} - ${person.academicPosition}`,
   };
 }
 

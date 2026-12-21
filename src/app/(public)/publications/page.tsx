@@ -89,7 +89,7 @@ export default async function PublicationsPage() {
                               {p.title}
                             </Link>{" "}
                             <span className="text-xs text-slate-500 dark:text-slate-400">
-                              — {p.venue}
+                              - {p.venue}
                             </span>
                           </li>
                         ))}
