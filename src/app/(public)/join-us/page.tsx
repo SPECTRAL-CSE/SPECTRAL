@@ -12,7 +12,7 @@ import {
 import { getDataProvider } from "@/lib/data";
 import { Badge } from "@/components/ui/badge";
 import { FadeIn } from "@/components/ui/motion";
-import { ApplicationForm } from "@/components/forms/application-form";
+
 import { JoinHeroVisual } from "@/components/join/join-hero-visual";
 import { OPPORTUNITY_TYPE_LABELS } from "@/types";
 
@@ -204,19 +204,6 @@ export default async function JoinUsPage() {
                 ))
               )}
             </div>
-
-            {settings.enableApplicationForm && (
-              <div className="lg:col-span-5">
-                <div className="rounded-lg border border-slate-200/90 bg-white p-6 dark:bg-slate-950">
-                  <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
-                    Apply Online
-                  </h2>
-                  <div className="mt-4">
-                    <ApplicationForm opportunities={opportunities} />
-                  </div>
-                </div>
-              </div>
-            )}
           </div>
         </div>
       </section>

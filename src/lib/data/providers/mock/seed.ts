@@ -603,24 +603,4 @@ export const initialNews: NewsItem[] = [
   },
 ];
 
-export const initialOpportunities: Opportunity[] = [
-  {
-    id: "opp-ra-1",
-    title: "RA Recruitment — Research Assistant (RA) Position",
-    description:
-      "SPECTRAL is seeking a dedicated Research Assistant to contribute to ongoing research in hyperspectral imaging, spectroscopy, and machine learning.",
-    type: "research_assistant",
-    requirements: [
-      "B.Sc. completed in Computer Science and Engineering (CSE)",
-      "CGPA above 3.25",
-      "At least 2 Q1/Q2 publications in Hyperspectral Imaging (HSI) or Spectroscopy with Machine Learning",
-    ],
-    applicationInstructions:
-      "Please submit your academic CV, publication list, and statement of research interest using the application form below.",
-    status: "open",
-    contactEmail: "spectral.cse@gmail.com",
-    isPlaceholder: false,
-    createdAt: NOW,
-    updatedAt: NOW,
-  },
-];
+export const initialOpportunities: Opportunity[] = [];
