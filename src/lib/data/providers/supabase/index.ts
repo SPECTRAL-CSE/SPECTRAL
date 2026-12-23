@@ -1,6 +1,6 @@
 import type { DataProvider } from "@/lib/data/repositories/interfaces";
 import { createMockDataProvider } from "@/lib/data/providers/mock";
-import { getSupabaseClient } from "@/lib/supabase/client";
+import { getSupabaseClient, getSupabaseAdminClient } from "@/lib/supabase/client";
 import type {
   Publication,
   Person,
@@ -16,6 +16,7 @@ import type {
 export function createSupabaseDataProvider(): DataProvider {
   const mock = createMockDataProvider();
   const sb = getSupabaseClient();
+  const sbAdmin = getSupabaseAdminClient();
 
   return {
     ...mock,
@@ -23,7 +24,7 @@ export function createSupabaseDataProvider(): DataProvider {
     publications: {
       ...mock.publications,
       async getAll() {
-        const { data, error } = await sb
+        const { data, error } = await sbAdmin
           .from("publications")
           .select("*")
           .order("year", { ascending: false });
@@ -60,7 +61,7 @@ export function createSupabaseDataProvider(): DataProvider {
       async create(input) {
         const now = new Date().toISOString();
         const id = `pub-${Date.now()}`;
-        const { data, error } = await sb
+        const { data, error } = await sbAdmin
           .from("publications")
           .insert({
             id,
@@ -96,7 +97,7 @@ export function createSupabaseDataProvider(): DataProvider {
         return { ...input, id: data.id, createdAt: data.created_at, updatedAt: data.updated_at };
       },
       async delete(id) {
-        const { error } = await sb.from("publications").delete().eq("id", id);
+        const { error } = await sbAdmin.from("publications").delete().eq("id", id);
         if (error) return mock.publications.delete(id);
         return true;
       },
