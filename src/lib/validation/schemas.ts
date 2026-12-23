@@ -121,11 +121,21 @@ export const resourceSchema = z.object({
   ]),
   researchAreaId: z.string().optional(),
   researchAreaTitle: z.string().optional(),
-  repositoryUrl: z.string().url().optional().or(z.literal("")),
-  downloadUrl: z.string().url().optional().or(z.literal("")),
-  documentationUrl: z.string().url().optional().or(z.literal("")),
+  repositoryUrl: z.string().optional(),
+  downloadUrl: z.string().optional(),
+  documentationUrl: z.string().optional(),
   license: z.string().optional(),
-  authors: z.array(z.string()).default([]),
+  authors: z
+    .union([
+      z.array(z.string()),
+      z.string().transform((s) =>
+        s
+          .split(",")
+          .map((x) => x.trim())
+          .filter(Boolean)
+      ),
+    ])
+    .default([]),
   publicationReference: z.string().optional(),
   datePublished: z.string().optional(),
   isPlaceholder: z.boolean().optional(),
