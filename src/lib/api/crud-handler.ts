@@ -47,9 +47,9 @@ export function createCollectionHandlers<
         data as Omit<T, "id" | "createdAt" | "updatedAt">
       );
       return NextResponse.json({ data: created }, { status: 201 });
-    } catch {
+    } catch (err) {
       return NextResponse.json(
-        { error: "Failed to create record" },
+        { error: err instanceof Error ? err.message : "Failed to create record" },
         { status: 500 }
       );
     }
