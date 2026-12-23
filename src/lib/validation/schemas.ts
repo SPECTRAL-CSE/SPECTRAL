@@ -48,7 +48,7 @@ export const publicationSchema = z.object({
       })
     )
     .min(1, "At least one author is required"),
-  year: z.number().int().min(1900).max(2100),
+  year: z.coerce.number().int().min(1900).max(2100),
   type: z.enum(["journal", "conference", "book_chapter", "preprint", "other"]),
   venue: z.string().min(2, "Journal or conference name is required"),
   volume: z.string().optional(),
@@ -56,7 +56,7 @@ export const publicationSchema = z.object({
   pages: z.string().optional(),
   publisher: z.string().optional(),
   doi: z.string().optional(),
-  abstract: z.string().min(10, "Abstract is required"),
+  abstract: z.string().optional().default(""),
   keywords: z.array(z.string()).default([]),
   researchAreaId: z.string().optional(),
   researchAreaTitle: z.string().optional(),
@@ -65,7 +65,7 @@ export const publicationSchema = z.object({
   pdfUrl: z.string().url().optional().or(z.literal("")),
   bibtex: z.string().optional(),
   featured: z.boolean().default(false),
-  publicationDate: z.string().min(4),
+  publicationDate: z.string().optional(),
   isPlaceholder: z.boolean().optional(),
 });
 
@@ -73,7 +73,7 @@ export const researchAreaSchema = z.object({
   title: z.string().min(2, "Title is required"),
   slug: z.string().min(2).optional(),
   shortDescription: z.string().min(10, "Short description is required"),
-  description: z.string().min(10, "Description is required"),
+  description: z.string().min(2, "Description is required"),
   objectives: z.array(z.string()).default([]),
   imageUrl: z.string().optional(),
   relatedProjectIds: z.array(z.string()).default([]),
@@ -87,7 +87,7 @@ export const researchAreaSchema = z.object({
 export const projectSchema = z.object({
   title: z.string().min(2, "Title is required"),
   slug: z.string().min(2).optional(),
-  description: z.string().min(10, "Description is required"),
+  description: z.string().min(2, "Description is required"),
   objectives: z.array(z.string()).default([]),
   researchAreaId: z.string().optional(),
   researchAreaTitle: z.string().optional(),
@@ -110,7 +110,7 @@ export const projectSchema = z.object({
 export const resourceSchema = z.object({
   title: z.string().min(2, "Title is required"),
   slug: z.string().min(2).optional(),
-  description: z.string().min(10, "Description is required"),
+  description: z.string().min(2, "Description is required"),
   category: z.enum([
     "datasets",
     "source_code",
@@ -127,7 +127,7 @@ export const resourceSchema = z.object({
   license: z.string().optional(),
   authors: z.array(z.string()).default([]),
   publicationReference: z.string().optional(),
-  datePublished: z.string().min(4),
+  datePublished: z.string().optional(),
   isPlaceholder: z.boolean().optional(),
 });
 
@@ -146,7 +146,7 @@ export const newsSchema = z.object({
     "announcements",
     "lab_events",
   ]),
-  publicationDate: z.string().min(4),
+  publicationDate: z.string().optional(),
   author: z.string().min(2),
   relatedPersonIds: z.array(z.string()).default([]),
   relatedProjectIds: z.array(z.string()).default([]),
@@ -157,7 +157,7 @@ export const newsSchema = z.object({
 
 export const opportunitySchema = z.object({
   title: z.string().min(2, "Title is required"),
-  description: z.string().min(10, "Description is required"),
+  description: z.string().min(2, "Description is required"),
   type: z.enum([
     "undergraduate",
     "research_assistant",
