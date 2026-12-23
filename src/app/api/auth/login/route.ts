@@ -1,4 +1,3 @@
-export const dynamic = "force-static";
 import { NextRequest, NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { getDataProvider } from "@/lib/data";
@@ -51,9 +50,10 @@ export async function POST(req: NextRequest) {
     await setSessionCookie(sessionUser);
 
     return NextResponse.json({ user: sessionUser });
-  } catch {
+  } catch (err) {
+    console.error("Login error:", err);
     return NextResponse.json(
-      { error: "Authentication failed." },
+      { error: "Authentication failed.", detail: err instanceof Error ? err.message : String(err) },
       { status: 500 }
     );
   }
