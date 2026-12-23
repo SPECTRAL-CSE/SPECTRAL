@@ -462,6 +462,33 @@ export function createSupabaseDataProvider(): DataProvider {
           updatedAt: row.updated_at,
         })) as Opportunity[];
       },
+      async create(input) {
+        const now = new Date().toISOString();
+        const id = `opp-${Date.now()}`;
+        const { data, error } = await sbAdmin
+          .from("opportunities")
+          .insert({
+            id,
+            title: input.title,
+            description: input.description,
+            type: input.type || "research_assistant",
+            requirements: input.requirements ?? [],
+            application_instructions: input.applicationInstructions || "",
+            status: input.status || "open",
+            contact_email: input.contactEmail ?? null,
+            created_at: now,
+            updated_at: now,
+          })
+          .select()
+          .single();
+        if (error || !data) throw new Error(error?.message || "Failed to create opportunity");
+        return { ...input, id: data.id, createdAt: data.created_at, updatedAt: data.updated_at };
+      },
+      async delete(id) {
+        const { error } = await sbAdmin.from("opportunities").delete().eq("id", id);
+        if (error) throw new Error(error.message);
+        return true;
+      },
     },
   };
 }
