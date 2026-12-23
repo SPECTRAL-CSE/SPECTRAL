@@ -1,4 +1,3 @@
-export const dynamic = "force-static";
 import { getDataProvider } from "@/lib/data";
 import { opportunitySchema } from "@/lib/validation/schemas";
 import { createItemHandlers } from "@/lib/api/crud-handler";

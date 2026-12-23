@@ -1,4 +1,3 @@
-export const dynamic = "force-static";
 import { NextRequest, NextResponse } from "next/server";
 import { getDataProvider } from "@/lib/data";
 import { opportunityApplicationSchema } from "@/lib/validation/schemas";

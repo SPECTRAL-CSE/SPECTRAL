@@ -4,7 +4,6 @@ import { getDataProvider } from "@/lib/data";
 import { requireAuth } from "@/lib/auth/session";
 import { adminUserCreateSchema } from "@/lib/validation/schemas";
 
-export const dynamic = "force-static";
 
 export async function GET() {
   const user = await requireAuth(["super_admin"]);
