@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+
+export const dynamic = "force-dynamic";
 import { getDataProvider } from "@/lib/data";
 import { ResourcesHeroVisual } from "@/components/resources/resources-hero-visual";
 import { ResourcesFilterClient } from "@/components/resources/resources-filter-client";

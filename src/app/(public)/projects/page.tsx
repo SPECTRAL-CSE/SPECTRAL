@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+
+export const dynamic = "force-dynamic";
 import { getDataProvider } from "@/lib/data";
 import { ProjectsFilterClient } from "@/components/projects/projects-filter-client";
 import { ProjectHeroVisual } from "@/components/projects/project-hero-visual";

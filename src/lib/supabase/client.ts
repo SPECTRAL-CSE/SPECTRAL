@@ -31,10 +31,6 @@ export function isSupabaseConfigured(): boolean {
   return Boolean(supabaseUrl && supabasePublishableKey);
 }
 
-/**
- * Server-only admin client using SUPABASE_SERVICE_ROLE_KEY (bypasses RLS).
- * Never import or call this from client components.
- */
 export function getSupabaseAdminClient(): SupabaseClient {
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (supabaseUrl && serviceKey) {
