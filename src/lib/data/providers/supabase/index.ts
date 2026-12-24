@@ -27,12 +27,13 @@ export function createSupabaseDataProvider(): DataProvider {
     publications: {
       ...mock.publications,
       async getAll() {
+        const seed = await mock.publications.getAll();
         const { data, error } = await sb
           .from("publications")
           .select("*")
-          .order("year", { ascending: false });
-        if (error || !data || data.length === 0) return mock.publications.getAll();
-        return data.map((row) => ({
+          .order("created_at", { ascending: false });
+        if (error || !data || data.length === 0) return seed;
+        const dbRows = data.map((row) => ({
           id: row.id,
           title: row.title,
           slug: row.slug,
@@ -60,6 +61,8 @@ export function createSupabaseDataProvider(): DataProvider {
           createdAt: row.created_at,
           updatedAt: row.updated_at,
         })) as Publication[];
+        const dbIds = new Set(dbRows.map((r) => r.id));
+        return [...dbRows, ...seed.filter((s) => !dbIds.has(s.id))];
       },
       async create(input) {
         const now = new Date().toISOString();
