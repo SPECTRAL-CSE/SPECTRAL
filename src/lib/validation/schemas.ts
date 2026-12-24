@@ -5,7 +5,7 @@ export const personSchema = z.object({
   slug: z.string().min(2).optional(),
   photoUrl: z.string().optional(),
   designation: z.string().min(2, "Designation is required"),
-  academicPosition: z.string().min(2, "Academic position is required"),
+  academicPosition: z.string().optional().default(""),
   category: z.enum([
     "founder_pi",
     "faculty",
@@ -15,23 +15,23 @@ export const personSchema = z.object({
     "graduate",
     "alumni",
   ]),
-  biography: z.string().min(10, "Biography is required"),
+  biography: z.string().optional().default(""),
   researchInterests: z.array(z.string()).default([]),
   education: z.array(z.string()).default([]),
   joiningDate: z.string().optional(),
   leavingDate: z.string().optional(),
   currentInstitution: z.string().optional(),
   currentPosition: z.string().optional(),
-  email: z.string().email().optional().or(z.literal("")),
+  email: z.string().optional(),
   isEmailPublic: z.boolean().default(false),
-  googleScholarUrl: z.string().url().optional().or(z.literal("")),
-  orcidUrl: z.string().url().optional().or(z.literal("")),
-  linkedinUrl: z.string().url().optional().or(z.literal("")),
-  githubUrl: z.string().url().optional().or(z.literal("")),
-  personalWebsite: z.string().url().optional().or(z.literal("")),
+  googleScholarUrl: z.string().optional(),
+  orcidUrl: z.string().optional(),
+  linkedinUrl: z.string().optional(),
+  githubUrl: z.string().optional(),
+  personalWebsite: z.string().optional(),
   publicationIds: z.array(z.string()).default([]),
   projectIds: z.array(z.string()).default([]),
-  displayOrder: z.number().int().default(0),
+  displayOrder: z.coerce.number().int().default(0),
   featured: z.boolean().default(false),
   visible: z.boolean().default(true),
   isPlaceholder: z.boolean().optional(),
@@ -61,8 +61,8 @@ export const publicationSchema = z.object({
   researchAreaId: z.string().optional(),
   researchAreaTitle: z.string().optional(),
   relatedProjectIds: z.array(z.string()).default([]),
-  publicationUrl: z.string().optional(),
-  pdfUrl: z.string().optional(),
+  publicationUrl: z.string().url().optional().or(z.literal("")),
+  pdfUrl: z.string().url().optional().or(z.literal("")),
   bibtex: z.string().optional(),
   featured: z.boolean().default(false),
   publicationDate: z.string().optional(),
@@ -174,21 +174,11 @@ export const opportunitySchema = z.object({
     "thesis",
     "graduate",
   ]),
-  requirements: z
-    .union([
-      z.array(z.string()),
-      z.string().transform((s) =>
-        s
-          .split(",")
-          .map((x) => x.trim())
-          .filter(Boolean)
-      ),
-    ])
-    .default([]),
-  applicationInstructions: z.string().min(5),
+  requirements: z.array(z.string()).default([]),
+  applicationInstructions: z.string().optional().default(""),
   deadline: z.string().optional(),
   status: z.enum(["open", "closed"]),
-  contactEmail: z.string().email("Valid contact email is required"),
+  contactEmail: z.string().optional().default("spectral.cse@gmail.com"),
   isPlaceholder: z.boolean().optional(),
 });
 
