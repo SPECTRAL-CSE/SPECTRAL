@@ -61,8 +61,8 @@ export const publicationSchema = z.object({
   researchAreaId: z.string().optional(),
   researchAreaTitle: z.string().optional(),
   relatedProjectIds: z.array(z.string()).default([]),
-  publicationUrl: z.string().url().optional().or(z.literal("")),
-  pdfUrl: z.string().url().optional().or(z.literal("")),
+  publicationUrl: z.string().optional(),
+  pdfUrl: z.string().optional(),
   bibtex: z.string().optional(),
   featured: z.boolean().default(false),
   publicationDate: z.string().optional(),
@@ -174,7 +174,17 @@ export const opportunitySchema = z.object({
     "thesis",
     "graduate",
   ]),
-  requirements: z.array(z.string()).default([]),
+  requirements: z
+    .union([
+      z.array(z.string()),
+      z.string().transform((s) =>
+        s
+          .split(",")
+          .map((x) => x.trim())
+          .filter(Boolean)
+      ),
+    ])
+    .default([]),
   applicationInstructions: z.string().min(5),
   deadline: z.string().optional(),
   status: z.enum(["open", "closed"]),
