@@ -276,7 +276,7 @@ export function CrudManager<T extends { id: string }>({
       {/* Create/Edit Modal */}
       {modalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+          className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/50 p-4 py-8"
           role="dialog"
           aria-modal="true"
         >
