@@ -144,8 +144,8 @@ export const resourceSchema = z.object({
 export const newsSchema = z.object({
   title: z.string().min(3, "Title is required"),
   slug: z.string().min(2).optional(),
-  excerpt: z.string().min(10, "Excerpt is required"),
-  content: z.string().min(10, "Content is required"),
+  excerpt: z.string().optional().default(""),
+  content: z.string().optional().default(""),
   featuredImage: z.string().optional(),
   category: z.enum([
     "publications",
@@ -157,7 +157,7 @@ export const newsSchema = z.object({
     "lab_events",
   ]),
   publicationDate: z.string().optional(),
-  author: z.string().min(2),
+  author: z.string().optional().default("SPECTRAL"),
   relatedPersonIds: z.array(z.string()).default([]),
   relatedProjectIds: z.array(z.string()).default([]),
   featured: z.boolean().default(false),
