@@ -25,6 +25,7 @@ export default function AdminPeoplePage() {
       ]}
       fields={[
         { key: "fullName", label: "Full Name", type: "text", required: true },
+        { key: "photoUrl", label: "Profile Photo", type: "image" },
         { key: "designation", label: "Designation", type: "text", required: true },
         { key: "academicPosition", label: "Academic Position", type: "text", required: true },
         {

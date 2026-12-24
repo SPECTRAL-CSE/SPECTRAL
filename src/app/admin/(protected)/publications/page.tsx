@@ -59,6 +59,7 @@ export default function AdminPublicationsPage() {
         { key: "keywords", label: "Keywords (comma-separated)", type: "tags" },
         { key: "publicationUrl", label: "Publication URL", type: "text" },
         { key: "pdfUrl", label: "PDF URL", type: "text" },
+        { key: "graphicalAbstract", label: "Graphical / Visual Abstract Image", type: "image" },
         { key: "bibtex", label: "BibTeX (optional)", type: "textarea" },
         { key: "publicationDate", label: "Publication Date (YYYY-MM-DD)", type: "text", required: true },
         { key: "featured", label: "Featured", type: "checkbox" },

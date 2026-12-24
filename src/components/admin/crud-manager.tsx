@@ -12,7 +12,7 @@ import { Pagination } from "@/components/ui/pagination";
 export interface FieldConfig {
   key: string;
   label: string;
-  type: "text" | "textarea" | "number" | "select" | "checkbox" | "tags";
+  type: "text" | "textarea" | "number" | "select" | "checkbox" | "tags" | "image";
   required?: boolean;
   options?: Array<{ value: string; label: string }>;
   placeholder?: string;
@@ -345,6 +345,47 @@ export function CrudManager<T extends { id: string }>({
                             </option>
                           ))}
                         </Select>
+                      ) : f.type === "image" ? (
+                        <div className="space-y-2">
+                          <Input
+                            type="file"
+                            accept="image/*"
+                            onChange={async (e) => {
+                              const file = e.target.files?.[0];
+                              if (!file) return;
+                              try {
+                                const res = await fetch("/api/upload", {
+                                  method: "POST",
+                                  headers: { "Content-Type": "application/json" },
+                                  body: JSON.stringify({
+                                    bucket: "media-assets",
+                                    path: `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`,
+                                    contentType: file.type,
+                                    size: file.size,
+                                  }),
+                                });
+                                const json = await res.json();
+                                if (!res.ok) throw new Error(json.error || "Upload failed");
+                                const putRes = await fetch(json.signedUrl, {
+                                  method: "PUT",
+                                  headers: { "Content-Type": file.type },
+                                  body: file,
+                                });
+                                if (!putRes.ok) throw new Error("Failed to upload image");
+                                setFormValues((prev) => ({ ...prev, [f.key]: json.publicUrl }));
+                              } catch (err) {
+                                alert(err instanceof Error ? err.message : "Image upload failed");
+                              }
+                            }}
+                          />
+                          {Boolean(formValues[f.key]) && (
+                            <img
+                              src={String(formValues[f.key])}
+                              alt="Preview"
+                              className="h-24 w-auto rounded border border-slate-200 object-contain"
+                            />
+                          )}
+                        </div>
                       ) : (
                         <Input
                           type={f.type === "number" ? "number" : "text"}

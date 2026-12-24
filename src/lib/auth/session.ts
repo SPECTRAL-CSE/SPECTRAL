@@ -61,7 +61,6 @@ export async function setSessionCookie(user: SessionUser): Promise<void> {
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",
     path: "/",
-    maxAge: SESSION_MAX_AGE,
   });
 }
 
