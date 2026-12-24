@@ -65,13 +65,13 @@ export function PublicationListClient({
   const pageSize = 8;
 
   const stats = React.useMemo(() => {
-    const q1 = 4;
-    const q2 = 2;
-    const q3 = 0;
-    const q4 = 0;
-    const conf = 0;
-    return { total: 6, q1, q2, q3, q4, conf };
-  }, []);
+    const q1 = publications.filter((p) => p.quartile === "Q1").length;
+    const q2 = publications.filter((p) => p.quartile === "Q2").length;
+    const q3 = publications.filter((p) => p.quartile === "Q3").length;
+    const q4 = publications.filter((p) => p.quartile === "Q4").length;
+    const conf = publications.filter((p) => p.type === "conference").length;
+    return { total: publications.length, q1, q2, q3, q4, conf };
+  }, [publications]);
 
   const years = React.useMemo(() => {
     const set = new Set(publications.map((p) => p.year));
