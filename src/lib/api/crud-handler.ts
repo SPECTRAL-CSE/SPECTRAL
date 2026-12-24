@@ -33,8 +33,13 @@ export function createCollectionHandlers<
       const body = await req.json();
       const parsed = schema.safeParse(body);
       if (!parsed.success) {
+        const flat = parsed.error.flatten();
+        const firstField = Object.entries(flat.fieldErrors).find(([, v]) => v && v.length > 0);
+        const reason = firstField
+          ? `${firstField[0]}: ${firstField[1]?.[0]}`
+          : flat.formErrors[0] || "Invalid input";
         return NextResponse.json(
-          { error: "Validation failed", details: parsed.error.flatten() },
+          { error: `Validation failed (${reason})`, details: flat },
           { status: 400 }
         );
       }
@@ -89,8 +94,13 @@ export function createItemHandlers<
       const body = await req.json();
       const parsed = schema.safeParse(body);
       if (!parsed.success) {
+        const flat = parsed.error.flatten();
+        const firstField = Object.entries(flat.fieldErrors).find(([, v]) => v && v.length > 0);
+        const reason = firstField
+          ? `${firstField[0]}: ${firstField[1]?.[0]}`
+          : flat.formErrors[0] || "Invalid input";
         return NextResponse.json(
-          { error: "Validation failed", details: parsed.error.flatten() },
+          { error: `Validation failed (${reason})`, details: flat },
           { status: 400 }
         );
       }
