@@ -34,9 +34,11 @@ export function createCollectionHandlers<
       const parsed = schema.safeParse(body);
       if (!parsed.success) {
         const flat = parsed.error.flatten();
-        const firstField = Object.entries(flat.fieldErrors).find(([, v]) => v && v.length > 0);
-        const reason = firstField
-          ? `${firstField[0]}: ${firstField[1]?.[0]}`
+        const firstField = Object.entries(flat.fieldErrors).find(
+          ([, v]) => Array.isArray(v) && v.length > 0
+        );
+        const reason = firstField && Array.isArray(firstField[1])
+          ? `${firstField[0]}: ${firstField[1][0]}`
           : flat.formErrors[0] || "Invalid input";
         return NextResponse.json(
           { error: `Validation failed (${reason})`, details: flat },
@@ -95,9 +97,11 @@ export function createItemHandlers<
       const parsed = schema.safeParse(body);
       if (!parsed.success) {
         const flat = parsed.error.flatten();
-        const firstField = Object.entries(flat.fieldErrors).find(([, v]) => v && v.length > 0);
-        const reason = firstField
-          ? `${firstField[0]}: ${firstField[1]?.[0]}`
+        const firstField = Object.entries(flat.fieldErrors).find(
+          ([, v]) => Array.isArray(v) && v.length > 0
+        );
+        const reason = firstField && Array.isArray(firstField[1])
+          ? `${firstField[0]}: ${firstField[1][0]}`
           : flat.formErrors[0] || "Invalid input";
         return NextResponse.json(
           { error: `Validation failed (${reason})`, details: flat },
