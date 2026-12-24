@@ -137,12 +137,13 @@ export function createSupabaseDataProvider(): DataProvider {
     people: {
       ...mock.people,
       async getAll() {
+        const seed = await mock.people.getAll();
         const { data, error } = await sb
           .from("people")
           .select("*")
-          .order("display_order", { ascending: true });
-        if (error || !data || data.length === 0) return mock.people.getAll();
-        return data.map((row) => ({
+          .order("created_at", { ascending: false });
+        if (error || !data || data.length === 0) return seed;
+        const dbRows = data.map((row) => ({
           id: row.id,
           fullName: row.full_name,
           slug: row.slug,
@@ -167,6 +168,8 @@ export function createSupabaseDataProvider(): DataProvider {
           createdAt: row.created_at,
           updatedAt: row.updated_at,
         })) as unknown as Person[];
+        const dbIds = new Set(dbRows.map((r) => r.id));
+        return [...dbRows, ...seed.filter((s) => !dbIds.has(s.id))];
       },
       async create(input) {
         const now = new Date().toISOString();
@@ -255,12 +258,13 @@ export function createSupabaseDataProvider(): DataProvider {
     projects: {
       ...mock.projects,
       async getAll() {
+        const seed = await mock.projects.getAll();
         const { data, error } = await sb
           .from("research_projects")
           .select("*")
           .order("created_at", { ascending: false });
-        if (error || !data || data.length === 0) return mock.projects.getAll();
-        return data.map((row) => ({
+        if (error || !data || data.length === 0) return seed;
+        const dbRows = data.map((row) => ({
           id: row.id,
           title: row.title,
           slug: row.slug,
@@ -283,6 +287,8 @@ export function createSupabaseDataProvider(): DataProvider {
           createdAt: row.created_at,
           updatedAt: row.updated_at,
         })) as Project[];
+        const dbIds = new Set(dbRows.map((r) => r.id));
+        return [...dbRows, ...seed.filter((s) => !dbIds.has(s.id))];
       },
       async create(input) {
         const now = new Date().toISOString();
@@ -323,12 +329,13 @@ export function createSupabaseDataProvider(): DataProvider {
     resources: {
       ...mock.resources,
       async getAll() {
+        const seed = await mock.resources.getAll();
         const { data, error } = await sb
           .from("resources")
           .select("*")
           .order("created_at", { ascending: false });
-        if (error || !data || data.length === 0) return mock.resources.getAll();
-        return data.map((row) => ({
+        if (error || !data || data.length === 0) return seed;
+        const dbRows = data.map((row) => ({
           id: row.id,
           title: row.title,
           slug: row.slug,
@@ -347,6 +354,8 @@ export function createSupabaseDataProvider(): DataProvider {
           createdAt: row.created_at,
           updatedAt: row.updated_at,
         })) as Resource[];
+        const dbIds = new Set(dbRows.map((r) => r.id));
+        return [...dbRows, ...seed.filter((s) => !dbIds.has(s.id))];
       },
       async create(input) {
         const now = new Date().toISOString();
@@ -387,12 +396,13 @@ export function createSupabaseDataProvider(): DataProvider {
     news: {
       ...mock.news,
       async getAll() {
+        const seed = await mock.news.getAll();
         const { data, error } = await sb
           .from("news")
           .select("*")
-          .order("publication_date", { ascending: false });
-        if (error || !data || data.length === 0) return mock.news.getAll();
-        return data.map((row) => ({
+          .order("created_at", { ascending: false });
+        if (error || !data || data.length === 0) return seed;
+        const dbRows = data.map((row) => ({
           id: row.id,
           title: row.title,
           slug: row.slug,
@@ -410,6 +420,8 @@ export function createSupabaseDataProvider(): DataProvider {
           createdAt: row.created_at,
           updatedAt: row.updated_at,
         })) as NewsItem[];
+        const dbIds = new Set(dbRows.map((r) => r.id));
+        return [...dbRows, ...seed.filter((s) => !dbIds.has(s.id))];
       },
       async create(input) {
         const now = new Date().toISOString();
@@ -446,12 +458,13 @@ export function createSupabaseDataProvider(): DataProvider {
     opportunities: {
       ...mock.opportunities,
       async getAll() {
+        const seed = await mock.opportunities.getAll();
         const { data, error } = await sb
           .from("opportunities")
           .select("*")
           .order("created_at", { ascending: false });
-        if (error || !data) return mock.opportunities.getAll();
-        return data.map((row) => ({
+        if (error || !data || data.length === 0) return seed;
+        const dbRows = data.map((row) => ({
           id: row.id,
           title: row.title,
           description: row.description,
@@ -464,6 +477,8 @@ export function createSupabaseDataProvider(): DataProvider {
           createdAt: row.created_at,
           updatedAt: row.updated_at,
         })) as Opportunity[];
+        const dbIds = new Set(dbRows.map((r) => r.id));
+        return [...dbRows, ...seed.filter((s) => !dbIds.has(s.id))];
       },
       async create(input) {
         const now = new Date().toISOString();
