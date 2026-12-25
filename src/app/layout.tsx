@@ -22,6 +22,10 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  icons: {
+    icon: "/logo/spectra-logo.png",
+    apple: "/logo/spectra-logo.png",
+  },
   title: {
     default: "SPECTRAL | Department of CSE, PUST",
     template: "%s | SPECTRAL",
