@@ -151,31 +151,33 @@ export function createSupabaseDataProvider(): DataProvider {
           .select("*")
           .order("created_at", { ascending: false });
         if (error || !data || data.length === 0) return seed;
-        const dbRows = data.map((row) => ({
-          id: row.id,
-          fullName: row.full_name,
-          slug: row.slug,
-          roleCategory: row.role_category,
-          designation: row.designation,
-          department: row.department,
-          institution: row.institution,
-          bio: row.bio,
-          researchInterests: row.research_interests ?? [],
-          email: row.email ?? undefined,
-          photoUrl: row.photo_url ?? undefined,
-          googleScholarUrl: row.google_scholar_url ?? undefined,
-          orcidUrl: row.orcid_url ?? undefined,
-          researchgateUrl: row.researchgate_url ?? undefined,
-          githubUrl: row.github_url ?? undefined,
-          linkedinUrl: row.linkedin_url ?? undefined,
-          websiteUrl: row.website_url ?? undefined,
-          displayOrder: row.display_order,
-          featured: Boolean(row.featured),
-          visible: Boolean(row.visible),
-          isPlaceholder: false,
-          createdAt: row.created_at,
-          updatedAt: row.updated_at,
-        })) as unknown as Person[];
+        const dbRows = data.map((row) => {
+          const seedMatch = seed.find((s) => s.id === row.id);
+          return {
+            ...(seedMatch ?? {}),
+            id: row.id,
+            fullName: row.full_name || seedMatch?.fullName || "",
+            slug: row.slug || seedMatch?.slug || row.id,
+            category: seedMatch?.category ?? (row.role_category === "pi" ? "founder_pi" : row.role_category === "advisor" ? "faculty" : row.role_category === "student" ? "undergraduate" : row.role_category === "alumni" ? "alumni" : "current_ra"),
+            designation: row.designation || seedMatch?.designation || "",
+            academicPosition: seedMatch?.academicPosition || row.designation || "",
+            biography: row.bio || seedMatch?.biography || "",
+            researchInterests: (row.research_interests && row.research_interests.length > 0) ? row.research_interests : (seedMatch?.researchInterests ?? []),
+            education: seedMatch?.education ?? [],
+            email: row.email ?? seedMatch?.email,
+            photoUrl: row.photo_url ?? seedMatch?.photoUrl,
+            googleScholarUrl: row.google_scholar_url ?? seedMatch?.googleScholarUrl,
+            orcidUrl: row.orcid_url ?? seedMatch?.orcidUrl,
+            githubUrl: row.github_url ?? seedMatch?.githubUrl,
+            linkedinUrl: row.linkedin_url ?? seedMatch?.linkedinUrl,
+            displayOrder: row.display_order ?? seedMatch?.displayOrder ?? 0,
+            featured: Boolean(row.featured ?? seedMatch?.featured),
+            visible: row.visible ?? seedMatch?.visible ?? true,
+            isPlaceholder: false,
+            createdAt: row.created_at,
+            updatedAt: row.updated_at,
+          };
+        }) as unknown as Person[];
         const dbIds = new Set(dbRows.map((r) => r.id));
         return [...dbRows, ...seed.filter((s) => !dbIds.has(s.id))];
       },
