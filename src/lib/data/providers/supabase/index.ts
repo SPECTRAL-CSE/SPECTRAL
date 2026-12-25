@@ -206,19 +206,35 @@ export function createSupabaseDataProvider(): DataProvider {
         return { ...input, id: data.id, createdAt: data.created_at, updatedAt: data.updated_at } as unknown as Person;
       },
       async update(id, input) {
+        const seedList = await mock.people.getAll();
+        const existing = seedList.find((p) => p.id === id);
+        const now = new Date().toISOString();
         const { data, error } = await sbAdmin
           .from("people")
-          .update({
-            ...(input.fullName !== undefined ? { full_name: input.fullName } : {}),
-            ...(input.category !== undefined ? { role_category: input.category } : {}),
-            ...(input.designation !== undefined ? { designation: input.designation } : {}),
-            ...(input.biography !== undefined ? { bio: input.biography } : {}),
-            ...(input.photoUrl !== undefined ? { photo_url: input.photoUrl } : {}),
-            ...(input.visible !== undefined ? { visible: input.visible } : {}),
-            ...(input.displayOrder !== undefined ? { display_order: input.displayOrder } : {}),
-            updated_at: new Date().toISOString(),
-          })
-          .eq("id", id)
+          .upsert(
+            {
+              id,
+              full_name: input.fullName ?? existing?.fullName ?? "Member",
+              slug: input.slug ?? existing?.slug ?? id,
+              role_category: input.category ?? existing?.category ?? "researcher",
+              designation: input.designation ?? existing?.designation ?? "Researcher",
+              department: "Department of CSE",
+              institution: "Pabna University of Science and Technology (PUST)",
+              bio: input.biography ?? existing?.biography ?? "",
+              research_interests: input.researchInterests ?? existing?.researchInterests ?? [],
+              email: input.email ?? existing?.email ?? null,
+              photo_url: input.photoUrl ?? existing?.photoUrl ?? null,
+              google_scholar_url: input.googleScholarUrl ?? existing?.googleScholarUrl ?? null,
+              orcid_url: input.orcidUrl ?? existing?.orcidUrl ?? null,
+              github_url: input.githubUrl ?? existing?.githubUrl ?? null,
+              linkedin_url: input.linkedinUrl ?? existing?.linkedinUrl ?? null,
+              display_order: input.displayOrder ?? existing?.displayOrder ?? 0,
+              featured: input.featured ?? existing?.featured ?? false,
+              visible: input.visible ?? existing?.visible ?? true,
+              updated_at: now,
+            },
+            { onConflict: "id" }
+          )
           .select()
           .single();
         if (error || !data) throw new Error(error?.message || "Failed to update person");
