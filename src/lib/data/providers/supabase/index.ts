@@ -16,6 +16,14 @@ import type {
  * Reads from Supabase (falling back to initial seed data if a table is empty),
  * and writes directly to Supabase via sbAdmin (throwing on error so failures are never silent).
  */
+const mapRoleCategory = (cat?: string): string => {
+  if (cat === "founder_pi" || cat === "pi") return "pi";
+  if (cat === "faculty" || cat === "advisor") return "advisor";
+  if (cat === "undergraduate" || cat === "graduate" || cat === "student") return "student";
+  if (cat === "alumni") return "alumni";
+  return "researcher";
+};
+
 export function createSupabaseDataProvider(): DataProvider {
   const mock = createMockDataProvider();
   const sb = getSupabaseClient();
@@ -180,7 +188,7 @@ export function createSupabaseDataProvider(): DataProvider {
             id,
             full_name: input.fullName,
             slug: input.slug,
-            role_category: input.category || "researcher",
+            role_category: mapRoleCategory(input.category),
             designation: input.designation,
             department: "Department of CSE",
             institution: "Pabna University of Science and Technology (PUST)",
@@ -216,7 +224,7 @@ export function createSupabaseDataProvider(): DataProvider {
               id,
               full_name: input.fullName ?? existing?.fullName ?? "Member",
               slug: input.slug ?? existing?.slug ?? id,
-              role_category: input.category ?? existing?.category ?? "researcher",
+              role_category: mapRoleCategory(input.category ?? existing?.category),
               designation: input.designation ?? existing?.designation ?? "Researcher",
               department: "Department of CSE",
               institution: "Pabna University of Science and Technology (PUST)",
