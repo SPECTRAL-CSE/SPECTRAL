@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 10;
 import Image from "next/image";
 import { ArrowRight, FlaskConical, Newspaper } from "lucide-react";
 import { getDataProvider } from "@/lib/data";
