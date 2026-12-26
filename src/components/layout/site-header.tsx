@@ -116,16 +116,11 @@ export function SiteHeader({ shortName = "SPECTRAL" }: { shortName?: string }) {
         </div>
       </div>
 
-      <AnimatePresence initial={false}>
-        {mobileOpen && (
-          <motion.nav
-            initial={shouldReduce ? { opacity: 1 } : { opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={shouldReduce ? { opacity: 0 } : { opacity: 0, height: 0 }}
-            transition={{ duration: 0.2, ease: [0.2, 0.8, 0.2, 1] }}
-            className="overflow-hidden border-t border-slate-200 bg-white px-4 py-3 lg:hidden dark:border-slate-800 dark:bg-slate-950"
-            aria-label="Mobile navigation"
-          >
+      {mobileOpen && (
+        <nav
+          className="border-t border-slate-200 bg-white px-4 py-3 lg:hidden dark:border-slate-800 dark:bg-slate-950"
+          aria-label="Mobile navigation"
+        >
             <div className="grid grid-cols-2 gap-1">
               {NAV_ITEMS.map((item) => {
                 const active =
@@ -148,10 +143,9 @@ export function SiteHeader({ shortName = "SPECTRAL" }: { shortName?: string }) {
                   </Link>
                 );
               })}
-            </div>
-          </motion.nav>
-        )}
-      </AnimatePresence>
+          </div>
+        </nav>
+      )}
     </header>
   );
 }
