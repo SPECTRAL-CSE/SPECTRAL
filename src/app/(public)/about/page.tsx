@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 10;
 import Image from "next/image";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";

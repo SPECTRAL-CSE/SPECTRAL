@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 10;
 import { getDataProvider } from "@/lib/data";
 import { NewsFilterClient } from "@/components/news/news-filter-client";
 import { NewsHeroVisual } from "@/components/news/news-hero-visual";
