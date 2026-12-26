@@ -62,8 +62,11 @@ h3 {
   }
 }
 
-button, a { transition: background-color .15s, color .15s, border-color .15s, transform .15s; }
-button:active { transform: scale(0.97); }
+html {
+  scrollbar-gutter: stable;
+}
+
+button, a { transition: background-color .15s, color .15s, border-color .15s; }
 
 @keyframes vt-fade-out {
   from { opacity: 1; }
@@ -71,16 +74,16 @@ button:active { transform: scale(0.97); }
 }
 
 @keyframes vt-fade-in {
-  from { opacity: 0; transform: translateY(6px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
 
 ::view-transition-old(root) {
-  animation: vt-fade-out 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: vt-fade-out 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 ::view-transition-new(root) {
-  animation: vt-fade-in 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: vt-fade-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
