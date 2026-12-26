@@ -64,3 +64,8 @@ h3 {
 
 button, a { transition: background-color .15s, color .15s, border-color .15s, transform .15s; }
 button:active { transform: scale(0.97); }
+
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+}
