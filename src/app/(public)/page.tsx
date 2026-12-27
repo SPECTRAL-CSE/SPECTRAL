@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export const revalidate = 10;
+export const revalidate = 60;
 import Image from "next/image";
 import { ArrowRight, FlaskConical, Newspaper } from "lucide-react";
 import { getDataProvider } from "@/lib/data";
