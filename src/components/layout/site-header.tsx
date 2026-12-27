@@ -61,6 +61,7 @@ export function SiteHeader({ shortName = "SPECTRAL" }: { shortName?: string }) {
                 <Link
                   key={item.href}
                   href={item.href}
+                  prefetch={true}
                   className={cn(
                     "relative px-2.5 py-2 text-sm font-medium transition-colors duration-200 rounded-md",
                     active
@@ -131,6 +132,7 @@ export function SiteHeader({ shortName = "SPECTRAL" }: { shortName?: string }) {
                   <Link
                     key={item.href}
                     href={item.href}
+                    prefetch={true}
                     onClick={() => setMobileOpen(false)}
                     className={cn(
                       "rounded-md px-3 py-2 text-sm font-medium transition-colors",
