@@ -118,10 +118,10 @@ export function SiteHeader({ shortName = "SPECTRAL" }: { shortName?: string }) {
 
       {mobileOpen && (
         <nav
-          className="border-t border-slate-200 bg-white px-4 py-3 lg:hidden dark:border-slate-800 dark:bg-slate-950"
+          className="absolute right-4 top-full mt-2 w-52 rounded-xl border border-slate-200 bg-white p-2 shadow-lg lg:hidden dark:border-slate-800 dark:bg-slate-950"
           aria-label="Mobile navigation"
         >
-            <div className="grid grid-cols-2 gap-1">
+          <div className="flex flex-col gap-1">
               {NAV_ITEMS.map((item) => {
                 const active =
                   item.href === "/"
