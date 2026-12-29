@@ -120,7 +120,7 @@ export function PublicationListClient({
   };
 
   const quartileStyles: Record<string, string> = {
-    Q1: "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300",
+    Q1: "border-red-200 bg-red-50 text-red-700 dark:border-red-800 dark:bg-red-950/60 dark:text-red-300",
     Q2: "border-blue-200 bg-blue-50 text-blue-700 dark:border-blue-800 dark:bg-blue-950/60 dark:text-blue-300",
     Q3: "border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-300",
     Q4: "border-violet-200 bg-violet-50 text-violet-700 dark:border-violet-800 dark:bg-violet-950/60 dark:text-violet-300",
@@ -129,14 +129,11 @@ export function PublicationListClient({
   return (
     <div>
       {/* Animated Publication Statistics Bar (matching Homepage) */}
-      <div className="mb-8 grid grid-cols-2 divide-x divide-y divide-slate-200 overflow-hidden rounded-lg border border-slate-200 bg-white sm:grid-cols-3 lg:grid-cols-6 lg:divide-y-0 dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900/70">
+      <div className="mb-8 grid grid-cols-1 divide-y divide-slate-200 overflow-hidden rounded-lg border border-slate-200 bg-white sm:grid-cols-3 sm:divide-x sm:divide-y-0 dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900/70">
         {[
           { label: "Total Publications", value: stats.total, accent: "text-slate-900 dark:text-slate-100" },
-          { label: "Q1 Publications", value: stats.q1, accent: "text-emerald-700 dark:text-emerald-400" },
+          { label: "Q1 Publications", value: stats.q1, accent: "text-red-600 dark:text-red-400" },
           { label: "Q2 Publications", value: stats.q2, accent: "text-blue-700 dark:text-blue-400" },
-          { label: "Q3 Publications", value: stats.q3, accent: "text-amber-700 dark:text-amber-400" },
-          { label: "Q4 Publications", value: stats.q4, accent: "text-violet-700 dark:text-violet-400" },
-          { label: "Conference Papers", value: stats.conf, accent: "text-sky-700 dark:text-sky-400" },
         ].map((stat) => (
           <div key={stat.label} className="px-4 py-5 text-center">
             <p className={`text-3xl font-bold ${stat.accent}`}>
@@ -159,34 +156,29 @@ export function PublicationListClient({
           { value: "all", label: "All Publications" },
           { value: "Q1", label: "Q1" },
           { value: "Q2", label: "Q2" },
-          { value: "Q3", label: "Q3" },
-          { value: "Q4", label: "Q4" },
           { value: "journal", label: "Journal Articles" },
-          { value: "conference", label: "Conference Papers" },
         ]}
       />
 
       {/* Dynamic Quartile Distribution Bar */}
-      {stats.q1 + stats.q2 + stats.q3 + stats.q4 > 0 && (
+      {stats.q1 + stats.q2 > 0 && (
         <div className="mb-6 rounded-lg border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900/60">
           <div className="mb-2 flex items-center justify-between text-xs font-medium text-slate-600 dark:text-slate-400">
             <span>Verified Quartile Distribution</span>
             <span className="font-mono">
-              Q1: {stats.q1} · Q2: {stats.q2} · Q3: {stats.q3} · Q4: {stats.q4}
+              Q1: {stats.q1} · Q2: {stats.q2}
             </span>
           </div>
           <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
             {[
-              { count: stats.q1, cls: "bg-emerald-500" },
+              { count: stats.q1, cls: "bg-red-500" },
               { count: stats.q2, cls: "bg-blue-500" },
-              { count: stats.q3, cls: "bg-amber-500" },
-              { count: stats.q4, cls: "bg-violet-500" },
             ].map((seg, idx) =>
               seg.count > 0 ? (
                 <div
                   key={idx}
                   style={{
-                    width: `${(seg.count / (stats.q1 + stats.q2 + stats.q3 + stats.q4)) * 100}%`,
+                    width: `${(seg.count / (stats.q1 + stats.q2)) * 100}%`,
                   }}
                   className={seg.cls}
                 />

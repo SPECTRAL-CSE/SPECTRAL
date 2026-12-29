@@ -166,27 +166,6 @@ export const initialResearchAreas: ResearchArea[] = [
     updatedAt: NOW,
   },
   {
-    id: "ra-7",
-    title: "Remote Sensing",
-    slug: "remote-sensing",
-    shortDescription:
-      "Satellite and UAV-based multispectral and hyperspectral earth observation.",
-    description:
-      "Automated analysis of aerial and satellite imagery for land-cover mapping, environmental monitoring, and disaster assessment.",
-    objectives: [
-      "Fuse multi-sensor satellite observations",
-      "Monitor regional environmental dynamics",
-    ],
-    relatedProjectIds: [],
-    relatedPublicationIds: [],
-    relatedPersonIds: [],
-    displayOrder: 7,
-    featured: false,
-    isPlaceholder: false,
-    createdAt: NOW,
-    updatedAt: NOW,
-  },
-  {
     id: "ra-8",
     title: "Agricultural and Environmental Applications",
     slug: "agricultural-and-environmental-applications",

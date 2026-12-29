@@ -96,38 +96,50 @@ export default async function HomePage() {
         <section className="bg-white dark:bg-slate-950">
           <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
             <div className="grid grid-cols-2 divide-x divide-y divide-slate-200 overflow-hidden rounded-lg border border-slate-200 bg-white sm:grid-cols-4 sm:divide-y-0 dark:divide-slate-800 dark:bg-slate-900/70">
-            <div className="px-6 py-6 text-center">
+            <Link
+              href="/research"
+              className="block px-6 py-6 text-center transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/60"
+            >
               <p className="text-3xl font-bold text-slate-900 dark:text-slate-100">
-                <AnimatedCounter value={6} />
+                <AnimatedCounter value={researchAreas.length} />
               </p>
               <p className="mt-1 text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                Research Domains
+                Research Areas
               </p>
-            </div>
-            <div className="px-6 py-6 text-center">
+            </Link>
+            <Link
+              href="/projects"
+              className="block px-6 py-6 text-center transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/60"
+            >
               <p className="text-3xl font-bold text-slate-900 dark:text-slate-100">
-                <AnimatedCounter value={1} />
+                <AnimatedCounter value={projects.length} />
               </p>
               <p className="mt-1 text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Research Projects
               </p>
-            </div>
-            <div className="px-6 py-6 text-center">
+            </Link>
+            <Link
+              href="/publications"
+              className="block px-6 py-6 text-center transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/60"
+            >
               <p className="text-3xl font-bold text-slate-900 dark:text-slate-100">
-                <AnimatedCounter value={4} />
+                <AnimatedCounter value={publications.length} />
               </p>
               <p className="mt-1 text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Publications
               </p>
-            </div>
-            <div className="px-6 py-6 text-center">
+            </Link>
+            <Link
+              href="/people"
+              className="block px-6 py-6 text-center transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/60"
+            >
               <p className="text-3xl font-bold text-slate-900 dark:text-slate-100">
-                <AnimatedCounter value={4} />
+                <AnimatedCounter value={people.length} />
               </p>
               <p className="mt-1 text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Team Members
               </p>
-            </div>
+            </Link>
           </div>
           </div>
         </section>

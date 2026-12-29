@@ -95,19 +95,6 @@ export function ResearchAreasGrid({ areas }: { areas: ResearchArea[] }) {
                 </div>
               </div>
             </div>
-
-            <div className="flex items-center justify-between border-t border-slate-100 px-5 py-3 dark:border-slate-800/80">
-              <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
-                {area.objectives.length} objectives
-              </span>
-              <Link
-                href={`/research/${area.slug}`}
-                className="inline-flex items-center gap-1 text-xs font-medium text-sky-700 hover:underline dark:text-sky-400"
-              >
-                Explore
-                <ArrowRight className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5" />
-              </Link>
-            </div>
           </div>
         );
       })}

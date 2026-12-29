@@ -60,50 +60,6 @@ export default async function PublicationsPage() {
           researchAreas={researchAreas}
         />
       </section>
-
-      {/* 3. Chronological Publication Timeline */}
-      {years.length > 0 && (
-        <section className="bg-white py-14 dark:bg-slate-950">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <FadeIn>
-              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400">
-                Chronology
-              </p>
-              <h2 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
-                Publication Timeline
-              </h2>
-              <div className="mt-8 space-y-6 border-l-2 border-sky-600/40 pl-6">
-                {years.map((yr) => {
-                  const items = publications.filter((p) => p.year === yr);
-                  return (
-                    <div key={yr} className="relative">
-                      <span className="absolute -left-[31px] top-1 h-3 w-3 rounded-full border-2 border-white bg-sky-600 dark:border-slate-950 dark:bg-sky-400" />
-                      <h3 className="font-mono text-sm font-bold text-sky-700 dark:text-sky-400">
-                        {yr} ({items.length})
-                      </h3>
-                      <ul className="mt-2 space-y-1.5">
-                        {items.map((p) => (
-                          <li key={p.id} className="text-sm text-slate-700 dark:text-slate-300">
-                            <Link
-                              href={`/publications/${p.slug}`}
-                              className="font-medium hover:text-sky-700 hover:underline dark:hover:text-sky-400"
-                            >
-                              {p.title}
-                            </Link>{" "}
-                            <span className="text-xs text-slate-500 dark:text-slate-400">
-                              - {p.venue}
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  );
-                })}
-              </div>
-            </FadeIn>
-          </div>
-        </section>
-      )}
     </div>
   );
 }
