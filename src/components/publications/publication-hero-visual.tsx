@@ -60,8 +60,8 @@ export function PublicationHeroVisual() {
 
         {/* Closed -> Opening Book SVG (larger, high-contrast spectral & Q1/Q2 pages) */}
         <svg
-          viewBox="0 0 260 150"
-          className="relative z-10 h-44 w-72"
+          viewBox="0 -28 260 216"
+          className="relative z-10 h-44 w-72 overflow-visible"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           aria-hidden="true"
@@ -81,15 +81,7 @@ export function PublicationHeroVisual() {
             strokeWidth="1.1"
             strokeOpacity="0.5"
           />
-          {/* Right Page Q1 / Q2 Badges + Lines */}
-          <rect x="142" y="45" width="26" height="13" rx="6.5" fill="#060d1a" stroke="#34d399" strokeWidth="1" />
-          <text x="155" y="54.5" textAnchor="middle" fontSize="8.5" fontWeight="700" fontFamily="ui-monospace, monospace" fill="#34d399">
-            Q1
-          </text>
-          <rect x="172" y="42" width="26" height="13" rx="6.5" fill="#060d1a" stroke="#38bdf8" strokeWidth="1" />
-          <text x="185" y="51.5" textAnchor="middle" fontSize="8.5" fontWeight="700" fontFamily="ui-monospace, monospace" fill="#38bdf8">
-            Q2
-          </text>
+          {/* Right Page Lines */}
           {[0, 1, 2].map((row) => (
             <line
               key={`r-${row}`}
@@ -157,7 +149,7 @@ export function PublicationHeroVisual() {
             stroke="#38BDF8"
             strokeWidth="1.4"
             strokeOpacity="0.75"
-            style={{ originX: "130px", originY: "80px" }}
+            style={{ transformOrigin: "0% 50%" }}
             animate={{
               scaleX: [1, -1, -1, 1],
             }}
@@ -182,6 +174,63 @@ export function PublicationHeroVisual() {
             strokeWidth="1.1"
             strokeOpacity="0.7"
           />
+
+          {/* X-Shaped Elliptical Orbit 1 (+30deg) for Q1 */}
+          <g transform="rotate(30 130 80)">
+            <ellipse
+              cx="130"
+              cy="80"
+              rx="116"
+              ry="40"
+              fill="none"
+              stroke="#f87171"
+              strokeWidth="0.9"
+              strokeDasharray="3 4"
+              strokeOpacity="0.35"
+            />
+            <g>
+              <animateMotion
+                dur="6.5s"
+                repeatCount="indefinite"
+                path="M 246,80 A 116,40 0 1,1 14,80 A 116,40 0 1,1 246,80"
+              />
+              <g transform="rotate(-30)">
+                <rect x="-15" y="-8" width="30" height="16" rx="8" fill="#060d1a" stroke="#f87171" strokeWidth="1.2" />
+                <text x="0" y="3.5" textAnchor="middle" fontSize="9.5" fontWeight="700" fontFamily="ui-monospace, monospace" fill="#f87171">
+                  Q1
+                </text>
+              </g>
+            </g>
+          </g>
+
+          {/* X-Shaped Elliptical Orbit 2 (-30deg) for Q2 */}
+          <g transform="rotate(-30 130 80)">
+            <ellipse
+              cx="130"
+              cy="80"
+              rx="116"
+              ry="40"
+              fill="none"
+              stroke="#38BDF8"
+              strokeWidth="0.9"
+              strokeDasharray="3 4"
+              strokeOpacity="0.35"
+            />
+            <g>
+              <animateMotion
+                dur="6.5s"
+                begin="-3.25s"
+                repeatCount="indefinite"
+                path="M 246,80 A 116,40 0 1,1 14,80 A 116,40 0 1,1 246,80"
+              />
+              <g transform="rotate(30)">
+                <rect x="-15" y="-8" width="30" height="16" rx="8" fill="#060d1a" stroke="#38bdf8" strokeWidth="1.2" />
+                <text x="0" y="3.5" textAnchor="middle" fontSize="9.5" fontWeight="700" fontFamily="ui-monospace, monospace" fill="#38bdf8">
+                  Q2
+                </text>
+              </g>
+            </g>
+          </g>
         </svg>
       </div>
 

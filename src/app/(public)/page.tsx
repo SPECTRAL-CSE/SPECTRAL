@@ -186,30 +186,6 @@ export default async function HomePage() {
 
       <SpectralWaveDivider />
 
-      {/* 4. Research Areas (Editorial Bento Grid) */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <FadeIn>
-          <div className="flex items-end justify-between gap-4">
-            <div>
-              <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
-                Research Areas
-              </h2>
-              <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-                Core interdisciplinary themes investigated at {settings.labShortName}.
-              </p>
-            </div>
-            <Link
-              href="/research"
-              className="text-sm font-medium text-sky-700 hover:text-sky-800 dark:text-sky-400"
-            >
-              All areas →
-            </Link>
-          </div>
-
-          <ResearchAreasGrid areas={sortedAreas} />
-        </FadeIn>
-      </section>
-
       {/* 6. Featured Research Projects */}
       {featuredProjects.length > 0 && (
         <section className="bg-white dark:bg-slate-950">
