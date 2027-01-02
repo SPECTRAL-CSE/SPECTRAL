@@ -298,7 +298,9 @@ export function PublicationListClient({
                   </Badge>
                   {pub.quartile ? (
                     <span
-                      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold ${quartileStyles[pub.quartile]}`}
+                      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
+                        pub.quartile === "Q1" ? "q1-badge-3d " : ""
+                      }${quartileStyles[pub.quartile]}`}
                     >
                       {pub.quartile}
                       {pub.impactFactor ? ` · IF: ${pub.impactFactor}` : ""}
