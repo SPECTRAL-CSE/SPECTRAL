@@ -22,7 +22,6 @@
 
 html {
   background-color: var(--bg-primary);
-  scroll-behavior: smooth;
   overflow-x: hidden;
   scrollbar-gutter: stable;
 }
